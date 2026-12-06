@@ -458,6 +458,49 @@ void main() {
       ]);
       expect(store.transactions, hasLength(2));
     });
+
+    test('saved twice before this fix: merged once on upgrade', () async {
+      final saved = TransactionStore(
+        repository: InMemoryTransactionRepository([
+          Transaction(
+            id: 'sms-1',
+            amountPaise: 1245000,
+            payee: 'cred.club',
+            category: Category.emi,
+            date: t0,
+            source: TransactionSource.sms,
+            rawSms: credSms,
+          ),
+          Transaction(
+            id: 'alert-1',
+            amountPaise: 1245000,
+            payee: 'HDFC Credit Card',
+            category: Category.emi,
+            date: t0.add(later),
+            source: TransactionSource.notification,
+            rawNotification: '₹12,450 paid to HDFC Credit Card',
+            app: 'Google Pay',
+          ),
+          Transaction(
+            id: 'alert-2',
+            amountPaise: 1245000,
+            payee: 'HDFC Credit Card',
+            category: Category.emi,
+            date: t0.add(const Duration(hours: 2)),
+            source: TransactionSource.notification,
+            rawNotification: 'Debit alert ₹12,450.00 for credit card bill',
+            app: 'HDFC Bank',
+          ),
+        ]),
+      );
+      await saved.load();
+
+      expect(await mergeSavedCardBillTwins(saved), 2);
+      final t = saved.transactions.single;
+      expect(t.id, 'sms-1');
+      expect(t.rawNotification, isNotNull);
+      expect(await mergeSavedCardBillTwins(saved), 0);
+    });
   });
 
   group('near-duplicates that are two payments', () {

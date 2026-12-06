@@ -106,7 +106,9 @@ Future<void> _seedSampleDataOnce(DriftTransactionRepository repository) async {
 /// - 9: restaurants and food places taken for people (Transfers) → Food.
 /// - 10: app alerts re-read: credit card bill receipts (saved as money in)
 ///   removed; "You've received a payment. X has paid you" gets X's name.
-const _categorizerVersion = 10;
+/// - 11: credit card bills saved twice (bank SMS and app alert hours apart,
+///   or two apps' alerts) merged into one.
+const _categorizerVersion = 11;
 
 Future<void> _repairOnUpgrade(
   TransactionStore store,
@@ -121,6 +123,7 @@ Future<void> _repairOnUpgrade(
   if (from < 7) await backfillSmsAccounts(store);
   if (from < 8) await mergeSavedSmsAlertTwins(store);
   if (from < 10) await repairNotificationPayments(store);
+  if (from < 11) await mergeSavedCardBillTwins(store);
   await store.recategorize();
   await prefs.setInt(key, _categorizerVersion);
 }

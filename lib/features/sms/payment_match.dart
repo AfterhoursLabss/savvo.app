@@ -253,3 +253,35 @@ Future<int> mergeSavedSmsAlertTwins(TransactionStore store) async {
   await store.removeAll(remove);
   return changed.length;
 }
+
+/// Merges credit card bill payments saved twice before [sameCardBill]
+/// existed: a bank SMS and its app alert hours apart are folded into one
+/// ([mergeSavedSmsAlertTwins]), and a second app's alert about the same
+/// card payment (CRED and the bank's app) is removed. Returns how many
+/// duplicates went. Safe to run more than once.
+Future<int> mergeSavedCardBillTwins(TransactionStore store) async {
+  final merged = await mergeSavedSmsAlertTwins(store);
+  final alerts = [
+    for (final t in store.transactions)
+      if (t.rawNotification != null) t,
+  ]..sort((a, b) => a.date.compareTo(b.date));
+  final kept = <Transaction>[];
+  final remove = <String>[];
+  for (final t in alerts) {
+    final twin = kept.any(
+      (k) =>
+          k.app != t.app &&
+          sameCardBill(k, t) &&
+          !(k.reference != null &&
+              t.reference != null &&
+              k.reference != t.reference),
+    );
+    if (twin && t.rawSms == null) {
+      remove.add(t.id);
+    } else {
+      kept.add(t);
+    }
+  }
+  await store.removeAll(remove);
+  return merged + remove.length;
+}
