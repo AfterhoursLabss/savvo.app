@@ -1,10 +1,14 @@
-<p align="center"><img src="branding/export/logo-animated.gif" width="200" alt="Nazar animated logo"></p>
+<p align="center"><img src="branding/export/logo-animated.gif" width="200" alt="Savvo animated logo"></p>
 
-# nazar
+# Savvo: UPI Expense Tracker
 
-![Nazar: every rupee, noticed.](branding/export/cover-1200x630.png)
+*Get savvy with your money*
 
-**Every rupee, noticed.** Nazar, the UPI expense tracker, logs every UPI payment by itself from bank SMS,
+> Formerly called Nazar.
+
+![Savvo: get savvy with your money.](branding/export/cover-1200x630.png)
+
+Savvo, the UPI expense tracker, logs every UPI payment by itself from bank SMS,
 categorizes it, and only asks you to tap to confirm or correct. Data stays on the phone unless you turn on backup.
 
 Built with Flutter + the Cupertino library (iOS look on both iPhone and Android).

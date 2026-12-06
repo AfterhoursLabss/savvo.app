@@ -1,16 +1,17 @@
-# Nazar: Build Plan
+# Savvo: Build Plan
 
-> Source of truth: [Nazar: Build Plan](https://claude.ai/artifact/Qfecrm2sgTuWyyPAm9kuUV) (copied 2026-11-29).
+> Source of truth: [Build Plan](https://claude.ai/artifact/Qfecrm2sgTuWyyPAm9kuUV) (copied 2026-11-29).
 > If the two disagree, update this file and note the change in the commit message.
 
 ## Overview
 
-Nazar logs every UPI payment by itself, so the user never has to type an expense again. It reads bank SMS,
+Savvo logs every UPI payment by itself, so the user never has to type an expense again. It reads bank SMS,
 categorizes each payment with AI, and only asks the user to tap to confirm or correct. All data stays on the
 phone unless the user turns on backup.
 
-**Brand:** Nazar (नज़र) is Hindi and Urdu for "attention". The name always comes with what the app is:
-**nazar | UPI expense tracker** (store title "Nazar: UPI Expense Tracker"). Tagline: *Every rupee, noticed.*
+**Brand:** Savvo, from "savvy": smart about money. The name always comes with what the app is:
+**savvo | UPI expense tracker** (store title "Savvo: UPI Expense Tracker"). Tagline: *Get savvy with your money*
+(kept once in `AppStrings`, `lib/core/strings.dart`).
 The logo is the rising tick: a coin cut by one line that dips and climbs, read as a check mark (every payment
 logged) and a chart going up. It replaced an eye mark in Dec 2026, which people read as the evil eye or being
 watched. Palette and graphics are in `branding/` (older boards:
@@ -23,7 +24,7 @@ watched. Palette and graphics are in `branding/` (older boards:
 - **iOS conventions everywhere.** Large titles, tab bar, inset grouped lists, bottom sheets, swipe actions and haptics.
 - **Calm by default.** Neutral colours, a mint accent, red only for overspending.
 
-**Platform limit:** iPhone apps cannot read SMS. On Android, Nazar reads bank SMS directly. On iPhone, it uses a
+**Platform limit:** iPhone apps cannot read SMS. On Android, Savvo reads bank SMS directly. On iPhone, it uses a
 Shortcuts automation that forwards bank SMS to the app, which the user sets up once in about a minute with
 in-app guidance.
 
@@ -61,7 +62,7 @@ platform where the app can read SMS.
 | Accent colour | Mint #A8E6CF for the brand, icon and highlights; Deep Mint #17785A for text and buttons (pastel text on white is too faint to read) |
 | Category colours | Pastel tiles behind category icons: Peach #FFD6BA food, Lavender #CDB4F6 shopping, Sky #BFE3FF travel, Butter #FFF1B8 bills |
 | Ink | #1C1C1E for text and the dark app icon; #6C6C70 for secondary text |
-| Logo and app icon | Rising tick: mint (white on the icon) over Deep Mint, on a mint iOS squircle; dark variant dark green over mint on Ink. Wordmark "nazar" in lowercase, extra bold, with "UPI expense tracker" beside it after a thin rule (`NazarWordmark`) |
+| Logo and app icon | Rising tick: mint (white on the icon) over Deep Mint, on a mint iOS squircle; dark variant dark green over mint on Ink. Wordmark "savvo" in lowercase, extra bold, with "UPI expense tracker" beside it after a thin rule (`SavvoWordmark`) |
 | Voice | Calm, friendly, short. Never scolds: "You're ₹800 over on food", not "You overspent!" |
 | Meaning colours | Red = overspent. Orange = close to budget. Green = on track. |
 | Backgrounds | `systemGroupedBackground` for lists, `systemBackground` for detail screens |
@@ -98,7 +99,7 @@ the user only taps if something is wrong.
    card to count, and money "credited to" a biller is never money in. An SMS delivered twice is logged once.
 9. Money month: the user can start months on their salary day (1st–28th). Home, budget, income, nudges,
    Insights' Month and Export's This/Last month all follow it; Export also has custom dates.
-10. Small payments with no SMS (banks skip them, e.g. HDFC under ₹100; UPI Lite): on Android Nazar also
+10. Small payments with no SMS (banks skip them, e.g. HDFC under ₹100; UPI Lite): on Android Savvo also
     reads payment app alerts once the user allows Notification access, only from: Google Pay, PhonePe, Paytm, BHIM, Amazon Pay, MobiKwik, Freecharge, CRED, super.money, Navi and the HDFC, SBI (YONO, BHIM SBI Pay), ICICI, Axis, Kotak and IDFC FIRST bank apps
     (the list in `lib/features/notifications/payment_apps.dart`; keep this line in step with it). A payment seen as both an SMS and an alert is logged once (same UPI reference, or
     same amount and direction within 3 minutes; names may differ, since the app uses the contact's name and
@@ -106,18 +107,18 @@ the user only taps if something is wrong.
     payee fills in a missing name. A "Self transfer" alert, and the bank credit it
     caused on the user's other account, are left out of totals. When a bank SMS balance drops more than the logged payments explain,
     Home shows a "Missing amount" card: add as expense, it was cash, or ignore. Never added automatically.
-    Money sent with Google Pay or PhonePe gets no alert at all: with Usage access (Android, optional), Nazar
+    Money sent with Google Pay or PhonePe gets no alert at all: with Usage access (Android, optional), Savvo
     sees when an allowlisted payment app was open (times only, never the screen) and, when nothing was logged
     from 2 minutes before to 10 minutes after, Home asks "Did you pay with Google Pay?", one visit at a time with
     its time and "1 of 3" when more wait (reopening within 3 minutes is one visit): Add (Quick add at that time,
-    the app recorded) or No. Checked when Nazar opens; nothing runs in the background.
+    the app recorded) or No. Checked when Savvo opens; nothing runs in the background.
 11. XP and badges are saved on the phone and never go down (tour, quests, badges); Home shows a ⚡ chip.
 
 **Tabs and screens**
 
 | Tab | Screen | What it shows | Key iOS elements |
 | --- | --- | --- | --- |
-| Home | Dashboard | This month's total in large type, budget ring, money in / money out, what's left of the monthly income (can go below zero), 7-day chart, then "Nazar noticed" tiles designed per kind (heads up, nice, tip, fun fact; rule-based on device), 5 latest payments, all over a soft illustrated backdrop, "Needs review" chip | Large title, card, swipeable cards, list tiles |
+| Home | Dashboard | This month's total in large type, budget ring, money in / money out, what's left of the monthly income (can go below zero), 7-day chart, then "Savvo noticed" tiles designed per kind (heads up, nice, tip, fun fact; rule-based on device), 5 latest payments, all over a soft illustrated backdrop, "Needs review" chip | Large title, card, swipeable cards, list tiles |
 | Home | Quick add (+ button) | One field: type or speak "200 petrol"; Paid / Received switch; Today / Yesterday / pick a date; AI fills amount and category | Bottom sheet, mic button, date wheel, haptic on save |
 | Activity | Transactions | Payments grouped by day (out and in per day), search, filter by category and by money out / money in | Search field, segmented control, swipe left = change category, swipe right = delete |
 | Activity | Transaction detail | Amount, payee with direction arrow, category, note, where it came from (bank SMS, app alert or both), original SMS and alert text | Inset grouped list, context menu |
@@ -153,7 +154,7 @@ Launch only after 10 friends have used it daily for two weeks.
 
 **Future: monthly report, saved automatically**
 
-On the 1st of each month Nazar builds last month's report (the same Excel or PDF as Settings → Export) and
+On the 1st of each month Savvo builds last month's report (the same Excel or PDF as Settings → Export) and
 saves it without the user doing anything: a quiet notification says "Your November report is ready", and
 tapping it opens the file.
 
@@ -164,7 +165,7 @@ tapping it opens the file.
 - Keeps the last 12 reports; older ones are deleted unless the user moved them.
 
 **Backups:** the phone's automatic backups (Android Auto Backup to Google Drive, device-to-device transfer,
-iCloud backup) are turned off for Nazar, so payments never leave the phone silently. Nazar's own Backup
+iCloud backup) are turned off for Savvo, so payments never leave the phone silently. Savvo's own Backup
 (Settings → Data, opt-in) will be the only way to move history to a new phone; until then, Export keeps a copy.
 
 **Play Store note:** Google only allows SMS access for certain uses and asks apps to fill in a Permissions

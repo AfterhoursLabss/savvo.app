@@ -1,5 +1,5 @@
 name: savvo
-description: "Savvo: logs every UPI payment from bank SMS. Every rupee, noticed."
+description: "Savvo: UPI Expense Tracker. Logs every UPI payment from bank SMS. Get savvy with your money."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -34,7 +34,7 @@ flutter:
 
   fonts:
     # "Savvo" text style (the default): Poppins by Indian Type Foundry (OFL).
-    # Has the rupee sign and Devanagari, so नज़र renders too.
+    # Has the rupee sign and Devanagari.
     - family: Poppins
       fonts:
         - asset: assets/fonts/Poppins-Regular.ttf

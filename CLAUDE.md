@@ -3,10 +3,10 @@
 Rules for anyone (human or AI) changing this repo. Read this first, then `docs/BUILD_PLAN.md` for the product and
 `docs/ARCHITECTURE.md` for where code lives.
 
-## What Nazar is
+## What Savvo is
 
 A Flutter app (iOS + Android) that logs UPI payments from bank SMS, categorizes them, and asks the user only to
-confirm or correct. Offline-first, privacy-first. Tagline: *Every rupee, noticed.*
+confirm or correct. Offline-first, privacy-first. Tagline: *Get savvy with your money*.
 
 ## Commands
 
@@ -35,24 +35,24 @@ flutter run
 - **Cupertino only.** Import `package:flutter/cupertino.dart`. Do not import `material.dart` or use Material
   widgets (`Scaffold`, `ElevatedButton`, `Card`…). `uses-material-design` is off.
 - **Never hard-code colours, sizes, spacing or radii in screens.** Use the tokens in `lib/core/theme/`:
-  `NazarColors`, `NazarText`, `NazarSpacing`, `NazarRadius`, `NazarGlass`. Add a token there if one is missing.
+  `SavvoColors`, `SavvoText`, `SavvoSpacing`, `SavvoRadius`, `SavvoGlass`. Add a token there if one is missing.
 - Brand assets (logo, icons, cover, poster) live in `branding/` and are rendered by `branding/render.sh`;
   app icons come from those exports via `tool/make_icons.sh`. Never hand-edit generated PNGs.
 - Colours that must adapt to dark mode use `CupertinoDynamicColor`. Plain `Text` and `BoxDecoration` do
-  **not** resolve them: use `NazarText.x.resolve(context)` for text styles (after any `copyWith`) and
+  **not** resolve them: use `SavvoText.x.resolve(context)` for text styles (after any `copyWith`) and
   `CupertinoDynamicColor.resolve(color, context)` for paints and decorations. Check every new screen in dark mode.
-- Illustrations (Home backdrop, Nazar noticed tiles) take colours from `NazarIllustration`, which has light
+- Illustrations (Home backdrop, Savvo noticed tiles) take colours from `SavvoIllustration`, which has light
   and dark variants. Nudge tiles differ per kind by gradient, badge and one big faded icon. Keep it to gradients: no
   background patterns, line art or coloured side borders.
 - Mint `#A8E6CF` is for fills/highlights only. Text and buttons on light backgrounds use Deep Mint `#17785A`.
 - Red only for overspending and the money-out arrow. Orange = close to budget. Green = on track.
 - Money direction is shown with `FlowArrow`: red ↗ = money out, green ↙ = money in.
-- Nazar decides paid vs received (and own-account transfers) from the SMS itself. Never add controls that
+- Savvo decides paid vs received (and own-account transfers) from the SMS itself. Never add controls that
   make the user set direction or "count in totals" by hand; fix the parser instead.
 - The amount is always the largest, boldest thing on a screen. Everything else is quiet grey.
 - One main action per screen. Tap targets ≥ 44 × 44. 8-point spacing grid. Side margin 16 or 20.
 - Every tappable icon without a text label gets a `Semantics` label.
-- Main action buttons use `NazarButton` (never `CupertinoButton.filled`): its disabled and loading states
+- Main action buttons use `SavvoButton` (never `CupertinoButton.filled`): its disabled and loading states
   stay readable. Disabled buttons should say what's missing ("Add an amount to save"). Waiting states use
   `DotsLoader`, not `CupertinoActivityIndicator`.
 - Money totals (spent, received, net) only through `Transaction.countsAsSpend` / `countsAsIncome` (they
@@ -76,7 +76,8 @@ flutter run
 - Durations 150–450 ms; curves `easeOutCubic` (move), `easeOutBack`/`elasticOut` (playful pops) sparingly.
 - Theme changes go through `ThemeReveal.of(context).run(...)` (circular reveal), never set directly from UI.
 - Keep it calm: one moving thing at a time per area, no looping animations (the logo only moves when tapped or at launch).
-- The name never appears alone in product UI: use `NazarWordmark` ("nazar | UPI expense tracker").
+- The name never appears alone in product UI: use `SavvoWordmark` ("savvo | UPI expense tracker").
+  The name and tagline come from `AppStrings` (lib/core/strings.dart), never typed again in a screen.
 - Tour targets are marked with `TourKeys` (lib/features/tour/tour_keys.dart). If you move or remove a
   spotlighted widget, keep its key on it or update `defaultTourSteps`.
 - New Home nudges go in `NudgeEngine` with a test; rules must skip themselves when data is too thin to
@@ -100,8 +101,8 @@ flutter run
 - Categories are data (`Category`, looked up by id via `Category.byId`). Never rename a built-in id. All
   automatic categorisation goes through `Categorizer` (lib/data/categorize.dart); add merchants there with a test.
   User corrections go through `TransactionStore.setCategory` (learns the payee) via `applyCategory`.
-- Fonts: the app font comes from the theme (`buildNazarTheme(fontFamily:)`). Never set `fontFamily` in a
-  screen; NazarText styles inherit it, so both the Nazar (Poppins) and System choices keep working.
+- Fonts: the app font comes from the theme (`buildSavvoTheme(fontFamily:)`). Never set `fontFamily` in a
+  screen; SavvoText styles inherit it, so both the Savvo (Poppins) and System choices keep working.
 - Pages pushed inside a tab (detail screens) automatically hide the tab bar; don't add their own
   bottom bars, and use `SafeArea` for the bottom edge.
 
@@ -109,7 +110,7 @@ flutter run
 
 - Data stays on the device by default. OS backups are off on purpose: Android `allowBackup="false"` +
   `data_extraction_rules.xml` (no Google Drive backup, no device-to-device transfer) and iOS marks the
-  Documents folder (nazar.sqlite) excluded from iCloud. Don't re-enable them; Nazar's own opt-in backup is
+  Documents folder (savvo.sqlite) excluded from iCloud. Don't re-enable them; Savvo's own opt-in backup is
   the only allowed way data leaves the phone.
 - Nothing leaves the phone unless the user enabled backup or the feature
   is listed under "Where AI is used" in the build plan.

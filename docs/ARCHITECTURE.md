@@ -1,15 +1,16 @@
 # Architecture
 
-How the Nazar code is organised. Product decisions live in [BUILD_PLAN.md](BUILD_PLAN.md); rules in
+How the Savvo code is organised. Product decisions live in [BUILD_PLAN.md](BUILD_PLAN.md); rules in
 [../CLAUDE.md](../CLAUDE.md).
 
 ## Folder layout
 
 ```
 lib/
-  main.dart                     Entry point: loads stores and runs NazarApp
-  app.dart                      NazarApp: CupertinoApp, theme mode, scopes, ThemeReveal
+  main.dart                     Entry point: loads stores and runs SavvoApp
+  app.dart                      SavvoApp: CupertinoApp, theme mode, scopes, ThemeReveal
   core/
+    strings.dart                AppStrings: app name, full name and tagline
     theme/                      Design tokens: colours, text styles, spacing, radii, glass, CupertinoThemeData
     format/                     Formatting helpers (rupees, dates)
   data/
@@ -41,7 +42,7 @@ lib/
                                 Settings UI; feeds Home's "Did you pay with …?" card
     settings/                   Appearance, budget, about
   widgets/                      Shared widgets: rows, tiles, Pressable, AnimatedRupees, FadeSlideIn,
-                                toast, NazarLogo/NazarMark (logo), NazarWordmark, ThemeReveal
+                                toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal
 branding/                       Logo SVGs, HTML sources and rendered cover/poster/store graphics
 tool/                           Scripts (make_icons.sh)
 test/                           Mirrors lib/
@@ -51,7 +52,7 @@ docs/                           Build plan, architecture
 ## Data flow
 
 ```
-nazar.sqlite (on device)  ⇄  DriftTransactionRepository  ⇄  TransactionStore (ChangeNotifier)  ⇄  AppScope  ⇄  Screens
+savvo.sqlite (on device)  ⇄  DriftTransactionRepository  ⇄  TransactionStore (ChangeNotifier)  ⇄  AppScope  ⇄  Screens
 ```
 
 - Screens call `AppScope.of(context)` to get the `TransactionStore`, read derived data from it
@@ -118,7 +119,7 @@ can see what was parsed.
 ## Promo
 
 `promo/video/` holds the launch video: `src/promo.html` (every frame is a function of `?t=`) rendered by
-`render.sh` with headless Chrome and ffmpeg into `nazar-promo-1080p.mp4`. `promo/images/` will hold stills.
+`render.sh` with headless Chrome and ffmpeg into `savvo-promo-1080p.mp4`. `promo/images/` will hold stills.
 
 ## Packages
 
@@ -151,13 +152,13 @@ Build order from the plan:
   - [x] Interaction pass: week chart, review flow, undo toasts, context menu, hero, motion
   - [x] Animated launch logo
   - [x] Export to Excel / PDF (24 h, 7 days, this month, last month, 6 months, year)
-  - [x] "Nazar noticed" nudges on Home (`lib/features/home/nudges.dart`, rule-based, tested)
+  - [x] "Savvo noticed" nudges on Home (`lib/features/home/nudges.dart`, rule-based, tested)
   - [x] Onboarding (`lib/features/onboarding/`) and gamified tour + quests (`lib/features/tour/`)
   - [x] Salary-day month cycle (`lib/data/month_cycle.dart`), custom export dates, dated Quick add
   - [x] Saved XP, levels and badges (`lib/features/tour/progress.dart`)
   - [x] Money in / out everywhere (red ↗ / green ↙ arrows), monthly income on Home, automatic "not counted"
   - [x] Local database (Drift / SQLite)
-  - [x] Nazar text style (Poppins) with a System option
+  - [x] Savvo text style (Poppins) with a System option
   - [x] Small payments without SMS: payment app alerts, SMS ↔ alert de-dup, balance gap cards, Quick add widget
   - [x] Money sent with no alert: usage access, "Did you pay with …?" cards
   - [x] 19 built-in categories, custom categories (with required description), learning from corrections
