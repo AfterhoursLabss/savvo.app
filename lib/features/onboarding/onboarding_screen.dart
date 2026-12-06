@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/format/currency.dart';
+import '../../core/strings.dart';
 import '../../core/theme/theme.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/fade_slide_in.dart';
@@ -227,14 +228,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _stepFor(_StepId id) => switch (id) {
     _StepId.welcome => const _Step(
-      hero: Column(
-        children: [
-          SavvoLogo(size: 112),
-          SizedBox(height: SavvoSpacing.md),
-          SavvoWordmark(size: 30),
-        ],
-      ),
-      title: 'Every rupee, noticed.',
+      hero: _WelcomeHero(),
       body:
           'Savvo logs your UPI payments from bank SMS, sorts '
           'them and tells you what it noticed. You just glance.',
@@ -362,14 +356,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 class _Step extends StatelessWidget {
   const _Step({
     required this.hero,
-    required this.title,
+    this.title,
     required this.body,
     this.points = const [],
     this.field,
   });
 
   final Widget hero;
-  final String title;
+
+  /// Large heading under the hero. Welcome has none: its hero already says
+  /// the name and tagline.
+  final String? title;
   final String body;
   final List<(IconData, String)> points;
   final Widget? field;
@@ -385,11 +382,13 @@ class _Step extends StatelessWidget {
           const SizedBox(height: SavvoSpacing.xxl),
           FadeSlideIn(child: Center(child: hero)),
           const SizedBox(height: SavvoSpacing.xl),
-          FadeSlideIn(
-            index: 1,
-            child: Text(title, style: SavvoText.largeTitle.resolve(context)),
-          ),
-          const SizedBox(height: SavvoSpacing.xs),
+          if (title case final title?) ...[
+            FadeSlideIn(
+              index: 1,
+              child: Text(title, style: SavvoText.largeTitle.resolve(context)),
+            ),
+            const SizedBox(height: SavvoSpacing.xs),
+          ],
           FadeSlideIn(
             index: 2,
             child: Text(body, style: SavvoText.secondary.resolve(context)),
@@ -416,6 +415,29 @@ class _Step extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Welcome's hero: the logo, the name set large, and the tagline right
+/// under it.
+class _WelcomeHero extends StatelessWidget {
+  const _WelcomeHero();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      const SavvoLogo(size: 112),
+      const SizedBox(height: SavvoSpacing.md),
+      const SavvoWordmark(size: 36),
+      const SizedBox(height: SavvoSpacing.sm),
+      Text(
+        AppStrings.appTagline,
+        textAlign: TextAlign.center,
+        style: SavvoText.title
+            .copyWith(color: SavvoColors.inkSecondary)
+            .resolve(context),
+      ),
+    ],
+  );
 }
 
 class _IconHero extends StatelessWidget {

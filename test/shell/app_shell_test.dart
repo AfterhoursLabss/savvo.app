@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/app.dart';
+import 'package:savvo/core/strings.dart';
 import 'package:savvo/data/models/category.dart';
 import 'package:savvo/data/models/transaction.dart';
 import 'package:savvo/shell/glass_tab_bar.dart';
@@ -23,10 +24,10 @@ void main() {
       ),
     );
     // The launch logo plays first, then reveals the app.
-    expect(find.text('Every rupee, noticed.'), findsOneWidget);
+    expect(find.text(AppStrings.appTagline), findsOneWidget);
     expect(find.text('UPI expense\ntracker'), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.text('Every rupee, noticed.'), findsNothing);
+    expect(find.text(AppStrings.appTagline), findsNothing);
 
     expect(find.byType(GlassTabBar), findsOneWidget);
     for (final label in ['Home', 'Activity', 'Insights', 'Settings']) {

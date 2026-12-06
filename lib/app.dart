@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
+import 'core/strings.dart';
 import 'core/theme/theme.dart';
 import 'data/app_scope.dart';
 import 'data/category_store.dart';
@@ -70,7 +71,7 @@ class SavvoApp extends StatelessWidget {
                 child: ListenableBuilder(
                   listenable: settings,
                   builder: (context, _) => CupertinoApp(
-                    title: 'Savvo',
+                    title: AppStrings.appName,
                     debugShowCheckedModeBanner: false,
                     theme: buildSavvoTheme(
                       brightness: settings.themeMode.brightness,

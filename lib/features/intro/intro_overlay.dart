@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/strings.dart';
 import '../../core/theme/theme.dart';
 import '../../widgets/savvo_mark.dart';
 import '../../widgets/savvo_wordmark.dart';
@@ -138,7 +139,7 @@ class _IntroOverlayState extends State<IntroOverlay>
                           child: Transform.translate(
                             offset: Offset(0, 12 * (1 - tag)),
                             child: Text(
-                              'Every rupee, noticed.',
+                              AppStrings.appTagline,
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,

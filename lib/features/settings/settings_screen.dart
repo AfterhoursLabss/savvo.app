@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart'
 
 import '../app_usage/usage_settings_section.dart';
 import '../../core/format/currency.dart';
+import '../../core/strings.dart';
 import '../../core/theme/theme.dart';
 import '../../data/category_store.dart';
 import '../../data/models/category.dart';
@@ -265,7 +266,7 @@ class _BrandHeader extends StatelessWidget {
           const SavvoWordmark(),
           const SizedBox(height: SavvoSpacing.xs),
           Text(
-            'Every rupee, noticed.',
+            AppStrings.appTagline,
             style: SavvoText.caption.resolve(context),
           ),
         ],

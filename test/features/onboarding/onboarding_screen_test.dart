@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/app.dart';
+import 'package:savvo/core/strings.dart';
 import 'package:savvo/data/models/category.dart';
 import 'package:savvo/features/quick_add/quick_add_launches.dart';
 import 'package:savvo/shell/app_shell.dart';
@@ -35,8 +36,13 @@ void main() {
     'first run walks through welcome, SMS, alerts, usage, income and budget',
     (tester) async {
       final stores = await pumpFresh(tester);
-      expect(find.text('Every rupee, noticed.'), findsOneWidget);
+      expect(find.text(AppStrings.appTagline), findsOneWidget);
       expect(find.text('UPI expense\ntracker'), findsOneWidget);
+      // The name large, the tagline right under it.
+      expect(
+        tester.getTopLeft(find.text(AppStrings.appTagline)).dy,
+        greaterThan(tester.getBottomLeft(find.text('savvo')).dy),
+      );
       expect(find.byType(AppShell), findsNothing);
 
       await tester.tap(find.text('Get started'));
