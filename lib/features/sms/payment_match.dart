@@ -7,6 +7,56 @@ import 'sms_parser.dart';
 /// can be (when neither has the UPI reference).
 const sameMomentWindow = Duration(minutes: 3);
 
+/// How far apart two reports of one credit card bill payment can arrive.
+/// Card payments (BBPS, CRED) often settle late, so the payment app's "Paid
+/// ₹X to HDFC Credit Card" and the bank's debit SMS can be hours apart; the
+/// same window as a biller's receipt and its bank debit.
+const cardBillWindow = Duration(days: 2);
+
+/// True when [t] is money out paying a credit card bill: "Paid ₹X to HDFC
+/// Credit Card", "for credit card bill", a debit to CRED (cred.club). A
+/// purchase made *with* a credit card doesn't count.
+bool isCardBillPayment(Transaction t) =>
+    t.isDebit && _cardBillPaid.hasMatch(_texts(t));
+
+/// True when [t] could be the other report of a card bill payment: it says
+/// little about the payee ("UPI payment") or mentions a card, CRED, a card
+/// bill or a bill-pay service. A debit card purchase is not.
+bool _mayBeCardBill(Transaction t) {
+  if (hasNoPayee(t)) return true;
+  final text = _texts(t);
+  return !text.contains('debit card') && _cardBillHint.hasMatch(text);
+}
+
+String _texts(Transaction t) => [
+  t.payee,
+  t.rawSms,
+  t.rawNotification,
+].whereType<String>().join(' ').toLowerCase();
+
+final _cardBillPaid = RegExp(
+  r'\b(paid|payment|pay|paying|bill|dues|towards|to|for)\b.{0,40}\bcredit ?card\b'
+  r'|\bcredit ?card\b.{0,20}\b(bill|dues|payment)\b'
+  r'|\bcred\b|cred\.club|\bcard ?bill\b|\bcc (bill|payment|dues)\b',
+);
+
+final _cardBillHint = RegExp(
+  r'credit ?card|\bcred\b|cred\.club|\bcc\b|card|bill ?(desk|pay)|bbps',
+);
+
+/// True when [a] and [b] are two reports (different sources or apps) of one
+/// credit card bill payment: both money out, the same amount, within
+/// [cardBillWindow], one clearly a card bill payment and the other possibly
+/// one ([_mayBeCardBill]). Different UPI references are still two payments
+/// (checked by [samePayment]).
+bool sameCardBill(Transaction a, Transaction b) =>
+    a.isDebit &&
+    b.isDebit &&
+    a.amountPaise == b.amountPaise &&
+    a.date.difference(b.date).abs() <= cardBillWindow &&
+    ((isCardBillPayment(a) && _mayBeCardBill(b)) ||
+        (isCardBillPayment(b) && _mayBeCardBill(a)));
+
 /// True when a payment app alert says the money moved between the user's
 /// own accounts: "Self transfer", "sent to self", "transferred to your own
 /// account", "between your accounts". Merely mentioning an account the
@@ -35,6 +85,8 @@ bool hasNoPayee(Transaction t) => SmsParser.fallbackPayees.contains(t.payee);
 /// True when [a] and [b], from different sources (bank SMS, app
 /// notification), are one payment:
 /// - the same UPI reference and direction, or
+/// - one credit card bill payment reported twice, up to [cardBillWindow]
+///   apart (see [sameCardBill]), or
 /// - the same amount and direction within [sameMomentWindow], with payees
 ///   that look alike or where one has no payee. With [anyPayee] the names
 ///   may differ: a bank SMS and a payment app name the other person
@@ -50,6 +102,7 @@ bool samePayment(Transaction a, Transaction b, {bool anyPayee = false}) {
     if (ra == rb) return true;
     if (_upiRef.hasMatch(ra) && _upiRef.hasMatch(rb)) return false;
   }
+  if (sameCardBill(a, b)) return true;
   return a.amountPaise == b.amountPaise &&
       a.date.difference(b.date).abs() <= sameMomentWindow &&
       (anyPayee || _payeesAlike(a, b));

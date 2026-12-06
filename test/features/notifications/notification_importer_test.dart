@@ -369,6 +369,97 @@ void main() {
     });
   });
 
+  group('a credit card bill reported twice is one payment', () {
+    const cred = 'com.dreamplug.androidapp';
+    const bankApp = 'com.snapwork.hdfc';
+    // Card bill payments settle late, so the reports can be far apart.
+    const later = Duration(minutes: 45);
+    const credSms =
+        'Rs.12,450.00 debited from A/c XX1234 to VPA cred.club@axisb on '
+        '20-11-26. UPI Ref 633301112222';
+
+    test('app alert first, the bank SMS 45 minutes later', () async {
+      await notifications.import([note('₹12,450 paid to HDFC Credit Card')]);
+      final r = await sms.import([bankSms(credSms, after: later)]);
+      expect(r.added, isEmpty);
+      expect(r.merged, 1);
+      final t = store.transactions.single;
+      expect(t.amountPaise, 1245000);
+      expect(t.rawSms, isNotNull);
+      expect(t.rawNotification, contains('Credit Card'));
+    });
+
+    test('the bank SMS first, the CRED alert hours later', () async {
+      await sms.import([bankSms(credSms)]);
+      final r = await notifications.import([
+        note(
+          '₹12,450 paid to ICICI Credit Card',
+          app: cred,
+          after: const Duration(hours: 5),
+        ),
+      ]);
+      expect(r.added, isEmpty);
+      expect(store.transactions, hasLength(1));
+    });
+
+    test('a bank SMS naming no one, an hour after the alert', () async {
+      await notifications.import([note('₹12,450 paid to HDFC Credit Card')]);
+      await sms.import([
+        bankSms(
+          'Rs.12,450.00 debited from A/c XX1234 on 20-11-26 by UPI.',
+          after: const Duration(hours: 1),
+        ),
+      ]);
+      expect(store.transactions, hasLength(1));
+    });
+
+    test('CRED and the bank app both notifying', () async {
+      await notifications.import([
+        note('₹12,450 paid to HDFC Credit Card', app: cred, key: 'a'),
+        note(
+          'Debit alert',
+          text: '₹12,450.00 debited from A/c XX1234 for credit card bill',
+          app: bankApp,
+          key: 'b',
+          after: later,
+        ),
+      ]);
+      expect(store.transactions, hasLength(1));
+    });
+
+    test('still two payments: different UPI references', () async {
+      await notifications.import([
+        note('₹12,450 paid to HDFC Credit Card', text: 'UPI Ref 612345678901'),
+      ]);
+      await sms.import([bankSms(credSms, after: later)]);
+      expect(store.transactions, hasLength(2));
+    });
+
+    test('still two payments: more than 2 days apart', () async {
+      await notifications.import([note('₹12,450 paid to HDFC Credit Card')]);
+      await sms.import([
+        bankSms(
+          'Rs.12,450.00 debited from A/c XX1234 to VPA cred.club@axisb on '
+          '23-11-26. UPI Ref 633301112222',
+          after: const Duration(days: 3),
+        ),
+      ]);
+      expect(store.transactions, hasLength(2));
+    });
+
+    test('still two payments: the other one is a shop, not a card', () async {
+      await notifications.import([note('₹500 paid to HDFC Credit Card')]);
+      await sms.import([
+        bankSms(
+          'Rs.500.00 debited from A/c XX1234 to VPA kumarstores@okaxis on '
+          '21-11-26.',
+          after: const Duration(hours: 20),
+        ),
+      ]);
+      expect(store.transactions, hasLength(2));
+    });
+  });
+
   group('near-duplicates that are two payments', () {
     test('same amount, more than 3 minutes apart', () async {
       await notifications.import([note('₹250 paid to Sharma Snacks')]);
