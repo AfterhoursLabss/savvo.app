@@ -79,7 +79,7 @@ List<Quest> buildQuests(BuildContext context) {
     Quest(
       id: 'category',
       title: 'Fix a category once',
-      hint: 'Nazar learns it for next time',
+      hint: 'Savvo learns it for next time',
       done: categories.categorizer.rules.isNotEmpty,
     ),
     Quest(
@@ -201,7 +201,7 @@ class QuestsCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: SavvoSpacing.xs),
               child: Text(
-                'Badge unlocked: $badge 🏆 You know Nazar inside out.',
+                'Badge unlocked: $badge 🏆 You know Savvo inside out.',
                 style: SavvoText.secondary.resolve(context),
               ),
             )

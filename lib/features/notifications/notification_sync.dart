@@ -8,9 +8,9 @@ import 'notification_importer.dart';
 import 'notification_source.dart';
 
 /// Logs payments from payment app notifications (Android) once the user
-/// turns Nazar on in the system's Notification access screen.
+/// turns Savvo on in the system's Notification access screen.
 ///
-/// Android queues allowlisted payment notifications even while Nazar is
+/// Android queues allowlisted payment notifications even while Savvo is
 /// closed; they are logged at launch, whenever the app returns to the
 /// foreground, and instantly while it is open (reported through
 /// [onNewPayments]). There is no in-app switch: access is the switch.
@@ -40,7 +40,7 @@ class NotificationSync extends ChangeNotifier with WidgetsBindingObserver {
   /// True on Android.
   bool get isSupported => source.isSupported;
 
-  /// True when Nazar may read payment notifications.
+  /// True when Savvo may read payment notifications.
   bool get hasAccess => _hasAccess;
 
   /// Checks access and logs what was queued. Call once at launch.

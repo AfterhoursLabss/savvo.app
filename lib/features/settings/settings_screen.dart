@@ -21,7 +21,7 @@ import '../../widgets/sliver_bottom_inset.dart';
 import 'widgets/appearance_picker.dart';
 import 'widgets/font_picker.dart';
 
-/// Settings tab: appearance (System / Light / Dark), text style (Nazar or
+/// Settings tab: appearance (System / Light / Dark), text style (Savvo or
 /// System), monthly income and budget, data and privacy, and about.
 ///
 /// Rows marked "Soon" are placeholders for later build steps (bank SMS,
@@ -249,7 +249,7 @@ class _SoonTile extends StatelessWidget {
   }
 }
 
-/// Logo, wordmark (with what Nazar is) and tagline above the About section. Tap the logo and
+/// Logo, wordmark (with what Savvo is) and tagline above the About section. Tap the logo and
 /// its tick dips and rises.
 class _BrandHeader extends StatelessWidget {
   const _BrandHeader();

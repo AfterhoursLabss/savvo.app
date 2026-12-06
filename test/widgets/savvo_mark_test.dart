@@ -17,7 +17,7 @@ void main() {
     await tester.pumpWidget(
       const CupertinoApp(home: Center(child: SavvoLogo(size: 64))),
     );
-    await tester.tap(find.bySemanticsLabel('Nazar logo'));
+    await tester.tap(find.bySemanticsLabel('Savvo logo'));
     await tester.pump(const Duration(milliseconds: 120));
     expect(tester.hasRunningAnimations, isTrue);
     await tester.pumpAndSettle();
@@ -30,7 +30,7 @@ void main() {
         home: Center(child: SavvoLogo(size: 64, interactive: false)),
       ),
     );
-    expect(find.bySemanticsLabel('Nazar logo'), findsNothing);
+    expect(find.bySemanticsLabel('Savvo logo'), findsNothing);
     expect(find.byType(SavvoMark), findsOneWidget);
   });
 }

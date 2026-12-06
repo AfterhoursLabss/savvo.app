@@ -14,7 +14,7 @@ import '../notifications/notification_sync.dart';
 import '../sms/sms_sync.dart';
 
 /// First-run welcome, short steps with one big button each:
-/// 1. what Nazar does; 2. privacy, and turning on bank SMS (Android);
+/// 1. what Savvo does; 2. privacy, and turning on bank SMS (Android);
 /// 3. (Android) payment app alerts, for small payments banks don't text
 /// about; 4. (Android) usage access, to ask about money sent with apps
 /// that send no alert for it; 5. monthly income (optional); 6. monthly
@@ -213,7 +213,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 _StepId.budget => SavvoButton(
                   label: _budgetRupees > 0
-                      ? 'Start using Nazar'
+                      ? 'Start using Savvo'
                       : 'Add a budget to start',
                   onPressed: _budgetRupees > 0 ? _next : null,
                 ),
@@ -236,7 +236,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       title: 'Every rupee, noticed.',
       body:
-          'Nazar logs your UPI payments from bank SMS, sorts '
+          'Savvo logs your UPI payments from bank SMS, sorts '
           'them and tells you what it noticed. You just glance.',
       points: [
         (CupertinoIcons.envelope_fill, 'Reads bank SMS, logs payments'),
@@ -267,7 +267,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       hero: _IconHero(CupertinoIcons.bell_fill),
       title: 'Catch the small ones too',
       body:
-          'Banks skip SMS for small UPI payments, like a ₹20 chai. Nazar can '
+          'Banks skip SMS for small UPI payments, like a ₹20 chai. Savvo can '
           'log them from your payment app alerts instead.',
       points: [
         (
@@ -280,7 +280,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         (
           CupertinoIcons.slider_horizontal_3,
-          'Turn Nazar on in the next screen, off any time',
+          'Turn Savvo on in the next screen, off any time',
         ),
       ],
     ),
@@ -289,7 +289,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: 'And money you send',
       body:
           "Google Pay and PhonePe don't alert you about money you send. "
-          'Nazar can notice you used one and ask if you paid.',
+          'Savvo can notice you used one and ask if you paid.',
       points: [
         (
           CupertinoIcons.checkmark_shield_fill,
@@ -301,7 +301,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         (
           CupertinoIcons.slider_horizontal_3,
-          'Turn Nazar on in the next screen, off any time',
+          'Turn Savvo on in the next screen, off any time',
         ),
       ],
     ),
@@ -322,7 +322,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: _incomeRupees > 0
           ? 'Spending 70–80% of ${formatRupees(_incomeRupees * 100)} '
                 'leaves the rest for savings.'
-          : 'A monthly budget. Nazar tells you when you are '
+          : 'A monthly budget. Savvo tells you when you are '
                 'getting close.',
       field: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

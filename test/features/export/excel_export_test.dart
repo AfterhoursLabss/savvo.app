@@ -76,7 +76,7 @@ void main() {
         .expand((r) => r)
         .map((c) => c?.value.toString())
         .toList();
-    expect(cells, contains('Nazar expense report'));
+    expect(cells, contains('Savvo expense report'));
     expect(cells, contains('Spending by category'));
     expect(cells, containsAll(['Food', 'Travel']));
   });

@@ -25,12 +25,12 @@ class NotificationSettingsSection extends StatelessWidget {
         content: const Padding(
           padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
-            'Banks skip SMS for small UPI payments. Nazar can log them from '
+            'Banks skip SMS for small UPI payments. Savvo can log them from '
             'UPI and bank app alerts (Google Pay, PhonePe, Paytm…) instead. '
             'Only the apps listed in Settings are read, on this phone; '
             'nothing is uploaded.\n\n'
-            'Turn Nazar on in the next screen. If Android says it\'s a '
-            'restricted setting, allow it from Nazar\'s App info (⋮ menu).',
+            'Turn Savvo on in the next screen. If Android says it\'s a '
+            'restricted setting, allow it from Savvo\'s App info (⋮ menu).',
             textAlign: TextAlign.left,
           ),
         ),

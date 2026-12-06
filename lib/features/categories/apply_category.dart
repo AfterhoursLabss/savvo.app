@@ -6,7 +6,7 @@ import '../../data/models/category.dart';
 import '../../data/models/transaction.dart';
 import '../../widgets/toast.dart';
 
-/// Sets [t]'s category because the user chose it: Nazar learns it for this
+/// Sets [t]'s category because the user chose it: Savvo learns it for this
 /// payee and moves the payee's other uncategorised payments too, saying so
 /// in a toast.
 Future<void> applyCategory(

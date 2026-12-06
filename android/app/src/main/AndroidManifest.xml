@@ -11,7 +11,7 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
     <application
-        android:label="Nazar"
+        android:label="Savvo"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -42,11 +42,11 @@
         </activity>
         <!-- Payment app notifications (Google Pay, PhonePe…) for small UPI
              payments banks send no SMS about. Only works after the user turns
-             Nazar on in Settings > Notification access. Only allowlisted
+             Savvo on in Settings > Notification access. Only allowlisted
              payment apps are read; nothing leaves the phone. -->
         <service
             android:name=".PaymentNotificationListener"
-            android:label="Nazar payment alerts"
+            android:label="Savvo payment alerts"
             android:exported="false"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
@@ -56,7 +56,7 @@
         <!-- Home screen widget: one tap into Quick add with a category. -->
         <receiver
             android:name=".QuickAddWidget"
-            android:label="Nazar quick add"
+            android:label="Savvo quick add"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

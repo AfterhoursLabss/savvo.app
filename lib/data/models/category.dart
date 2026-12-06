@@ -9,7 +9,7 @@ import '../../core/theme/colors.dart';
 /// user creates. Both are looked up by [id], which is what gets stored with
 /// each payment, so a built-in id must never change.
 ///
-/// The [description] matters: Nazar matches payees and Quick add text against
+/// The [description] matters: Savvo matches payees and Quick add text against
 /// it to pick the category automatically, so custom categories require one.
 @immutable
 class Category {

@@ -63,7 +63,7 @@ Future<ShareResult> shareExport(
   return SharePlus.instance.share(
     ShareParams(
       files: [XFile(file.path, mimeType: format.mimeType)],
-      subject: 'Nazar expense report',
+      subject: 'Savvo expense report',
       sharePositionOrigin: origin,
     ),
   );

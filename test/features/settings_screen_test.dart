@@ -51,7 +51,7 @@ void main() {
     expect(stores.settings.themeMode, AppThemeMode.dark);
   });
 
-  testWidgets('Nazar text style is the default; System can be picked', (
+  testWidgets('Savvo text style is the default; System can be picked', (
     tester,
   ) async {
     tester.view

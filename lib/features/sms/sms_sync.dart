@@ -67,7 +67,7 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
     return r;
   }
 
-  /// Sends the user to Nazar's App info page to grant SMS by hand (needed
+  /// Sends the user to Savvo's App info page to grant SMS by hand (needed
   /// when Android blocks the prompt for apps installed from a file). When
   /// they come back with permission, SMS is turned on automatically.
   Future<void> openSettingsToGrant() async {

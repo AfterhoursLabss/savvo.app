@@ -59,7 +59,7 @@ void main() {
 
     for (final title in [
       "What's left of your income",
-      'Nazar noticed',
+      'Savvo noticed',
       'Add in a second',
       'Every payment',
       'Where it all goes',

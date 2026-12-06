@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../core/theme/theme.dart';
 
-/// The Nazar logo (the rising tick) with a little life: tap it and the
+/// The Savvo logo (the rising tick) with a little life: tap it and the
 /// lower half dips, then springs back up past the line, like a chart
 /// recovering. It never moves on its own.
 ///
@@ -58,7 +58,7 @@ class _SavvoLogoState extends State<SavvoLogo>
     );
     if (!widget.interactive) return ExcludeSemantics(child: mark);
     return Semantics(
-      label: 'Nazar logo',
+      label: 'Savvo logo',
       child: GestureDetector(
         onTap: () {
           HapticFeedback.lightImpact();
@@ -122,7 +122,7 @@ class SavvoMark extends StatelessWidget {
 }
 
 /// Paints the mark in a 64×64 design space scaled to the canvas. Same
-/// geometry as `branding/logo/nazar-mark.svg`.
+/// geometry as `branding/logo/savvo-mark.svg`.
 class _MarkPainter extends CustomPainter {
   _MarkPainter({required this.drop, required this.top, required this.bottom});
 

@@ -49,7 +49,7 @@ final List<TourStep> defaultTourSteps = [
   ),
   TourStep(
     key: TourKeys.nudges,
-    title: 'Nazar noticed',
+    title: 'Savvo noticed',
     body:
         'Swipe for heads-ups, tips and fun facts about where your money goes.',
   ),
@@ -57,7 +57,7 @@ final List<TourStep> defaultTourSteps = [
     key: TourKeys.tabBar,
     slot: 2,
     title: 'Add in a second',
-    body: 'Paid in cash? Tap + and type "200 petrol". Nazar sorts it.',
+    body: 'Paid in cash? Tap + and type "200 petrol". Savvo sorts it.',
   ),
   TourStep(
     key: TourKeys.tabBar,
@@ -77,7 +77,7 @@ final List<TourStep> defaultTourSteps = [
 /// spotlight on one part at a time, a speech card with "+20 XP", an XP bar,
 /// and a badge with confetti at the end. Tap anywhere or Next to advance.
 ///
-/// Steps whose widget isn't on screen (e.g. no "Nazar noticed" yet) are
+/// Steps whose widget isn't on screen (e.g. no "Savvo noticed" yet) are
 /// skipped. Calls [onDone] once when the tour ends, with `completed` false
 /// when it was skipped (no XP for skipping).
 class TourOverlay extends StatefulWidget {

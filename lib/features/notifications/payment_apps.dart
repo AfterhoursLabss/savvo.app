@@ -1,4 +1,4 @@
-/// A payment app whose notifications Nazar may read.
+/// A payment app whose notifications Savvo may read.
 class PaymentApp {
   /// Creates an entry.
   const PaymentApp(this.name, {this.bank});
@@ -21,7 +21,7 @@ String paymentAppNames() {
 /// Everything else is ignored by the listener and never stored.
 ///
 /// Keep in sync with `PAYMENT_APPS` in
-/// android/app/src/main/kotlin/app/nazar/nazar/PaymentNotificationListener.kt.
+/// android/app/src/main/kotlin/com/oxvishall/savvo/PaymentNotificationListener.kt.
 const paymentApps = <String, PaymentApp>{
   'com.google.android.apps.nbu.paisa.user': PaymentApp('Google Pay'),
   'com.phonepe.app': PaymentApp('PhonePe'),

@@ -25,7 +25,7 @@ enum NudgeKind {
   final String label;
 }
 
-/// One message on Home's "Nazar noticed" cards.
+/// One message on Home's "Savvo noticed" cards.
 class Nudge {
   /// Creates a nudge.
   const Nudge({

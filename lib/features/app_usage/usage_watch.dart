@@ -4,7 +4,7 @@ import 'app_sessions.dart';
 import 'usage_source.dart';
 
 /// Keeps the last day's payment app [sessions] (Android, once the user
-/// turns Nazar on in Usage access), read at launch and whenever the app
+/// turns Savvo on in Usage access), read at launch and whenever the app
 /// comes back to the front. Home asks about the ones with no payment
 /// logged ([findUnloggedSessions]). Nothing runs in the background.
 class UsageWatch extends ChangeNotifier with WidgetsBindingObserver {
@@ -25,7 +25,7 @@ class UsageWatch extends ChangeNotifier with WidgetsBindingObserver {
   /// True on Android.
   bool get isSupported => source.isSupported;
 
-  /// True when Nazar may see when payment apps were open.
+  /// True when Savvo may see when payment apps were open.
   bool get hasAccess => _hasAccess;
 
   /// Payment app sessions in the last [lookback], oldest first.

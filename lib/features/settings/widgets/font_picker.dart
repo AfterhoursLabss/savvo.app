@@ -6,7 +6,7 @@ import '../../../data/settings_store.dart';
 import '../../../widgets/pressable.dart';
 import '../../../widgets/theme_reveal.dart';
 
-/// Two cards, "Nazar" and "System", each written in its own font so you
+/// Two cards, "Savvo" and "System", each written in its own font so you
 /// see the difference before choosing. Switching uses the same circular
 /// reveal as the appearance picker.
 class FontPicker extends StatelessWidget {
@@ -120,7 +120,7 @@ class _FontCard extends StatelessWidget {
                 Text('₹1,250 · Swiggy', style: inFont(SavvoText.bodyStrong)),
                 Text(
                   font == AppFont.savvo
-                      ? 'Nazar · default'
+                      ? 'Savvo · default'
                       : 'Your phone\'s font',
                   style: inFont(SavvoText.caption),
                 ),

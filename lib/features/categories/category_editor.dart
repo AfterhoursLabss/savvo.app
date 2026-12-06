@@ -23,7 +23,7 @@ Future<Category?> showCategoryEditor(
 }
 
 /// Bottom sheet to create or edit a custom category: name, description
-/// (required: Nazar uses it to recognise payments), icon and colour, with a
+/// (required: Savvo uses it to recognise payments), icon and colour, with a
 /// live preview. Saving a new category re-checks payments still in Other.
 class CategoryEditor extends StatefulWidget {
   /// Creates the editor; [existing] edits a custom category.
@@ -190,7 +190,7 @@ class _CategoryEditorState extends State<CategoryEditor> {
               ),
               const SizedBox(height: SavvoSpacing.xxs),
               Text(
-                'Required. Nazar matches payees against these words to file '
+                'Required. Savvo matches payees against these words to file '
                 'payments here automatically.',
                 style: SavvoText.caption.resolve(context),
               ),

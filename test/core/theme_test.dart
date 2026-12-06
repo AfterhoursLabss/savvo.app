@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/core/theme/theme.dart';
 
 void main() {
-  test('Nazar font applies to every text style in the theme', () {
-    final t = buildSavvoTheme(fontFamily: nazarFontFamily).textTheme;
+  test('Savvo font applies to every text style in the theme', () {
+    final t = buildSavvoTheme(fontFamily: savvoFontFamily).textTheme;
     for (final s in [
       t.textStyle,
       t.actionTextStyle,

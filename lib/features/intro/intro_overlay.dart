@@ -9,7 +9,7 @@ import '../../widgets/savvo_wordmark.dart';
 ///
 /// It picks up exactly where the native splash leaves off (same background,
 /// same mark at the same size), then: the lower half of the mark dips and
-/// springs back up (the tick rises), the "nazar | UPI expense tracker" wordmark and tagline rise
+/// springs back up (the tick rises), the "savvo | UPI expense tracker" wordmark and tagline rise
 /// in, and finally the mark zooms toward the viewer while the overlay fades
 /// to reveal Home. Tap to skip.
 ///

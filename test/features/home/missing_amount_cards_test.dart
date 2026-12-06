@@ -22,7 +22,7 @@ void main() {
       );
 
   // Yesterday 10 AM: ₹10,000 left. Today 11 AM: ₹300 paid, ₹9,580 left, so
-  // ₹120 went somewhere Nazar didn't see.
+  // ₹120 went somewhere Savvo didn't see.
   final yesterday = testNow.subtract(const Duration(hours: 26));
   final today = testNow.subtract(const Duration(hours: 1));
 

@@ -24,7 +24,7 @@ class SmsSettingsSection extends StatelessWidget {
         content: const Padding(
           padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
-            'Nazar reads only messages from banks (never personal chats), '
+            'Savvo reads only messages from banks (never personal chats), '
             'right here on your phone. Nothing is uploaded. It will add your '
             'last 6 months of payments now.',
           ),
@@ -64,12 +64,12 @@ class SmsSettingsSection extends StatelessWidget {
         content: const Padding(
           padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
-            'Android didn\'t give Nazar SMS access. If Nazar was installed '
+            'Android didn\'t give Savvo SMS access. If Savvo was installed '
             'from a file, Android blocks it until you allow it:\n\n'
             '1. Tap Open settings\n'
             '2. Tap ⋮ (top right) → Allow restricted settings\n'
             '3. Permissions → SMS → Allow\n\n'
-            'Then come back; Nazar finishes the rest.',
+            'Then come back; Savvo finishes the rest.',
             textAlign: TextAlign.left,
           ),
         ),

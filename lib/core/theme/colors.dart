@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-/// Every colour Nazar uses. Screens must take colours from here, never from
+/// Every colour Savvo uses. Screens must take colours from here, never from
 /// hex literals.
 ///
 /// Values that change between light and dark mode are

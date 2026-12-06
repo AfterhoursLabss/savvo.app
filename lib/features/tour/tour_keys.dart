@@ -9,7 +9,7 @@ abstract final class TourKeys {
   /// Home's income card.
   static final income = GlobalKey(debugLabel: 'tour-income');
 
-  /// Home's "Nazar noticed" cards.
+  /// Home's "Savvo noticed" cards.
   static final nudges = GlobalKey(debugLabel: 'tour-nudges');
 
   /// The floating tab bar; tour steps point at its slots.

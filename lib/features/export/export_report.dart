@@ -265,22 +265,22 @@ class ExportReport {
   /// True when there is nothing in the period.
   bool get isEmpty => transactions.isEmpty;
 
-  /// Suggested file name without extension: "nazar-report-2026-11" for a
-  /// calendar month, "nazar-report-cycle-2026-10-25" for a salary-day
-  /// cycle, "nazar-report-2026-10-01-to-2026-10-15" for custom dates, else
-  /// e.g. "nazar-report-7d-2026-11-29".
+  /// Suggested file name without extension: "savvo-report-2026-11" for a
+  /// calendar month, "savvo-report-cycle-2026-10-25" for a salary-day
+  /// cycle, "savvo-report-2026-10-01-to-2026-10-15" for custom dates, else
+  /// e.g. "savvo-report-7d-2026-11-29".
   String get fileStem {
     String two(int v) => v.toString().padLeft(2, '0');
     String day(DateTime d) => '${d.year}-${two(d.month)}-${two(d.day)}';
     if (range == ExportRange.custom) {
-      return 'nazar-report-${day(from)}-to-${day(to)}';
+      return 'savvo-report-${day(from)}-to-${day(to)}';
     }
     if (range.isCalendarMonth) {
       return cycle.isCalendar
-          ? 'nazar-report-${from.year}-${two(from.month)}'
-          : 'nazar-report-cycle-${day(from)}';
+          ? 'savvo-report-${from.year}-${two(from.month)}'
+          : 'savvo-report-cycle-${day(from)}';
     }
-    return 'nazar-report-${range.short}-'
+    return 'savvo-report-${range.short}-'
         '${to.year}-${two(to.month)}-${two(to.day)}';
   }
 }

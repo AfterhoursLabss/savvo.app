@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-/// Three dots that rise and brighten one after another: Nazar's loading
+/// Three dots that rise and brighten one after another: Savvo's loading
 /// indicator for buttons and inline waits.
 class DotsLoader extends StatefulWidget {
   /// Creates a loader in [color]; each dot is [size] points.

@@ -43,7 +43,7 @@ void main() {
     expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
     expect(bytes.length, greaterThan(10000));
 
-    final out = Platform.environment['NAZAR_PDF_OUT'];
+    final out = Platform.environment['SAVVO_PDF_OUT'];
     if (out != null) File(out).writeAsBytesSync(bytes);
   });
 

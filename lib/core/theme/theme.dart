@@ -9,8 +9,8 @@ export 'illustration_colors.dart';
 export 'spacing.dart';
 export 'text_styles.dart';
 
-/// Font family for the "Nazar" text style (bundled Poppins).
-const nazarFontFamily = 'Poppins';
+/// Font family for the "Savvo" text style (bundled Poppins).
+const savvoFontFamily = 'Poppins';
 
 /// Builds the app-wide [CupertinoThemeData].
 ///

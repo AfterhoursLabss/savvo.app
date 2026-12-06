@@ -25,10 +25,10 @@ class UsageSettingsSection extends StatelessWidget {
           padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
             "Google Pay and PhonePe don't alert you about money you send. "
-            'With Usage access, Nazar sees when a payment app was open and, '
+            'With Usage access, Savvo sees when a payment app was open and, '
             'if nothing was logged, asks on Home whether you paid. It never '
             'sees the screen, and nothing is uploaded.\n\n'
-            'Turn Nazar on in the next screen.',
+            'Turn Savvo on in the next screen.',
             textAlign: TextAlign.left,
           ),
         ),
@@ -55,7 +55,7 @@ class UsageSettingsSection extends StatelessWidget {
     return CupertinoListSection.insetGrouped(
       header: const Text('Money you send'),
       footer: const Text(
-        'Payment apps send no alert for money you send. Nazar asks on Home '
+        'Payment apps send no alert for money you send. Savvo asks on Home '
         'when one was open and nothing was logged. Only when, never what '
         'was on screen.',
       ),

@@ -68,7 +68,7 @@ void main() {
       expect(find.text('35000'), findsOneWidget);
       await tester.tap(find.text('80% of income'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Start using Nazar'));
+      await tester.tap(find.text('Start using Savvo'));
       await tester.pumpAndSettle();
 
       expect(stores.settings.onboardingDone, isTrue);

@@ -1,5 +1,5 @@
 name: savvo
-description: "Nazar: logs every UPI payment from bank SMS. Every rupee, noticed."
+description: "Savvo: logs every UPI payment from bank SMS. Every rupee, noticed."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -33,7 +33,7 @@ flutter:
     - assets/fonts/NotoSans-Bold.ttf
 
   fonts:
-    # "Nazar" text style (the default): Poppins by Indian Type Foundry (OFL).
+    # "Savvo" text style (the default): Poppins by Indian Type Foundry (OFL).
     # Has the rupee sign and Devanagari, so नज़र renders too.
     - family: Poppins
       fonts:

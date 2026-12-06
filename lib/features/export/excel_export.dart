@@ -93,7 +93,7 @@ String _period(ExportReport r) =>
 // ---- Sheets ----------------------------------------------------------------
 
 void _summarySheet(Sheet s, ExportReport r) {
-  _put(s, 0, 0, TextCellValue('Nazar expense report'), _title());
+  _put(s, 0, 0, TextCellValue('Savvo expense report'), _title());
   _put(s, 0, 1, TextCellValue('${r.title} · ${_period(r)}'), _muted());
   _put(
     s,

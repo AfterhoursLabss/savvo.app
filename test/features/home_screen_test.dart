@@ -162,7 +162,7 @@ void main() {
     expect(find.text('Over your income'), findsOneWidget);
     expect(find.text('-₹2,000'), findsOneWidget);
     expect(find.text('You spent ₹2,000 more than your income'), findsOneWidget);
-    expect(find.text('Nazar noticed'), findsOneWidget);
+    expect(find.text('Savvo noticed'), findsOneWidget);
     expect(find.text('Spending is ahead of your income'), findsOneWidget);
   });
 

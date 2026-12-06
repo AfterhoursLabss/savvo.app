@@ -13,7 +13,7 @@ import 'features/sms/sms_sync.dart';
 import 'shell/app_shell.dart';
 import 'widgets/theme_reveal.dart';
 
-/// Root widget: provides the stores and the Nazar theme, then shows the
+/// Root widget: provides the stores and the Savvo theme, then shows the
 /// first-run welcome ([OnboardingScreen]) or the tab shell.
 ///
 /// The theme follows [SettingsStore.themeMode] (system, light or dark);
@@ -70,7 +70,7 @@ class SavvoApp extends StatelessWidget {
                 child: ListenableBuilder(
                   listenable: settings,
                   builder: (context, _) => CupertinoApp(
-                    title: 'Nazar',
+                    title: 'Savvo',
                     debugShowCheckedModeBanner: false,
                     theme: buildSavvoTheme(
                       brightness: settings.themeMode.brightness,

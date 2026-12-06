@@ -4,7 +4,7 @@ import 'categorize.dart';
 import 'models/category.dart';
 import 'repositories/category_repository.dart';
 
-/// The user's own categories and what Nazar learned from their corrections.
+/// The user's own categories and what Savvo learned from their corrections.
 ///
 /// Keeps [Category.custom] in sync (so payments can look their category up
 /// by id) and builds the [categorizer] used for new and re-checked payments.
@@ -34,7 +34,7 @@ class CategoryStore extends ChangeNotifier {
   }
 
   /// Creates a custom category. [label] and [description] must not be
-  /// empty; the description is what lets Nazar recognise its payments.
+  /// empty; the description is what lets Savvo recognise its payments.
   Future<Category> add({
     required String label,
     required String description,

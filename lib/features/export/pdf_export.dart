@@ -39,8 +39,8 @@ Future<Uint8List> buildPdfReport(
   required pw.Font bold,
 }) {
   final doc = pw.Document(
-    title: 'Nazar expense report',
-    author: 'Nazar',
+    title: 'Savvo expense report',
+    author: 'Savvo',
     theme: pw.ThemeData.withFont(base: regular, bold: bold),
   );
 
@@ -102,7 +102,7 @@ pw.Widget _header(ExportReport r) {
             pw.Row(
               children: [
                 pw.Text(
-                  'nazar',
+                  'savvo',
                   style: pw.TextStyle(
                     fontSize: 22,
                     fontWeight: pw.FontWeight.bold,
@@ -402,7 +402,7 @@ pw.Widget _footer(pw.Context context) {
     child: pw.Row(
       children: [
         pw.Text(
-          'Nazar · ${SavvoWordmark.descriptor} · Made on your device; your data never left it.',
+          'Savvo · ${SavvoWordmark.descriptor} · Made on your device; your data never left it.',
           style: const pw.TextStyle(fontSize: 8, color: _grey),
         ),
         pw.Spacer(),

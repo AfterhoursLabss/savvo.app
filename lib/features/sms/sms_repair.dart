@@ -6,7 +6,7 @@ import 'sms_importer.dart';
 import 'sms_parser.dart';
 
 /// Fills in the account and the balance after the payment on bank SMS
-/// payments saved before Nazar read them (schema 5), so the missing-money
+/// payments saved before Savvo read them (schema 5), so the missing-money
 /// check also works on older payments. Returns how many changed.
 Future<int> backfillSmsAccounts(TransactionStore store) async {
   final changed = <Transaction>[];

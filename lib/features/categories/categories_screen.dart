@@ -14,7 +14,7 @@ void openCategoriesScreen(BuildContext context) {
 }
 
 /// All categories: the user's own (tap to edit, + to add) and the
-/// built-ins, each with the description Nazar matches payments against.
+/// built-ins, each with the description Savvo matches payments against.
 class CategoriesScreen extends StatelessWidget {
   /// Creates the screen.
   const CategoriesScreen({super.key});

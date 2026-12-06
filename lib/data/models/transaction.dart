@@ -110,7 +110,7 @@ class Transaction {
   /// Name of the payment app that notified about it ("Google Pay").
   final String? app;
 
-  /// Where Nazar got this payment from, for the detail screen and Export:
+  /// Where Savvo got this payment from, for the detail screen and Export:
   /// "Bank SMS", "Google Pay notification", "Bank SMS + Google Pay",
   /// "Added by you".
   String get sourceLabel => switch (source) {

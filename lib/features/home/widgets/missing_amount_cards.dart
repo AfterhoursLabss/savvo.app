@@ -13,7 +13,7 @@ import '../balance_gaps.dart';
 import 'action_pill.dart';
 
 /// "Missing amount" cards on Home: money that left a bank account without
-/// Nazar logging it (see [findBalanceGaps]), with three choices: add it as
+/// Savvo logging it (see [findBalanceGaps]), with three choices: add it as
 /// an expense (Quick add, amount filled in, the user picks the category),
 /// it was a cash withdrawal, or ignore. Nothing is added without a tap.
 ///

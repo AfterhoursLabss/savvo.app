@@ -32,8 +32,8 @@ enum AppThemeMode {
 
 /// Which typeface the app uses.
 enum AppFont {
-  /// Nazar's own style (Poppins): rounder, friendlier. The default.
-  savvo('Nazar', 'Poppins'),
+  /// Savvo's own style (Poppins): rounder, friendlier. The default.
+  savvo('Savvo', 'Poppins'),
 
   /// The phone's font: SF Pro on iPhone, Roboto on Android.
   system('System', null);

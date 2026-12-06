@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-/// Colours for Home's background illustration and the Nazar noticed tiles.
+/// Colours for Home's background illustration and the Savvo noticed tiles.
 /// Each pair is (light mode, dark mode); the dark ones are deep tints so the
 /// cards glow softly instead of glaring.
 abstract final class SavvoIllustration {

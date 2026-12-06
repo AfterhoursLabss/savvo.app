@@ -77,7 +77,7 @@ void main() {
     expect(report.categories.first.share, closeTo(0.8, 0.001));
     expect(report.periods.map((p) => p.start.day), [25, 29]);
     expect(report.periods.last.paise, 40000);
-    expect(report.fileStem, 'nazar-report-7d-2026-11-29');
+    expect(report.fileStem, 'savvo-report-7d-2026-11-29');
   });
 
   test('long ranges group by month', () {
@@ -113,7 +113,7 @@ void main() {
     expect(report.receivedPaise, 300000);
     expect(report.netPaise, 275000);
     expect(report.paymentCount, 1);
-    expect(report.fileStem, 'nazar-report-2026-11');
+    expect(report.fileStem, 'savvo-report-2026-11');
 
     final last = ExportReport.build(
       all: all,
@@ -121,7 +121,7 @@ void main() {
       now: now,
     );
     expect(last.transactions.map((t) => t.id), ['b']);
-    expect(last.fileStem, 'nazar-report-2026-10');
+    expect(last.fileStem, 'savvo-report-2026-10');
   });
 
   test('custom dates cover whole days, salary to salary', () {
@@ -138,7 +138,7 @@ void main() {
     );
     expect(report.transactions.map((t) => t.id), ['a', 'b']);
     expect(report.spentPaise, 3000);
-    expect(report.fileStem, 'nazar-report-2026-10-25-to-2026-11-24');
+    expect(report.fileStem, 'savvo-report-2026-10-25-to-2026-11-24');
   });
 
   test('This and Last month follow a salary-day cycle', () {
@@ -156,7 +156,7 @@ void main() {
     );
     expect(current.title, 'This cycle');
     expect(current.transactions.map((t) => t.id), ['a']);
-    expect(current.fileStem, 'nazar-report-cycle-2026-11-25');
+    expect(current.fileStem, 'savvo-report-cycle-2026-11-25');
 
     final last = ExportReport.build(
       all: all,

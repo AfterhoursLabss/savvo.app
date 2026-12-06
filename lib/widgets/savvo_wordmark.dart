@@ -2,21 +2,21 @@ import 'package:flutter/cupertino.dart';
 
 import '../core/theme/theme.dart';
 
-/// The "nazar" wordmark with what the app is beside it, after a thin rule:
-/// `nazar | UPI expense tracker`. Same lockup as
+/// The "savvo" wordmark with what the app is beside it, after a thin rule:
+/// `savvo | UPI expense tracker`. Same lockup as
 /// `branding/export/logo-lockup.png`, so the name never appears without
-/// saying what Nazar does.
+/// saying what Savvo does.
 class SavvoWordmark extends StatelessWidget {
-  /// Creates the lockup with "nazar" set at [size] points.
+  /// Creates the lockup with "savvo" set at [size] points.
   const SavvoWordmark({super.key, this.size = 28, this.color, this.accent});
 
   /// What sits beside the name, everywhere it appears.
   static const descriptor = 'UPI expense tracker';
 
-  /// Font size of "nazar"; the descriptor and rule scale with it.
+  /// Font size of "savvo"; the descriptor and rule scale with it.
   final double size;
 
-  /// Colour of "nazar". Defaults to [SavvoColors.ink].
+  /// Colour of "savvo". Defaults to [SavvoColors.ink].
   final Color? color;
 
   /// Colour of the rule and descriptor. Defaults to [SavvoColors.deepMint].
@@ -29,13 +29,13 @@ class SavvoWordmark extends StatelessWidget {
     final tint =
         accent ?? CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     return Semantics(
-      label: 'nazar, $descriptor',
+      label: 'savvo, $descriptor',
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'nazar',
+            'savvo',
             style: SavvoText.title
                 .copyWith(
                   fontSize: size,

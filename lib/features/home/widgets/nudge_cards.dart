@@ -5,7 +5,7 @@ import '../../../core/theme/theme.dart';
 import '../../../widgets/category_tile.dart';
 import '../nudges.dart';
 
-/// "Nazar noticed": swipeable cards with what the app noticed about this
+/// "Savvo noticed": swipeable cards with what the app noticed about this
 /// month (see [NudgeEngine]), with page dots. Hidden when there's nothing
 /// to say.
 class NudgeCards extends StatefulWidget {
@@ -42,7 +42,7 @@ class _NudgeCardsState extends State<NudgeCards> {
           child: Row(
             children: [
               Text(
-                'Nazar noticed',
+                'Savvo noticed',
                 style: SavvoText.sectionHeader.resolve(context),
               ),
               const Spacer(),
@@ -149,7 +149,7 @@ class _NudgeLook {
   final String badge;
 }
 
-/// One Nazar noticed tile, designed per kind by its gradient, badge and a
+/// One Savvo noticed tile, designed per kind by its gradient, badge and a
 /// big faded icon: heads up (warm peach, warning sign), nice (mint, thumbs
 /// up), tip (butter yellow, bulb), fun fact (lavender to sky, quote). The
 /// icons pop in when the tile is first shown.

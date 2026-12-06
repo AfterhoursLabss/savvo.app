@@ -7,9 +7,9 @@ void main() {
     await tester.pumpWidget(
       const CupertinoApp(home: Center(child: SavvoWordmark())),
     );
-    expect(find.text('nazar'), findsOneWidget);
+    expect(find.text('savvo'), findsOneWidget);
     expect(find.text('UPI expense\ntracker'), findsOneWidget);
     // Screen readers hear it as one phrase.
-    expect(find.bySemanticsLabel('nazar, UPI expense tracker'), findsOneWidget);
+    expect(find.bySemanticsLabel('savvo, UPI expense tracker'), findsOneWidget);
   });
 }

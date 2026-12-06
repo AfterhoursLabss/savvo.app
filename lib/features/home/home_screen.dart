@@ -34,7 +34,7 @@ import 'widgets/week_chart.dart';
 /// than the logged payments, see [findBalanceGaps]); a "Did you pay with …?"
 /// card (a payment app was open with nothing logged, see
 /// [findUnloggedSessions]); getting-started quests; the 7-day chart you can
-/// scrub; "Nazar noticed" tiles (see `NudgeEngine`); the 5 latest payments.
+/// scrub; "Savvo noticed" tiles (see `NudgeEngine`); the 5 latest payments.
 ///
 /// Quick add lives in the centre of the tab bar, reachable from every tab.
 class HomeScreen extends StatefulWidget {

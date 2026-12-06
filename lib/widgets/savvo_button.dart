@@ -13,7 +13,7 @@ enum SavvoButtonStyle {
   tinted,
 }
 
-/// Nazar's pill button. Every state stays readable in light and dark mode:
+/// Savvo's pill button. Every state stays readable in light and dark mode:
 ///
 /// - **enabled**: Deep Mint fill, contrasting text ([SavvoColors.onAccent]);
 /// - **disabled** ([onPressed] null): a solid grey fill with clearly legible

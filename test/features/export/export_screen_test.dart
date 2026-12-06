@@ -41,15 +41,15 @@ void main() {
     expect(find.text('1 payment · ₹1,000'), findsOneWidget); // last month
     expect(find.text('2 payments · ₹1,250'), findsNWidgets(2));
     expect(find.text('Export Excel & share'), findsOneWidget);
-    expect(find.text('nazar-report-2026-11.xlsx'), findsOneWidget);
+    expect(find.text('savvo-report-2026-11.xlsx'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel(RegExp('^PDF')));
     await tester.pumpAndSettle();
     expect(find.text('Export PDF & share'), findsOneWidget);
-    expect(find.text('nazar-report-2026-11.pdf'), findsOneWidget);
+    expect(find.text('savvo-report-2026-11.pdf'), findsOneWidget);
 
     await tester.tap(find.text('Last 24 hours'));
     await tester.pumpAndSettle();
-    expect(find.text('nazar-report-24h-2026-11-20.pdf'), findsOneWidget);
+    expect(find.text('savvo-report-24h-2026-11-20.pdf'), findsOneWidget);
   });
 }

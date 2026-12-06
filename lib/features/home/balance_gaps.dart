@@ -1,6 +1,6 @@
 import '../../data/models/transaction.dart';
 
-/// Money that left a bank account without Nazar logging it: the balance in
+/// Money that left a bank account without Savvo logging it: the balance in
 /// one bank SMS is lower than the previous SMS's balance minus what was
 /// logged in between. Usually small UPI payments the bank didn't text about.
 class BalanceGap {
