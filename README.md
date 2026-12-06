@@ -1,4 +1,4 @@
-<p align="center"><img src="branding/export/logo-animated.gif" width="200" alt="Savvo animated logo"></p>
+<p align="center"><img src="branding/export/logo-animated.gif?v=savvo" width="200" alt="Savvo animated logo"></p>
 
 # Savvo: UPI Expense Tracker
 
@@ -6,7 +6,7 @@
 
 > Formerly called Nazar.
 
-![Savvo: get savvy with your money.](branding/export/cover-1200x630.png)
+![Savvo: get savvy with your money.](branding/export/cover-1200x630.png?v=savvo)
 
 Savvo, the UPI expense tracker, logs every UPI payment by itself from bank SMS,
 categorizes it, and only asks you to tap to confirm or correct. Data stays on the phone unless you turn on backup.
