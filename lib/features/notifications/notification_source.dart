@@ -11,7 +11,7 @@ abstract interface class NotificationSource {
   /// True on Android. iPhone apps can't read other apps' notifications.
   bool get isSupported;
 
-  /// Whether the user turned Nazar on in Notification access.
+  /// Whether the user turned Savvo on in Notification access.
   Future<bool> hasAccess();
 
   /// Opens the system Notification access screen.
@@ -30,8 +30,10 @@ abstract interface class NotificationSource {
 
 /// Talks to `NotificationBridge.kt` over platform channels.
 class PlatformNotificationSource implements NotificationSource {
-  static const _methods = MethodChannel('app.nazar/notifications');
-  static const _events = EventChannel('app.nazar/notification_events');
+  static const _methods = MethodChannel('com.oxvishall.savvo/notifications');
+  static const _events = EventChannel(
+    'com.oxvishall.savvo/notification_events',
+  );
 
   @override
   bool get isSupported => Platform.isAndroid;

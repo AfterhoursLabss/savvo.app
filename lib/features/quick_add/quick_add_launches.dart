@@ -5,15 +5,15 @@ import 'package:flutter/services.dart';
 
 import '../../data/models/category.dart';
 
-/// Opens Quick add when Nazar is launched from its Android home screen
-/// widget (`QuickAddWidget.kt`, over the `app.nazar/launch` channel). Each
+/// Opens Quick add when Savvo is launched from its Android home screen
+/// widget (`QuickAddWidget.kt`, over the `com.oxvishall.savvo/launch` channel). Each
 /// widget button names a category; "" means no category.
 ///
 /// [start] runs at launch so no tap is missed; a tap that comes before the
 /// tab shell is showing (during onboarding) waits until the shell calls
 /// [listen].
 abstract final class QuickAddLaunches {
-  static const _channel = MethodChannel('app.nazar/launch');
+  static const _channel = MethodChannel('com.oxvishall.savvo/launch');
   static void Function(Category? category)? _open;
   static bool _waiting = false;
   static Category? _waitingCategory;

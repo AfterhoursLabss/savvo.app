@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Nazar mark (the rising tick) on the 108dp adaptive-icon canvas, inside the 66dp safe zone. White top on the mint background. -->
+<!-- Savvo mark (the rising tick) on the 108dp adaptive-icon canvas, inside the 66dp safe zone. White top on the mint background. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">

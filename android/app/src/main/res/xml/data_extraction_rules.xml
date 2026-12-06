@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+: never copy Nazar's data off the phone, neither to the user's
+<!-- Android 12+: never copy Savvo's data off the phone, neither to the user's
      Google Drive backup nor to a new phone during setup. Payments stay on this
-     device unless the user turns on Nazar's own backup (planned). -->
+     device unless the user turns on Savvo's own backup (planned). -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" path="." />

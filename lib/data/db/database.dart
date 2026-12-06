@@ -112,7 +112,7 @@ class PayeeRules extends Table {
   Set<Column<Object>> get primaryKey => {payeeKey};
 }
 
-/// Nazar's on-device SQLite database (file `nazar.sqlite` in the app's
+/// Savvo's on-device SQLite database (file `savvo.sqlite` in the app's
 /// documents folder). Nothing here is ever sent anywhere.
 ///
 /// When the schema changes: bump [schemaVersion] and add a step to
@@ -120,7 +120,7 @@ class PayeeRules extends Table {
 @DriftDatabase(tables: [Payments, CustomCategories, PayeeRules])
 class SavvoDatabase extends _$SavvoDatabase {
   /// Opens the database file on the device.
-  SavvoDatabase() : super(driftDatabase(name: 'nazar'));
+  SavvoDatabase() : super(driftDatabase(name: 'savvo'));
 
   /// Opens a database over [executor] (e.g. in-memory for tests).
   SavvoDatabase.forTesting(super.executor);

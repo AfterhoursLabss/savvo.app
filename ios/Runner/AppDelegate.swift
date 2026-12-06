@@ -12,8 +12,8 @@ import UIKit
   }
 
   /// Keeps payments on this iPhone: the Documents folder (which holds
-  /// nazar.sqlite) is marked "do not back up", so it is never copied to
-  /// iCloud. Nazar's own opt-in backup will replace this later.
+  /// savvo.sqlite) is marked "do not back up", so it is never copied to
+  /// iCloud. Savvo's own opt-in backup will replace this later.
   private func excludeDataFromICloudBackup() {
     guard var docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
     else { return }

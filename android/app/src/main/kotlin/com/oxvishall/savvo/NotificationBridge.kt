@@ -1,4 +1,4 @@
-package app.nazar.nazar
+package com.oxvishall.savvo
 
 import android.app.Activity
 import android.content.ComponentName
@@ -14,14 +14,14 @@ import io.flutter.plugin.common.MethodChannel
 /**
  * Lets the Dart side use [PaymentNotificationListener].
  *
- * Method channel `app.nazar/notifications`:
- *  - `hasAccess` → Boolean (the user allowed Nazar in "Notification access")
+ * Method channel `com.oxvishall.savvo/notifications`:
+ *  - `hasAccess` → Boolean (the user allowed Savvo in "Notification access")
  *  - `openAccessSettings` → opens that system screen
  *  - `pending` → queued payment-app notifications, oldest first, as
  *    {id, package, key, title, text, posted}; they stay queued
  *  - `ack` {ids} → removes those, once the app saved them
  *
- * Event channel `app.nazar/notification_events`: an event whenever a new
+ * Event channel `com.oxvishall.savvo/notification_events`: an event whenever a new
  * one is queued while the app is running (then call `pending`).
  */
 class NotificationBridge(
@@ -29,8 +29,8 @@ class NotificationBridge(
     messenger: BinaryMessenger,
 ) : MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
 
-    private val methods = MethodChannel(messenger, "app.nazar/notifications")
-    private val events = EventChannel(messenger, "app.nazar/notification_events")
+    private val methods = MethodChannel(messenger, "com.oxvishall.savvo/notifications")
+    private val events = EventChannel(messenger, "com.oxvishall.savvo/notification_events")
     private var sink: EventChannel.EventSink? = null
 
     init {

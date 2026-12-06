@@ -1,4 +1,4 @@
-package app.nazar.nazar
+package com.oxvishall.savvo
 
 import android.app.Notification
 import android.content.Context
@@ -45,7 +45,7 @@ class PaymentNotificationListener : NotificationListenerService() {
         )
 
         private val MONEY = Regex("(₹|\\brs\\.?|\\binr)\\s*\\d", RegexOption.IGNORE_CASE)
-        private const val PREFS = "nazar_payment_notifications"
+        private const val PREFS = "savvo_payment_notifications"
         private const val KEY = "queue"
         private const val MAX = 300
         private const val SEEN = "seen"

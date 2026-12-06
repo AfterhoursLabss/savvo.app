@@ -1,4 +1,4 @@
-package app.nazar.nazar
+package com.oxvishall.savvo
 
 import android.content.Intent
 import android.content.pm.PackageManager

@@ -2,7 +2,7 @@
 <resources>
     <!-- Android 12+ system splash: mint background, the logo animates in. -->
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
-        <item name="android:windowSplashScreenBackground">@color/nazar_mint</item>
+        <item name="android:windowSplashScreenBackground">@color/savvo_mint</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
     </style>
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">

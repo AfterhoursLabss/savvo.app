@@ -31,8 +31,8 @@ abstract interface class SmsSource {
 
 /// Talks to `SmsBridge.kt` over platform channels.
 class PlatformSmsSource implements SmsSource {
-  static const _methods = MethodChannel('app.nazar/sms');
-  static const _events = EventChannel('app.nazar/sms_events');
+  static const _methods = MethodChannel('com.oxvishall.savvo/sms');
+  static const _events = EventChannel('com.oxvishall.savvo/sms_events');
 
   @override
   bool get isSupported => Platform.isAndroid;

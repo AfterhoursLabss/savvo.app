@@ -1,20 +1,20 @@
-package app.nazar.nazar
+package com.oxvishall.savvo
 
 import android.content.Intent
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * Tells the Dart side when Nazar was opened from the Quick add widget.
+ * Tells the Dart side when Savvo was opened from the Quick add widget.
  *
- * Method channel `app.nazar/launch`:
+ * Method channel `com.oxvishall.savvo/launch`:
  *  - `takeQuickAdd` → the category id the widget asked for ("" for none),
  *    or null; reading it clears it (for a cold start)
  *  - Dart receives `quickAdd` (category id) when the app was already
  *    running
  */
 class LaunchBridge(messenger: BinaryMessenger) {
-    private val channel = MethodChannel(messenger, "app.nazar/launch")
+    private val channel = MethodChannel(messenger, "com.oxvishall.savvo/launch")
     private var pending: String? = null
 
     init {

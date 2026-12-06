@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="nazar_mint">#A8E6CF</color>
-    <color name="nazar_ink">#1C1C1E</color>
+    <color name="savvo_mint">#A8E6CF</color>
+    <color name="savvo_ink">#1C1C1E</color>
     <color name="ic_launcher_background">#A8E6CF</color>
-    <!-- Quick add widget (Nazar mint on light, forest on dark). -->
+    <!-- Quick add widget (Savvo mint on light, forest on dark). -->
     <color name="widget_background">#FFE9F8F1</color>
     <color name="widget_title">#FF0F3D2E</color>
     <color name="widget_subtitle">#FF17785A</color>

@@ -27,7 +27,7 @@ abstract interface class UsageSource {
   /// True on Android.
   bool get isSupported;
 
-  /// Whether the user turned Nazar on in Usage access.
+  /// Whether the user turned Savvo on in Usage access.
   Future<bool> hasAccess();
 
   /// Opens the system Usage access screen.
@@ -39,7 +39,7 @@ abstract interface class UsageSource {
 
 /// Talks to `UsageBridge.kt` over a platform channel.
 class PlatformUsageSource implements UsageSource {
-  static const _methods = MethodChannel('app.nazar/usage');
+  static const _methods = MethodChannel('com.oxvishall.savvo/usage');
 
   @override
   bool get isSupported => Platform.isAndroid;

@@ -1,4 +1,4 @@
-package app.nazar.nazar
+package com.oxvishall.savvo
 
 import android.app.Activity
 import android.app.AppOpsManager
@@ -19,12 +19,12 @@ import io.flutter.plugin.common.MethodChannel
  * you pay someone?" about payments that leave no SMS and no notification
  * (Google Pay and PhonePe don't notify you about money you send).
  *
- * Needs the user to turn Nazar on in Settings > Usage access. Only
+ * Needs the user to turn Savvo on in Settings > Usage access. Only
  * [PaymentNotificationListener.PAYMENT_APPS] are reported, only as "came to
  * the front / went away" times; nothing about what was on screen, and
  * nothing is stored or sent anywhere.
  *
- * Method channel `app.nazar/usage`:
+ * Method channel `com.oxvishall.savvo/usage`:
  *  - `hasAccess` → Boolean
  *  - `openAccessSettings` → opens the Usage access screen
  *  - `events` {since} → [{package, type: "start" | "end", time}], oldest first
@@ -34,7 +34,7 @@ class UsageBridge(
     messenger: BinaryMessenger,
 ) : MethodChannel.MethodCallHandler {
 
-    private val methods = MethodChannel(messenger, "app.nazar/usage")
+    private val methods = MethodChannel(messenger, "com.oxvishall.savvo/usage")
 
     init {
         methods.setMethodCallHandler(this)
@@ -97,7 +97,7 @@ class UsageBridge(
 
     private fun openAccessSettings() {
         val base = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-        // Straight to Nazar's switch where the phone supports it, else the list.
+        // Straight to Savvo's switch where the phone supports it, else the list.
         val detail = Intent(base).setData(Uri.fromParts("package", activity.packageName, null))
         for (intent in listOf(detail, base)) {
             try {

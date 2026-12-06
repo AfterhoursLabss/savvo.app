@@ -1,4 +1,4 @@
-package app.nazar.nazar
+package com.oxvishall.savvo
 
 import android.Manifest
 import android.app.Activity
@@ -19,14 +19,14 @@ import io.flutter.plugin.common.MethodChannel
 /**
  * Reads bank SMS for the Dart side. Nothing here leaves the phone.
  *
- * Method channel `app.nazar/sms`:
+ * Method channel `com.oxvishall.savvo/sms`:
  *  - `hasPermission` → Boolean
  *  - `requestPermission` → Boolean (shows the system prompt)
  *  - `readInbox` {sinceMillis: Long, limit: Int} → List of {sender, body, received}
- *  - `openAppSettings` → opens Nazar's App info page (where the user can
+ *  - `openAppSettings` → opens Savvo's App info page (where the user can
  *    "Allow restricted settings" and grant SMS when Android blocked the prompt)
  *
- * Event channel `app.nazar/sms_events`: each new SMS while the app is running,
+ * Event channel `com.oxvishall.savvo/sms_events`: each new SMS while the app is running,
  * as {sender, body, received}.
  *
  * Only messages from business senders (IDs with letters, like "AX-HDFCBK-S")
@@ -46,8 +46,8 @@ class SmsBridge(
             address != null && address.any { it.isLetter() }
     }
 
-    private val methods = MethodChannel(messenger, "app.nazar/sms")
-    private val events = EventChannel(messenger, "app.nazar/sms_events")
+    private val methods = MethodChannel(messenger, "com.oxvishall.savvo/sms")
+    private val events = EventChannel(messenger, "com.oxvishall.savvo/sms_events")
     private var pendingPermission: MethodChannel.Result? = null
     private var sink: EventChannel.EventSink? = null
     private var receiver: BroadcastReceiver? = null

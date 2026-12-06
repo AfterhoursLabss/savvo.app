@@ -1,4 +1,4 @@
-package app.nazar.nazar
+package com.oxvishall.savvo
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -9,14 +9,14 @@ import android.widget.RemoteViews
 
 /**
  * Home screen widget for payments banks send no SMS about: each button
- * opens Nazar straight into Quick add with that category picked, so only
+ * opens Savvo straight into Quick add with that category picked, so only
  * the amount is left to type. See [LaunchBridge] for the Dart side.
  */
 class QuickAddWidget : AppWidgetProvider() {
 
     companion object {
         /** Intent extra: the category id to open Quick add with ("" = none). */
-        const val EXTRA_QUICK_ADD = "app.nazar.QUICK_ADD"
+        const val EXTRA_QUICK_ADD = "com.oxvishall.savvo.QUICK_ADD"
 
         private val BUTTONS = listOf(
             R.id.widget_food to "food",
