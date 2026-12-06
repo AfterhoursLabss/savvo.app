@@ -1,4 +1,4 @@
-/* Shared styles for Nazar marketing renders. Colours match lib/core/theme. */
+/* Shared styles for Savvo marketing renders. Colours match lib/core/theme. */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block');
 :root{
   --mint:#A8E6CF; --mint-soft:#CDEFE0; --deep:#17785A; --forest:#0F3D2E; --forest-2:#1F5A45;
@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent}
 body{font-family:Inter,-apple-system,system-ui,sans-serif;color:var(--forest);-webkit-font-smoothing:antialiased}
-.wordmark{font-weight:800;letter-spacing:-.03em;line-height:1}
+.wordmark{font-weight:800;letter-spacing:-.005em;line-height:1}
 .pill{background:#fff;border-radius:999px;padding:.55em 1em;font-weight:600;display:inline-flex;align-items:center;gap:.45em}
 .blob{position:absolute;border-radius:50%}
 
@@ -44,5 +44,5 @@ body{font-family:Inter,-apple-system,system-ui,sans-serif;color:var(--forest);-w
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:var(--ink-2);gap:2px;border-radius:999px}
 .tab.on{background:rgba(168,230,207,.55);color:var(--deep);border:.5px solid rgba(255,255,255,.9)}
 
-/* What the app is, set beside the wordmark: "nazar | UPI expense tracker". */
+/* What the app is, set beside the wordmark: "savvo | UPI expense tracker". */
 .descriptor{font-weight:600;color:var(--deep);line-height:1.12;padding-left:.7em;border-left:.12em solid var(--deep)}

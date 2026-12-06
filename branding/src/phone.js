@@ -1,9 +1,9 @@
-// Injects the Nazar Home screen mockup into every <div class="phone" data-w data-h>.
-// The Nazar mark (the rising tick), same geometry as branding/logo/nazar-mark.svg.
+// Injects the Savvo Home screen mockup into every <div class="phone" data-w data-h>.
+// The Savvo mark (the rising tick), same geometry as branding/logo/savvo-mark.svg.
 const mark = (top, bottom) =>
   `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><path d="M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z" fill="${top}"/><path d="M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z" fill="${bottom}"/></svg>`;
 const markColors = { light: ['#A8E6CF', '#17785A'], white: ['#FFFFFF', '#17785A'], dark: ['#1F5A45', '#A8E6CF'] };
-window.nazarMark = mark;
+window.savvoMark = mark;
 
 const icon = {
   cart: '<path d="M3 4h2l2 11h10l2-8H6" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="#1C1C1E"/><circle cx="16" cy="19" r="1.5" fill="#1C1C1E"/>',

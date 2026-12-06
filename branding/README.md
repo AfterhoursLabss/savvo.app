@@ -1,6 +1,6 @@
-# Nazar branding
+# Savvo branding
 
-Source brand board: [Nazar brand board](https://claude.ai/artifact/RZ7o5JQJSV5ZxG3q2wc3da).
+Source brand board: [Brand board](https://claude.ai/artifact/RZ7o5JQJSV5ZxG3q2wc3da).
 
 ![Cover](export/cover-1200x630.png)
 
@@ -12,16 +12,16 @@ clear gap between them so it works on any background.
 
 | File | Use |
 | --- | --- |
-| `logo/nazar-mark.svg` | Default: on white or light grey |
-| `logo/nazar-mark-on-mint.svg` | On mint (the app icon): white top half |
-| `logo/nazar-mark-dark.svg` | On Ink / dark backgrounds |
-| `logo/nazar-mark-mono.svg` | One colour (`currentColor`, top at 40%): themed Android icon, stamps |
-| `export/logo-lockup.png`, `export/logo-lockup-dark.png` | Mark + "nazar" wordmark + descriptor |
+| `logo/savvo-mark.svg` | Default: on white or light grey |
+| `logo/savvo-mark-on-mint.svg` | On mint (the app icon): white top half |
+| `logo/savvo-mark-dark.svg` | On Ink / dark backgrounds |
+| `logo/savvo-mark-mono.svg` | One colour (`currentColor`, top at 40%): themed Android icon, stamps |
+| `export/logo-lockup.png`, `export/logo-lockup-dark.png` | Mark + "savvo" wordmark + descriptor |
 
-Wordmark: "nazar", lowercase, Inter ExtraBold (800), tight tracking (−3%).
+Wordmark: "savvo", lowercase, Inter ExtraBold (800), near-normal tracking (−0.5%, so the two v's never touch).
 
 Descriptor: **UPI expense tracker**, set beside the wordmark after a thin Deep Mint rule (`.descriptor` in
-`src/brand.css`), so the name always comes with what the app does. Store title: "Nazar: UPI Expense Tracker".
+`src/brand.css`), so the name always comes with what the app does. Store title: "Savvo: UPI Expense Tracker".
 
 **Clear space:** keep at least a quarter of the coin's width free around the mark. **Minimum size:** 20 px tall.
 **Don't:** recolour outside the palette, add gradients, stretch, or put pastel text on white.
