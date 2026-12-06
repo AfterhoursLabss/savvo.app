@@ -40,7 +40,7 @@ class SavvoWordmark extends StatelessWidget {
                 .copyWith(
                   fontSize: size,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: -0.035 * size,
+                  letterSpacing: -0.005 * size,
                   height: 1,
                   color: ink,
                 )

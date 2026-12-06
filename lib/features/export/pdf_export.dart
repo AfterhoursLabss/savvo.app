@@ -107,7 +107,7 @@ pw.Widget _header(ExportReport r) {
                     fontSize: 22,
                     fontWeight: pw.FontWeight.bold,
                     color: _forest,
-                    letterSpacing: -0.6,
+                    letterSpacing: -0.1,
                   ),
                 ),
                 pw.SizedBox(width: 8),
