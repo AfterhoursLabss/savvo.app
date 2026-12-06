@@ -43,14 +43,14 @@ class TransactionRow extends StatelessWidget {
         children: [
           Flexible(child: Text(t.payee, overflow: TextOverflow.ellipsis)),
           if (t.needsReview) ...[
-            const SizedBox(width: NazarSpacing.xs),
+            const SizedBox(width: SavvoSpacing.xs),
             Semantics(
               label: 'Needs review',
               child: Container(
                 width: 8,
                 height: 8,
                 decoration: const BoxDecoration(
-                  color: NazarColors.nearBudget,
+                  color: SavvoColors.nearBudget,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -67,16 +67,16 @@ class TransactionRow extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           FlowArrow(direction: t.direction),
-          const SizedBox(width: NazarSpacing.xxs),
+          const SizedBox(width: SavvoSpacing.xxs),
           Text(
             t.isDebit ? amount : '+$amount',
-            style: NazarText.bodyStrong
+            style: SavvoText.bodyStrong
                 .copyWith(
                   color: t.excluded
-                      ? NazarColors.inkSecondary
+                      ? SavvoColors.inkSecondary
                       : t.isDebit
-                      ? NazarColors.ink
-                      : NazarColors.deepMint,
+                      ? SavvoColors.ink
+                      : SavvoColors.deepMint,
                   decoration: t.excluded ? TextDecoration.lineThrough : null,
                 )
                 .resolve(context),

@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/settings_store.dart';
-import 'package:nazar/features/settings/settings_screen.dart';
+import 'package:savvo/data/settings_store.dart';
+import 'package:savvo/features/settings/settings_screen.dart';
 
 import '../helpers.dart';
 
@@ -61,7 +61,7 @@ void main() {
     final stores = await makeStores();
     await tester.pumpWidget(wrapApp(stores, const SettingsScreen()));
 
-    expect(stores.settings.font, AppFont.nazar);
+    expect(stores.settings.font, AppFont.savvo);
     await tester.tap(find.bySemanticsLabel('System text style'));
     await tester.pumpAndSettle();
     expect(stores.settings.font, AppFont.system);

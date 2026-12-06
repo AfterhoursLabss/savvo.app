@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/features/export/export_report.dart';
-import 'package:nazar/features/export/pdf_export.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/features/export/export_report.dart';
+import 'package:savvo/features/export/pdf_export.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 void main() {

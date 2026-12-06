@@ -41,10 +41,10 @@ class MonthSummaryCard extends StatelessWidget {
         : "You're ${formatRupees(-left)} over budget";
 
     return Container(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.glassCard, context),
-        borderRadius: BorderRadius.circular(NazarRadius.card),
+        color: CupertinoDynamicColor.resolve(SavvoColors.glassCard, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.card),
       ),
       child: Column(
         children: [
@@ -54,37 +54,37 @@ class MonthSummaryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: NazarText.secondary.resolve(context)),
-                    const SizedBox(height: NazarSpacing.xxs),
+                    Text(title, style: SavvoText.secondary.resolve(context)),
+                    const SizedBox(height: SavvoSpacing.xxs),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: AnimatedRupees(
                         paise: spentPaise,
-                        style: NazarText.amountHero.resolve(context),
+                        style: SavvoText.amountHero.resolve(context),
                       ),
                     ),
-                    const SizedBox(height: NazarSpacing.xxs),
+                    const SizedBox(height: SavvoSpacing.xxs),
                     Text(
                       status,
-                      style: NazarText.caption
+                      style: SavvoText.caption
                           .copyWith(
-                            color: left >= 0 ? null : NazarColors.overBudget,
+                            color: left >= 0 ? null : SavvoColors.overBudget,
                           )
                           .resolve(context),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: NazarSpacing.md),
+              const SizedBox(width: SavvoSpacing.md),
               BudgetRing(used: used),
             ],
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: NazarSpacing.sm),
+            padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.sm),
             child: Container(
               height: 0.5,
-              color: CupertinoDynamicColor.resolve(NazarColors.track, context),
+              color: CupertinoDynamicColor.resolve(SavvoColors.track, context),
             ),
           ),
           Row(
@@ -96,7 +96,7 @@ class MonthSummaryCard extends StatelessWidget {
                   incoming: true,
                 ),
               ),
-              const SizedBox(width: NazarSpacing.sm),
+              const SizedBox(width: SavvoSpacing.sm),
               Expanded(
                 child: FlowStat(
                   label: 'Money out',
@@ -135,8 +135,8 @@ class FlowStat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = incoming
-        ? CupertinoDynamicColor.resolve(NazarColors.deepMint, context)
-        : CupertinoDynamicColor.resolve(NazarColors.ink, context);
+        ? CupertinoDynamicColor.resolve(SavvoColors.deepMint, context)
+        : CupertinoDynamicColor.resolve(SavvoColors.ink, context);
     return Semantics(
       label: '$label ${formatRupees(paise)}',
       excludeSemantics: true,
@@ -147,7 +147,7 @@ class FlowStat extends StatelessWidget {
             height: 32,
             decoration: BoxDecoration(
               color: CupertinoDynamicColor.resolve(
-                incoming ? NazarColors.moneyIn : NazarColors.moneyOut,
+                incoming ? SavvoColors.moneyIn : SavvoColors.moneyOut,
                 context,
               ).withValues(alpha: 0.15),
               shape: BoxShape.circle,
@@ -157,19 +157,19 @@ class FlowStat extends StatelessWidget {
               size: 16,
             ),
           ),
-          const SizedBox(width: NazarSpacing.xs),
+          const SizedBox(width: SavvoSpacing.xs),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: NazarText.caption.resolve(context)),
+                Text(label, style: SavvoText.caption.resolve(context)),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: AnimatedRupees(
                     paise: paise,
                     prefix: paise == 0 ? '' : (incoming ? '+' : '−'),
-                    style: NazarText.bodyStrong
+                    style: SavvoText.bodyStrong
                         .copyWith(color: accent)
                         .resolve(context),
                   ),

@@ -6,7 +6,7 @@ import '../../data/app_scope.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/amount_dialog.dart';
 import '../../widgets/fade_slide_in.dart';
-import '../../widgets/nazar_mark.dart';
+import '../../widgets/savvo_mark.dart';
 import '../../widgets/pressable.dart';
 import '../../widgets/sliver_bottom_inset.dart';
 import '../../widgets/transaction_row.dart';
@@ -83,10 +83,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 sliver: SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(
-                      NazarSpacing.lg,
-                      NazarSpacing.md,
-                      NazarSpacing.lg,
-                      NazarSpacing.lg,
+                      SavvoSpacing.lg,
+                      SavvoSpacing.md,
+                      SavvoSpacing.lg,
+                      SavvoSpacing.lg,
                     ),
                     child: Row(
                       children: [
@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Text(
                                 formatLongDate(store.now).toUpperCase(),
-                                style: NazarText.caption
+                                style: SavvoText.caption
                                     .copyWith(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
@@ -106,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               Text(
                                 greetingFor(store.now),
-                                style: NazarText.title
+                                style: SavvoText.title
                                     .copyWith(fontSize: 26)
                                     .resolve(context),
                               ),
@@ -115,9 +115,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         if (settings.tourDone) ...[
                           const XpChip(),
-                          const SizedBox(width: NazarSpacing.xs),
+                          const SizedBox(width: SavvoSpacing.xs),
                         ],
-                        const NazarLogo(size: 40),
+                        const SavvoLogo(size: 40),
                       ],
                     ),
                   ),
@@ -125,9 +125,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(
-                  NazarSpacing.lg,
-                  NazarSpacing.xs,
-                  NazarSpacing.lg,
+                  SavvoSpacing.lg,
+                  SavvoSpacing.xs,
+                  SavvoSpacing.lg,
                   0,
                 ),
                 sliver: SliverList.list(
@@ -143,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         budgetPaise: settings.monthlyBudgetPaise,
                       ),
                     ),
-                    const SizedBox(height: NazarSpacing.sm),
+                    const SizedBox(height: SavvoSpacing.sm),
                     FadeSlideIn(
                       index: 1,
                       child: IncomeCard(
@@ -165,7 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ? const SizedBox(width: double.infinity)
                           : Padding(
                               padding: const EdgeInsets.only(
-                                top: NazarSpacing.sm,
+                                top: SavvoSpacing.sm,
                               ),
                               child: Align(
                                 alignment: Alignment.centerLeft,
@@ -192,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const QuestsSlot(),
-                    const SizedBox(height: NazarSpacing.sm),
+                    const SizedBox(height: SavvoSpacing.sm),
                     FadeSlideIn(
                       index: 2,
                       child: WeekChart(
@@ -200,7 +200,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         now: store.now,
                       ),
                     ),
-                    const SizedBox(height: NazarSpacing.lg),
+                    const SizedBox(height: SavvoSpacing.lg),
                     FadeSlideIn(
                       index: 3,
                       child: NudgeCards(
@@ -261,10 +261,10 @@ class _ReviewChip extends StatelessWidget {
         button: true,
         child: Container(
           constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.sm),
+          padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.sm),
           decoration: BoxDecoration(
-            color: NazarColors.butter,
-            borderRadius: BorderRadius.circular(NazarRadius.pill),
+            color: SavvoColors.butter,
+            borderRadius: BorderRadius.circular(SavvoRadius.pill),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -272,21 +272,21 @@ class _ReviewChip extends StatelessWidget {
               const Icon(
                 CupertinoIcons.sparkles,
                 size: 16,
-                color: NazarColors.onTile,
+                color: SavvoColors.onTile,
               ),
-              const SizedBox(width: NazarSpacing.xxs),
+              const SizedBox(width: SavvoSpacing.xxs),
               Text(
                 count == 1 ? '1 needs review' : '$count need review',
-                style: NazarText.caption.copyWith(
-                  color: NazarColors.onTile,
+                style: SavvoText.caption.copyWith(
+                  color: SavvoColors.onTile,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(width: NazarSpacing.xxs),
+              const SizedBox(width: SavvoSpacing.xxs),
               const Icon(
                 CupertinoIcons.chevron_right,
                 size: 12,
-                color: NazarColors.onTile,
+                color: SavvoColors.onTile,
               ),
             ],
           ),
@@ -303,12 +303,12 @@ class _EmptyLatest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(NazarSpacing.xxl),
+      padding: const EdgeInsets.all(SavvoSpacing.xxl),
       child: Text(
         'No payments yet. Tap + to add one, or they will show up here as '
         'soon as one is logged.',
         textAlign: TextAlign.center,
-        style: NazarText.secondary.resolve(context),
+        style: SavvoText.secondary.resolve(context),
       ),
     );
   }

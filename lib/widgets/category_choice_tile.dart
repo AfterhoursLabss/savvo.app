@@ -32,7 +32,7 @@ class CategoryChoiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final c = category;
     return Pressable(
       haptic: false,
@@ -52,7 +52,7 @@ class CategoryChoiceTile extends StatelessWidget {
                 padding: const EdgeInsets.all(2),
                 transform: Matrix4.translationValues(0, selected ? -2 : 0, 0),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(NazarRadius.sm + 2),
+                  borderRadius: BorderRadius.circular(SavvoRadius.sm + 2),
                   border: Border.all(
                     color: selected ? accent : const Color(0x00000000),
                     width: 2,
@@ -60,11 +60,11 @@ class CategoryChoiceTile extends StatelessWidget {
                 ),
                 child: CategoryTile(category: c),
               ),
-              const SizedBox(height: NazarSpacing.xxs),
+              const SizedBox(height: SavvoSpacing.xxs),
               Text(
                 c.label,
                 overflow: TextOverflow.ellipsis,
-                style: NazarText.caption
+                style: SavvoText.caption
                     .copyWith(
                       fontSize: 11,
                       color: selected ? accent : null,
@@ -91,7 +91,7 @@ class NewCategoryChoiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final line = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     return Pressable(
       haptic: false,
       onTap: () async {
@@ -111,22 +111,22 @@ class NewCategoryChoiceTile extends StatelessWidget {
                 height: 40,
                 margin: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(NazarRadius.sm),
+                  borderRadius: BorderRadius.circular(SavvoRadius.sm),
                   border: Border.all(color: line, width: 1.5),
                 ),
                 child: Icon(
                   CupertinoIcons.add,
                   size: 20,
                   color: CupertinoDynamicColor.resolve(
-                    NazarColors.deepMint,
+                    SavvoColors.deepMint,
                     context,
                   ),
                 ),
               ),
-              const SizedBox(height: NazarSpacing.xxs),
+              const SizedBox(height: SavvoSpacing.xxs),
               Text(
                 'New',
-                style: NazarText.caption
+                style: SavvoText.caption
                     .copyWith(fontSize: 11)
                     .resolve(context),
               ),

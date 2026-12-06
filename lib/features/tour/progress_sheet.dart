@@ -21,10 +21,10 @@ class XpChip extends StatelessWidget {
         excludeSemantics: true,
         child: Container(
           constraints: const BoxConstraints(minHeight: 32),
-          padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.sm),
+          padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.sm),
           decoration: BoxDecoration(
-            color: NazarColors.butter,
-            borderRadius: BorderRadius.circular(NazarRadius.pill),
+            color: SavvoColors.butter,
+            borderRadius: BorderRadius.circular(SavvoRadius.pill),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -32,7 +32,7 @@ class XpChip extends StatelessWidget {
               const Icon(
                 CupertinoIcons.bolt_fill,
                 size: 14,
-                color: NazarColors.onTile,
+                color: SavvoColors.onTile,
               ),
               const SizedBox(width: 2),
               TweenAnimationBuilder<double>(
@@ -40,9 +40,9 @@ class XpChip extends StatelessWidget {
                 duration: const Duration(milliseconds: 600),
                 builder: (context, v, _) => Text(
                   '${v.round()} XP',
-                  style: NazarText.caption.copyWith(
+                  style: SavvoText.caption.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: NazarColors.onTile,
+                    color: SavvoColors.onTile,
                   ),
                 ),
               ),
@@ -69,36 +69,36 @@ class _ProgressSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Progress.of(context);
     final next = p.nextLevelAt;
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     return Container(
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.background, context),
+        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(NazarRadius.sheet),
+          top: Radius.circular(SavvoRadius.sheet),
         ),
       ),
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.all(NazarSpacing.lg),
+          padding: const EdgeInsets.all(SavvoSpacing.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Level ${p.level} · ${p.levelName}',
-                style: NazarText.title.resolve(context),
+                style: SavvoText.title.resolve(context),
               ),
-              const SizedBox(height: NazarSpacing.xxs),
+              const SizedBox(height: SavvoSpacing.xxs),
               Text(
                 next == null
                     ? '${p.xp} XP · top level reached'
                     : '${p.xp} XP · ${next - p.xp} XP to Level ${p.level + 1}',
-                style: NazarText.secondary.resolve(context),
+                style: SavvoText.secondary.resolve(context),
               ),
-              const SizedBox(height: NazarSpacing.sm),
+              const SizedBox(height: SavvoSpacing.sm),
               ClipRRect(
-                borderRadius: BorderRadius.circular(NazarRadius.pill),
+                borderRadius: BorderRadius.circular(SavvoRadius.pill),
                 child: SizedBox(
                   height: 10,
                   child: Stack(
@@ -106,7 +106,7 @@ class _ProgressSheet extends StatelessWidget {
                       Positioned.fill(
                         child: ColoredBox(
                           color: CupertinoDynamicColor.resolve(
-                            NazarColors.track,
+                            SavvoColors.track,
                             context,
                           ),
                         ),
@@ -126,16 +126,16 @@ class _ProgressSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: NazarSpacing.lg),
-              Text('Badges', style: NazarText.sectionHeader.resolve(context)),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.lg),
+              Text('Badges', style: SavvoText.sectionHeader.resolve(context)),
+              const SizedBox(height: SavvoSpacing.xs),
               for (final b in badgeCatalog)
                 _BadgeRow(badge: b, earned: p.earned.contains(b.id)),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.xs),
               Text(
                 'XP comes from the tour, getting-started quests and badges. '
                 'It is saved on this phone and never goes down.',
-                style: NazarText.caption.resolve(context),
+                style: SavvoText.caption.resolve(context),
               ),
             ],
           ),
@@ -153,49 +153,49 @@ class _BadgeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final muted = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final muted = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     return Semantics(
       label: '${badge.name}, ${earned ? 'earned' : 'locked: ${badge.how}'}',
       excludeSemantics: true,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: NazarSpacing.xs),
+        padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.xs),
         child: Row(
           children: [
             Container(
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: earned ? NazarColors.mint : muted,
+                color: earned ? SavvoColors.mint : muted,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 earned ? badge.icon : CupertinoIcons.lock_fill,
                 size: 20,
                 color: earned
-                    ? NazarColors.onTile
+                    ? SavvoColors.onTile
                     : CupertinoDynamicColor.resolve(
-                        NazarColors.inkSecondary,
+                        SavvoColors.inkSecondary,
                         context,
                       ),
               ),
             ),
-            const SizedBox(width: NazarSpacing.sm),
+            const SizedBox(width: SavvoSpacing.sm),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     badge.name,
-                    style: NazarText.bodyStrong.resolve(context),
+                    style: SavvoText.bodyStrong.resolve(context),
                   ),
-                  Text(badge.how, style: NazarText.caption.resolve(context)),
+                  Text(badge.how, style: SavvoText.caption.resolve(context)),
                 ],
               ),
             ),
             if (badge.xp > 0)
               Text(
                 earned ? '+${badge.xp} XP' : '${badge.xp} XP',
-                style: NazarText.caption
+                style: SavvoText.caption
                     .copyWith(fontWeight: FontWeight.w700)
                     .resolve(context),
               ),

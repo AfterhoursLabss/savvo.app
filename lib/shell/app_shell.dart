@@ -188,9 +188,9 @@ class _AppShellState extends State<AppShell>
     }
     final barBottom = media.padding.bottom > 0
         ? media.padding.bottom
-        : NazarSpacing.md;
+        : SavvoSpacing.md;
     final contentInset = _barVisible
-        ? barBottom + GlassTabBar.height + NazarSpacing.xs
+        ? barBottom + GlassTabBar.height + SavvoSpacing.xs
         : media.padding.bottom;
 
     return Stack(
@@ -222,8 +222,8 @@ class _AppShellState extends State<AppShell>
           ),
         ),
         Positioned(
-          left: NazarSpacing.lg,
-          right: NazarSpacing.lg,
+          left: SavvoSpacing.lg,
+          right: SavvoSpacing.lg,
           bottom: barBottom,
           child: IgnorePointer(
             ignoring: !_barVisible,

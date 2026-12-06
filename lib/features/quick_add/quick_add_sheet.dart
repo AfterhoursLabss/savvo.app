@@ -12,7 +12,7 @@ import '../../widgets/category_tile.dart';
 import '../../widgets/pressable.dart';
 import '../../widgets/toast.dart';
 import 'quick_add_parser.dart';
-import '../../widgets/nazar_button.dart';
+import '../../widgets/savvo_button.dart';
 
 /// Opens the Quick add bottom sheet over the current screen, optionally
 /// filled in from [prefill] (a "Missing amount" or "Did you pay?" card) or
@@ -120,7 +120,7 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
       context: context,
       builder: (context) => Container(
         height: 320,
-        color: CupertinoDynamicColor.resolve(NazarColors.background, context),
+        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
         child: SafeArea(
           top: false,
           child: Column(
@@ -242,21 +242,21 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final background = CupertinoDynamicColor.resolve(
-      NazarColors.background,
+      SavvoColors.background,
       context,
     );
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        NazarSpacing.lg,
-        NazarSpacing.xs,
-        NazarSpacing.lg,
-        NazarSpacing.lg + bottomInset,
+        SavvoSpacing.lg,
+        SavvoSpacing.xs,
+        SavvoSpacing.lg,
+        SavvoSpacing.lg + bottomInset,
       ),
       decoration: BoxDecoration(
         color: background,
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(NazarRadius.sheet),
+          top: Radius.circular(SavvoRadius.sheet),
         ),
       ),
       child: SafeArea(
@@ -266,13 +266,13 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const _Grabber(),
-            const SizedBox(height: NazarSpacing.md),
+            const SizedBox(height: SavvoSpacing.md),
             Row(
               children: [
                 Expanded(
                   child: Text(
                     'Quick add',
-                    style: NazarText.title.resolve(context),
+                    style: SavvoText.title.resolve(context),
                   ),
                 ),
                 CupertinoSlidingSegmentedControl<Direction>(
@@ -285,13 +285,13 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
                   children: const {
                     Direction.debit: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: NazarSpacing.xs,
+                        horizontal: SavvoSpacing.xs,
                       ),
                       child: Text('Paid'),
                     ),
                     Direction.credit: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: NazarSpacing.xs,
+                        horizontal: SavvoSpacing.xs,
                       ),
                       child: Text('Received'),
                     ),
@@ -300,26 +300,26 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
               ],
             ),
             if (widget.prefill != null) ...[
-              const SizedBox(height: NazarSpacing.xxs),
+              const SizedBox(height: SavvoSpacing.xxs),
               Text(
                 widget.prefill!.hint,
-                style: NazarText.caption.resolve(context),
+                style: SavvoText.caption.resolve(context),
               ),
             ],
-            const SizedBox(height: NazarSpacing.md),
+            const SizedBox(height: SavvoSpacing.md),
             CupertinoTextField(
               controller: _controller,
               autofocus: true,
               placeholder: _direction == Direction.debit
                   ? 'e.g. 200 petrol'
                   : 'e.g. 30000 salary',
-              style: NazarText.title.resolve(context),
-              padding: const EdgeInsets.all(NazarSpacing.md),
+              style: SavvoText.title.resolve(context),
+              padding: const EdgeInsets.all(SavvoSpacing.md),
               textInputAction: TextInputAction.done,
               onChanged: _onChanged,
               onSubmitted: (_) => _save(),
             ),
-            const SizedBox(height: NazarSpacing.md),
+            const SizedBox(height: SavvoSpacing.md),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 220),
               child: _controller.text.isEmpty
@@ -336,7 +336,7 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
                       when: _date,
                     ),
             ),
-            const SizedBox(height: NazarSpacing.md),
+            const SizedBox(height: SavvoSpacing.md),
             _CategoryRow(
               selected: _category,
               onTap: (c) {
@@ -344,15 +344,15 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
                 setState(() => _pickedCategory = c);
               },
             ),
-            const SizedBox(height: NazarSpacing.sm),
+            const SizedBox(height: SavvoSpacing.sm),
             _DateRow(
               date: _date,
               now: AppScope.of(context).now,
               onDay: _setDay,
               onPick: _pickDate,
             ),
-            const SizedBox(height: NazarSpacing.lg),
-            NazarButton(
+            const SizedBox(height: SavvoSpacing.lg),
+            SavvoButton(
               label: _draft.isValid ? 'Save' : 'Add an amount to save',
               onPressed: _draft.isValid ? _save : null,
             ),
@@ -392,7 +392,7 @@ class _Preview extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(
             'Add an amount, like "250 swiggy".',
-            style: NazarText.secondary.resolve(context),
+            style: SavvoText.secondary.resolve(context),
           ),
         ),
       );
@@ -407,18 +407,18 @@ class _Preview extends StatelessWidget {
                 ScaleTransition(scale: a, child: child),
             child: CategoryTile(key: ValueKey(category), category: category),
           ),
-          const SizedBox(width: NazarSpacing.sm),
+          const SizedBox(width: SavvoSpacing.sm),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(draft.payee, style: NazarText.body.resolve(context)),
+                Text(draft.payee, style: SavvoText.body.resolve(context)),
                 Text(
                   when == null
                       ? '${category.label} · today'
                       : '${category.label} · ${formatDayLabel(when!, AppScope.of(context).now).toLowerCase()}',
-                  style: NazarText.caption.resolve(context),
+                  style: SavvoText.caption.resolve(context),
                 ),
               ],
             ),
@@ -432,7 +432,7 @@ class _Preview extends StatelessWidget {
                 Transform.scale(scale: s, child: child),
             child: Text(
               '${incoming ? '+' : ''}${formatRupees(draft.amountPaise!)}',
-              style: NazarText.title.resolve(context),
+              style: SavvoText.title.resolve(context),
             ),
           ),
         ],
@@ -450,7 +450,7 @@ class _Suggestions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fill = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final fill = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     return SizedBox(
       height: 48,
       child: ListView(
@@ -458,7 +458,7 @@ class _Suggestions extends StatelessWidget {
         children: [
           for (final item in items)
             Padding(
-              padding: const EdgeInsets.only(right: NazarSpacing.xs),
+              padding: const EdgeInsets.only(right: SavvoSpacing.xs),
               child: Center(
                 child: Pressable(
                   haptic: false,
@@ -466,17 +466,17 @@ class _Suggestions extends StatelessWidget {
                   child: Container(
                     height: 36,
                     padding: const EdgeInsets.symmetric(
-                      horizontal: NazarSpacing.sm,
+                      horizontal: SavvoSpacing.sm,
                     ),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: fill,
-                      borderRadius: BorderRadius.circular(NazarRadius.pill),
+                      borderRadius: BorderRadius.circular(SavvoRadius.pill),
                     ),
                     child: Text(
                       item,
-                      style: NazarText.secondary
-                          .copyWith(color: NazarColors.ink)
+                      style: SavvoText.secondary
+                          .copyWith(color: SavvoColors.ink)
                           .resolve(context),
                     ),
                   ),
@@ -530,8 +530,8 @@ class _Grabber extends StatelessWidget {
         width: 36,
         height: 5,
         decoration: BoxDecoration(
-          color: CupertinoDynamicColor.resolve(NazarColors.track, context),
-          borderRadius: BorderRadius.circular(NazarRadius.pill),
+          color: CupertinoDynamicColor.resolve(SavvoColors.track, context),
+          borderRadius: BorderRadius.circular(SavvoRadius.pill),
         ),
       ),
     );
@@ -566,13 +566,13 @@ class _DateRow extends StatelessWidget {
           selected: daysAgo == 0,
           onTap: () => onDay(0),
         ),
-        const SizedBox(width: NazarSpacing.xs),
+        const SizedBox(width: SavvoSpacing.xs),
         _DateChip(
           label: 'Yesterday',
           selected: daysAgo == 1,
           onTap: () => onDay(1),
         ),
-        const SizedBox(width: NazarSpacing.xs),
+        const SizedBox(width: SavvoSpacing.xs),
         _DateChip(
           label: custom
               ? '${formatDayLabel(date!, now)}, ${formatTime(date!)}'
@@ -602,8 +602,8 @@ class _DateChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = selected
-        ? NazarColors.onTile
-        : CupertinoDynamicColor.resolve(NazarColors.ink, context);
+        ? SavvoColors.onTile
+        : CupertinoDynamicColor.resolve(SavvoColors.ink, context);
     return Flexible(
       child: Pressable(
         haptic: false,
@@ -616,25 +616,25 @@ class _DateChip extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             constraints: const BoxConstraints(minHeight: 36),
-            padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.sm),
+            padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.sm),
             decoration: BoxDecoration(
               color: selected
-                  ? NazarColors.mint
-                  : CupertinoDynamicColor.resolve(NazarColors.track, context),
-              borderRadius: BorderRadius.circular(NazarRadius.pill),
+                  ? SavvoColors.mint
+                  : CupertinoDynamicColor.resolve(SavvoColors.track, context),
+              borderRadius: BorderRadius.circular(SavvoRadius.pill),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[
                   Icon(icon, size: 14, color: fg),
-                  const SizedBox(width: NazarSpacing.xxs),
+                  const SizedBox(width: SavvoSpacing.xxs),
                 ],
                 Flexible(
                   child: Text(
                     label,
                     overflow: TextOverflow.ellipsis,
-                    style: NazarText.caption.copyWith(
+                    style: SavvoText.caption.copyWith(
                       color: fg,
                       fontWeight: FontWeight.w600,
                     ),

@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/app.dart';
-import 'package:nazar/features/settings/settings_screen.dart';
-import 'package:nazar/features/sms/sms_importer.dart';
+import 'package:savvo/app.dart';
+import 'package:savvo/features/settings/settings_screen.dart';
+import 'package:savvo/features/sms/sms_importer.dart';
 
 import '../../helpers.dart';
 
@@ -63,7 +63,7 @@ void main() {
     await stores.settings.setSmsEnabled(true);
     await stores.smsSource.requestPermission();
     await tester.pumpWidget(
-      NazarApp(
+      SavvoApp(
         store: stores.store,
         settings: stores.settings,
         sms: stores.sms,

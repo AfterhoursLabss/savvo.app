@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/widgets/category_picker.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/widgets/category_picker.dart';
 
 void main() {
   testWidgets('every category fits on a phone screen; tapping picks it', (

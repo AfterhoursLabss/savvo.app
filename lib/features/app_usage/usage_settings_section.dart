@@ -22,7 +22,7 @@ class UsageSettingsSection extends StatelessWidget {
       builder: (context) => CupertinoAlertDialog(
         title: const Text('Ask about money you send?'),
         content: const Padding(
-          padding: EdgeInsets.only(top: NazarSpacing.xs),
+          padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
             "Google Pay and PhonePe don't alert you about money you send. "
             'With Usage access, Nazar sees when a payment app was open and, '

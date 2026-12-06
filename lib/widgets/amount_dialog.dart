@@ -21,20 +21,20 @@ Future<int?> showAmountDialog(
     builder: (context) => CupertinoAlertDialog(
       title: Text(title),
       content: Padding(
-        padding: const EdgeInsets.only(top: NazarSpacing.sm),
+        padding: const EdgeInsets.only(top: SavvoSpacing.sm),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (message != null) ...[
               Text(message),
-              const SizedBox(height: NazarSpacing.sm),
+              const SizedBox(height: SavvoSpacing.sm),
             ],
             CupertinoTextField(
               controller: controller,
               autofocus: true,
               placeholder: '0',
               prefix: const Padding(
-                padding: EdgeInsets.only(left: NazarSpacing.xs),
+                padding: EdgeInsets.only(left: SavvoSpacing.xs),
                 child: Text('₹'),
               ),
               keyboardType: TextInputType.number,

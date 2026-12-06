@@ -23,7 +23,7 @@ class NotificationSettingsSection extends StatelessWidget {
       builder: (context) => CupertinoAlertDialog(
         title: const Text('Catch payments without an SMS?'),
         content: const Padding(
-          padding: EdgeInsets.only(top: NazarSpacing.xs),
+          padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
             'Banks skip SMS for small UPI payments. Nazar can log them from '
             'UPI and bank app alerts (Google Pay, PhonePe, Paytm…) instead. '

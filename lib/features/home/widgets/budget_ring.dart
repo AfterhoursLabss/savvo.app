@@ -7,9 +7,9 @@ import '../../../core/theme/theme.dart';
 /// Colour for a budget fraction: green when on track, orange from 80%, red
 /// once over 100%.
 Color budgetColor(double used) {
-  if (used > 1) return NazarColors.overBudget;
-  if (used >= 0.8) return NazarColors.nearBudget;
-  return NazarColors.onTrack;
+  if (used > 1) return SavvoColors.overBudget;
+  if (used >= 0.8) return SavvoColors.nearBudget;
+  return SavvoColors.onTrack;
 }
 
 /// Circular progress ring showing how much of the monthly budget is used.
@@ -29,7 +29,7 @@ class BudgetRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final percent = (used * 100).round();
-    final track = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     return Semantics(
       label: '$percent percent of budget used',
       child: TweenAnimationBuilder<double>(
@@ -47,10 +47,10 @@ class BudgetRing extends StatelessWidget {
             child: Center(
               child: Text(
                 '${(value * 100).round()}%',
-                style: NazarText.caption
+                style: SavvoText.caption
                     .copyWith(
                       fontWeight: FontWeight.w700,
-                      color: NazarColors.ink,
+                      color: SavvoColors.ink,
                     )
                     .resolve(context),
               ),

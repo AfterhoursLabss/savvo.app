@@ -117,15 +117,15 @@ class QuestsCard extends StatelessWidget {
       );
     }
     final secondary = CupertinoDynamicColor.resolve(
-      NazarColors.inkSecondary,
+      SavvoColors.inkSecondary,
       context,
     );
 
     return Container(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.card, context),
-        borderRadius: BorderRadius.circular(NazarRadius.card),
+        color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,23 +135,23 @@ class QuestsCard extends StatelessWidget {
               const Icon(
                 CupertinoIcons.bolt_fill,
                 size: 18,
-                color: NazarColors.nearBudget,
+                color: SavvoColors.nearBudget,
               ),
-              const SizedBox(width: NazarSpacing.xxs),
+              const SizedBox(width: SavvoSpacing.xxs),
               Expanded(
                 child: Text(
                   allDone ? 'All quests done' : 'Getting started',
-                  style: NazarText.bodyStrong.resolve(context),
+                  style: SavvoText.bodyStrong.resolve(context),
                 ),
               ),
               Text(
                 '$xp / $total XP',
-                style: NazarText.caption
+                style: SavvoText.caption
                     .copyWith(fontWeight: FontWeight.w700)
                     .resolve(context),
               ),
               CupertinoButton(
-                padding: const EdgeInsets.only(left: NazarSpacing.xs),
+                padding: const EdgeInsets.only(left: SavvoSpacing.xs),
                 minimumSize: const Size(32, 32),
                 onPressed: () => settings.setQuestsHidden(),
                 child: Semantics(
@@ -161,9 +161,9 @@ class QuestsCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: NazarSpacing.xs),
+          const SizedBox(height: SavvoSpacing.xs),
           ClipRRect(
-            borderRadius: BorderRadius.circular(NazarRadius.pill),
+            borderRadius: BorderRadius.circular(SavvoRadius.pill),
             child: SizedBox(
               height: 8,
               child: Stack(
@@ -171,7 +171,7 @@ class QuestsCard extends StatelessWidget {
                   Positioned.fill(
                     child: ColoredBox(
                       color: CupertinoDynamicColor.resolve(
-                        NazarColors.track,
+                        SavvoColors.track,
                         context,
                       ),
                     ),
@@ -186,7 +186,7 @@ class QuestsCard extends StatelessWidget {
                       heightFactor: 1,
                       child: ColoredBox(
                         color: CupertinoDynamicColor.resolve(
-                          NazarColors.deepMint,
+                          SavvoColors.deepMint,
                           context,
                         ),
                       ),
@@ -196,13 +196,13 @@ class QuestsCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: NazarSpacing.xs),
+          const SizedBox(height: SavvoSpacing.xs),
           if (allDone)
             Padding(
-              padding: const EdgeInsets.only(top: NazarSpacing.xs),
+              padding: const EdgeInsets.only(top: SavvoSpacing.xs),
               child: Text(
                 'Badge unlocked: $badge 🏆 You know Nazar inside out.',
-                style: NazarText.secondary.resolve(context),
+                style: SavvoText.secondary.resolve(context),
               ),
             )
           else
@@ -220,10 +220,10 @@ class _QuestRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final q = quest;
     final row = Padding(
-      padding: const EdgeInsets.symmetric(vertical: NazarSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.xs),
       child: Row(
         children: [
           AnimatedSwitcher(
@@ -240,31 +240,31 @@ class _QuestRow extends StatelessWidget {
               size: 22,
               color: q.done
                   ? accent
-                  : CupertinoDynamicColor.resolve(NazarColors.track, context),
+                  : CupertinoDynamicColor.resolve(SavvoColors.track, context),
             ),
           ),
-          const SizedBox(width: NazarSpacing.sm),
+          const SizedBox(width: SavvoSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   q.title,
-                  style: NazarText.body
+                  style: SavvoText.body
                       .copyWith(
                         fontSize: 15,
                         decoration: q.done ? TextDecoration.lineThrough : null,
-                        color: q.done ? NazarColors.inkSecondary : null,
+                        color: q.done ? SavvoColors.inkSecondary : null,
                       )
                       .resolve(context),
                 ),
-                Text(q.hint, style: NazarText.caption.resolve(context)),
+                Text(q.hint, style: SavvoText.caption.resolve(context)),
               ],
             ),
           ),
           Text(
             '+${q.xp} XP',
-            style: NazarText.caption
+            style: SavvoText.caption
                 .copyWith(
                   fontWeight: FontWeight.w700,
                   color: q.done ? accent : null,
@@ -312,7 +312,7 @@ class QuestsSlot extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: visible
           ? const Padding(
-              padding: EdgeInsets.only(top: NazarSpacing.sm),
+              padding: EdgeInsets.only(top: SavvoSpacing.sm),
               child: QuestsCard(),
             )
           : const SizedBox(width: double.infinity),

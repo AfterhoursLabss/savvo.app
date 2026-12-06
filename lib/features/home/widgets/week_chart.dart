@@ -46,20 +46,20 @@ class _WeekChartState extends State<WeekChart> {
     final max = days.fold(1, (m, d) => d.paise > m ? d.paise : m);
     final total = days.fold(0, (sum, d) => sum + d.paise);
     final selected = days[_selected];
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
-    final track = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
+    final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     // In dark mode Deep Mint resolves to mint, so dim the other bars to keep
     // the selected day standing out.
     final dark = CupertinoTheme.brightnessOf(context) == Brightness.dark;
     final idle = dark
-        ? NazarColors.mint.withValues(alpha: 0.32)
-        : NazarColors.mint;
+        ? SavvoColors.mint.withValues(alpha: 0.32)
+        : SavvoColors.mint;
 
     return Container(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.card, context),
-        borderRadius: BorderRadius.circular(NazarRadius.card),
+        color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,13 +76,13 @@ class _WeekChartState extends State<WeekChart> {
                       child: Text(
                         formatDayLabel(selected.day, widget.now),
                         key: ValueKey(_selected),
-                        style: NazarText.caption.resolve(context),
+                        style: SavvoText.caption.resolve(context),
                       ),
                     ),
                     AnimatedRupees(
                       paise: selected.paise,
                       duration: const Duration(milliseconds: 350),
-                      style: NazarText.title.resolve(context),
+                      style: SavvoText.title.resolve(context),
                     ),
                   ],
                 ),
@@ -92,11 +92,11 @@ class _WeekChartState extends State<WeekChart> {
                 children: [
                   Text(
                     'Last 7 days',
-                    style: NazarText.caption.resolve(context),
+                    style: SavvoText.caption.resolve(context),
                   ),
                   Text(
                     formatRupees(total),
-                    style: NazarText.secondary
+                    style: SavvoText.secondary
                         .copyWith(fontWeight: FontWeight.w600)
                         .resolve(context),
                   ),
@@ -104,7 +104,7 @@ class _WeekChartState extends State<WeekChart> {
               ),
             ],
           ),
-          const SizedBox(height: NazarSpacing.md),
+          const SizedBox(height: SavvoSpacing.md),
           LayoutBuilder(
             builder: (context, constraints) => GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -158,10 +158,10 @@ class _WeekChartState extends State<WeekChart> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: NazarSpacing.xs),
+                              const SizedBox(height: SavvoSpacing.xs),
                               AnimatedDefaultTextStyle(
                                 duration: const Duration(milliseconds: 200),
-                                style: NazarText.caption
+                                style: SavvoText.caption
                                     .copyWith(
                                       fontWeight: i == _selected
                                           ? FontWeight.w700

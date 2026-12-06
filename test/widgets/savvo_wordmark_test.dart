@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/widgets/nazar_wordmark.dart';
+import 'package:savvo/widgets/savvo_wordmark.dart';
 
 void main() {
   testWidgets('the name always comes with what the app does', (tester) async {
     await tester.pumpWidget(
-      const CupertinoApp(home: Center(child: NazarWordmark())),
+      const CupertinoApp(home: Center(child: SavvoWordmark())),
     );
     expect(find.text('nazar'), findsOneWidget);
     expect(find.text('UPI expense\ntracker'), findsOneWidget);

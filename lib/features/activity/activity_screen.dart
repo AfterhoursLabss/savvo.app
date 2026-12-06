@@ -64,10 +64,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
-                NazarSpacing.md,
-                NazarSpacing.xs,
-                NazarSpacing.md,
-                NazarSpacing.xs,
+                SavvoSpacing.md,
+                SavvoSpacing.xs,
+                SavvoSpacing.md,
+                SavvoSpacing.xs,
               ),
               child: CupertinoSearchTextField(
                 placeholder: 'Search payee or note',
@@ -86,10 +86,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
-                NazarSpacing.md,
-                NazarSpacing.xxs,
-                NazarSpacing.md,
-                NazarSpacing.xxs,
+                SavvoSpacing.md,
+                SavvoSpacing.xxs,
+                SavvoSpacing.md,
+                SavvoSpacing.xxs,
               ),
               child: CupertinoSlidingSegmentedControl<_Flow>(
                 groupValue: switch (_direction) {
@@ -120,9 +120,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  NazarSpacing.lg,
-                  NazarSpacing.xs,
-                  NazarSpacing.lg,
+                  SavvoSpacing.lg,
+                  SavvoSpacing.xs,
+                  SavvoSpacing.lg,
                   0,
                 ),
                 child: AnimatedSwitcher(
@@ -138,7 +138,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                     key: ValueKey(
                       '$_month$_filter$_query$_direction${shown.length}',
                     ),
-                    style: NazarText.secondary
+                    style: SavvoText.secondary
                         .copyWith(fontWeight: FontWeight.w600)
                         .resolve(context),
                   ),
@@ -156,14 +156,14 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       CupertinoIcons.search,
                       size: 40,
                       color: CupertinoDynamicColor.resolve(
-                        NazarColors.inkSecondary,
+                        SavvoColors.inkSecondary,
                         context,
                       ),
                     ),
-                    const SizedBox(height: NazarSpacing.xs),
+                    const SizedBox(height: SavvoSpacing.xs),
                     Text(
                       'No payments found',
-                      style: NazarText.secondary.resolve(context),
+                      style: SavvoText.secondary.resolve(context),
                     ),
                   ],
                 ),
@@ -239,13 +239,13 @@ class _SwipeableRow extends StatelessWidget {
     return Dismissible(
       key: ValueKey('dismiss-${transaction.id}'),
       background: const _SwipeBackground(
-        color: NazarColors.overBudget,
+        color: SavvoColors.overBudget,
         icon: CupertinoIcons.delete,
         label: 'Delete',
         alignment: Alignment.centerLeft,
       ),
       secondaryBackground: const _SwipeBackground(
-        color: NazarColors.deepMint,
+        color: SavvoColors.deepMint,
         icon: CupertinoIcons.tag,
         label: 'Category',
         alignment: Alignment.centerRight,
@@ -287,7 +287,7 @@ class _SwipeableRow extends StatelessWidget {
           ),
         ],
         builder: (context, animation) => ColoredBox(
-          color: CupertinoDynamicColor.resolve(NazarColors.card, context),
+          color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
           child: animation.value > CupertinoContextMenu.animationOpensAt
               ? SizedBox(width: 320, child: row)
               : row,
@@ -317,12 +317,12 @@ class _SwipeBackground extends StatelessWidget {
       child: Align(
         alignment: alignment,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.lg),
+          padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.lg),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(icon, color: CupertinoColors.white),
-              const SizedBox(width: NazarSpacing.xs),
+              const SizedBox(width: SavvoSpacing.xs),
               Text(
                 label,
                 style: const TextStyle(
@@ -361,7 +361,7 @@ class _FlowLabel extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       FlowArrow(direction: direction),
-      const SizedBox(width: NazarSpacing.xxs),
+      const SizedBox(width: SavvoSpacing.xxs),
       Text(label),
     ],
   );
@@ -382,13 +382,13 @@ class _DayTotals extends StatelessWidget {
       children: [
         if (spentPaise > 0) Text(formatRupees(spentPaise)),
         if (spentPaise > 0 && receivedPaise > 0)
-          const SizedBox(width: NazarSpacing.xs),
+          const SizedBox(width: SavvoSpacing.xs),
         if (receivedPaise > 0)
           Text(
             '+${formatRupees(receivedPaise)}',
             style: TextStyle(
               color: CupertinoDynamicColor.resolve(
-                NazarColors.deepMint,
+                SavvoColors.deepMint,
                 context,
               ),
             ),

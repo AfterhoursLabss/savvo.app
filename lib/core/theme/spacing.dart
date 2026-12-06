@@ -1,5 +1,5 @@
 /// 8-point spacing grid. Use these instead of raw numbers in padding and gaps.
-abstract final class NazarSpacing {
+abstract final class SavvoSpacing {
   /// 4: hairline gaps inside a row (icon to label).
   static const double xxs = 4;
 
@@ -26,7 +26,7 @@ abstract final class NazarSpacing {
 }
 
 /// Fixed sizes of small recurring elements.
-abstract final class NazarSize {
+abstract final class SavvoSize {
   /// Round icon badge on cards (income, missing amount).
   static const double badge = 36;
 
@@ -35,7 +35,7 @@ abstract final class NazarSize {
 }
 
 /// Corner radii.
-abstract final class NazarRadius {
+abstract final class SavvoRadius {
   /// Small elements: category tiles, chips.
   static const double sm = 10;
 

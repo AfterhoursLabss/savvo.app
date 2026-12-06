@@ -38,17 +38,17 @@ class _NudgeCardsState extends State<NudgeCards> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(bottom: NazarSpacing.xs),
+          padding: const EdgeInsets.only(bottom: SavvoSpacing.xs),
           child: Row(
             children: [
               Text(
                 'Nazar noticed',
-                style: NazarText.sectionHeader.resolve(context),
+                style: SavvoText.sectionHeader.resolve(context),
               ),
               const Spacer(),
               Text(
                 '${page + 1} of ${nudges.length}',
-                style: NazarText.caption.resolve(context),
+                style: SavvoText.caption.resolve(context),
               ),
             ],
           ),
@@ -69,13 +69,13 @@ class _NudgeCardsState extends State<NudgeCards> {
               itemBuilder: (context, i) => Padding(
                 // Every tile keeps the page margin when it's the one in
                 // view; the next one peeks in on the right.
-                padding: const EdgeInsets.only(left: NazarSpacing.lg),
+                padding: const EdgeInsets.only(left: SavvoSpacing.lg),
                 child: _NudgeCard(nudge: nudges[i]),
               ),
             ),
           ),
         ),
-        const SizedBox(height: NazarSpacing.xs),
+        const SizedBox(height: SavvoSpacing.xs),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -91,10 +91,10 @@ class _NudgeCardsState extends State<NudgeCards> {
                   color: i == page
                       ? _NudgeLook.of(nudges[i].kind).accent
                       : CupertinoDynamicColor.resolve(
-                          NazarColors.track,
+                          SavvoColors.track,
                           context,
                         ),
-                  borderRadius: BorderRadius.circular(NazarRadius.pill),
+                  borderRadius: BorderRadius.circular(SavvoRadius.pill),
                 ),
               ),
           ],
@@ -111,26 +111,26 @@ class _NudgeLook {
   /// The look for [kind].
   factory _NudgeLook.of(NudgeKind kind) => switch (kind) {
     NudgeKind.headsUp => const _NudgeLook._(
-      NazarIllustration.headsUp,
-      NazarIllustration.headsUpAccent,
+      SavvoIllustration.headsUp,
+      SavvoIllustration.headsUpAccent,
       CupertinoIcons.exclamationmark_triangle_fill,
       'HEADS UP',
     ),
     NudgeKind.win => const _NudgeLook._(
-      NazarIllustration.win,
-      NazarIllustration.winAccent,
+      SavvoIllustration.win,
+      SavvoIllustration.winAccent,
       CupertinoIcons.hand_thumbsup_fill,
       'NICE!',
     ),
     NudgeKind.tip => const _NudgeLook._(
-      NazarIllustration.tip,
-      NazarIllustration.tipAccent,
+      SavvoIllustration.tip,
+      SavvoIllustration.tipAccent,
       CupertinoIcons.lightbulb_fill,
       'TIP',
     ),
     NudgeKind.fun => const _NudgeLook._(
-      NazarIllustration.fun,
-      NazarIllustration.funAccent,
+      SavvoIllustration.fun,
+      SavvoIllustration.funAccent,
       CupertinoIcons.sparkles,
       'FUN FACT',
     ),
@@ -162,7 +162,7 @@ class _NudgeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final look = _NudgeLook.of(nudge.kind);
     final dark = CupertinoTheme.brightnessOf(context) == Brightness.dark;
-    final ink = dark ? NazarIllustration.inkDark : NazarIllustration.inkLight;
+    final ink = dark ? SavvoIllustration.inkDark : SavvoIllustration.inkLight;
     final soft = ink.withValues(alpha: 0.72);
     final accent = dark
         ? Color.lerp(look.accent, const Color(0xFFFFFFFF), 0.25)!
@@ -173,7 +173,7 @@ class _NudgeCard extends StatelessWidget {
       label: '${nudge.kind.label}. ${nudge.title}. ${nudge.body}',
       excludeSemantics: true,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(NazarRadius.card + 4),
+        borderRadius: BorderRadius.circular(SavvoRadius.card + 4),
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -200,10 +200,10 @@ class _NudgeCard extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  NazarSpacing.md,
-                  NazarSpacing.md,
-                  NazarSpacing.md,
-                  NazarSpacing.md,
+                  SavvoSpacing.md,
+                  SavvoSpacing.md,
+                  SavvoSpacing.md,
+                  SavvoSpacing.md,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,10 +225,10 @@ class _NudgeCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: NazarSpacing.xs),
+                        const SizedBox(width: SavvoSpacing.xs),
                         Text(
                           look.badge,
-                          style: NazarText.caption.copyWith(
+                          style: SavvoText.caption.copyWith(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.2,
@@ -240,12 +240,12 @@ class _NudgeCard extends StatelessWidget {
                           CategoryTile(category: nudge.category!, size: 28),
                       ],
                     ),
-                    const SizedBox(height: NazarSpacing.xs),
+                    const SizedBox(height: SavvoSpacing.xs),
                     Text(
                       nudge.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: NazarText.bodyStrong.copyWith(
+                      style: SavvoText.bodyStrong.copyWith(
                         fontSize: 16,
                         height: 1.25,
                         color: ink,
@@ -256,7 +256,7 @@ class _NudgeCard extends StatelessWidget {
                       nudge.body,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: NazarText.caption.copyWith(
+                      style: SavvoText.caption.copyWith(
                         height: 1.3,
                         color: soft,
                       ),

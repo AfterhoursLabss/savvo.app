@@ -5,9 +5,9 @@ import '../../core/format/currency.dart';
 import '../../core/theme/theme.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/fade_slide_in.dart';
-import '../../widgets/nazar_button.dart';
-import '../../widgets/nazar_mark.dart';
-import '../../widgets/nazar_wordmark.dart';
+import '../../widgets/savvo_button.dart';
+import '../../widgets/savvo_mark.dart';
+import '../../widgets/savvo_wordmark.dart';
 import '../../widgets/pressable.dart';
 import '../app_usage/usage_watch.dart';
 import '../notifications/notification_sync.dart';
@@ -126,9 +126,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                NazarSpacing.lg,
-                NazarSpacing.xs,
-                NazarSpacing.xs,
+                SavvoSpacing.lg,
+                SavvoSpacing.xs,
+                SavvoSpacing.xs,
                 0,
               ),
               child: Row(
@@ -153,19 +153,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                NazarSpacing.lg,
+                SavvoSpacing.lg,
                 0,
-                NazarSpacing.lg,
-                NazarSpacing.md,
+                SavvoSpacing.lg,
+                SavvoSpacing.md,
               ),
               child: switch (_flow[_page]) {
-                _StepId.welcome => NazarButton(
+                _StepId.welcome => SavvoButton(
                   label: 'Get started',
                   onPressed: _next,
                 ),
                 _StepId.privacy when sms.isSupported => Column(
                   children: [
-                    NazarButton(
+                    SavvoButton(
                       label: 'Turn on bank SMS',
                       loading: _enablingSms,
                       onPressed: _enableSms,
@@ -176,13 +176,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ],
                 ),
-                _StepId.privacy => NazarButton(
+                _StepId.privacy => SavvoButton(
                   label: 'Continue',
                   onPressed: _next,
                 ),
                 _StepId.alerts => Column(
                   children: [
-                    NazarButton(
+                    SavvoButton(
                       label: 'Allow payment alerts',
                       onPressed: _allowAlerts,
                     ),
@@ -194,7 +194,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 _StepId.usage => Column(
                   children: [
-                    NazarButton(
+                    SavvoButton(
                       label: 'Allow usage access',
                       onPressed: _allowUsage,
                     ),
@@ -204,14 +204,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ],
                 ),
-                _StepId.income => NazarButton(
+                _StepId.income => SavvoButton(
                   label: _incomeRupees > 0 ? 'Continue' : 'Skip for now',
                   style: _incomeRupees > 0
-                      ? NazarButtonStyle.primary
-                      : NazarButtonStyle.tinted,
+                      ? SavvoButtonStyle.primary
+                      : SavvoButtonStyle.tinted,
                   onPressed: _next,
                 ),
-                _StepId.budget => NazarButton(
+                _StepId.budget => SavvoButton(
                   label: _budgetRupees > 0
                       ? 'Start using Nazar'
                       : 'Add a budget to start',
@@ -229,9 +229,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _StepId.welcome => const _Step(
       hero: Column(
         children: [
-          NazarLogo(size: 112),
-          SizedBox(height: NazarSpacing.md),
-          NazarWordmark(size: 30),
+          SavvoLogo(size: 112),
+          SizedBox(height: SavvoSpacing.md),
+          SavvoWordmark(size: 30),
         ],
       ),
       title: 'Every rupee, noticed.',
@@ -332,9 +332,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             onChanged: (_) => setState(() => _budgetTouched = true),
           ),
           if (_incomeRupees > 0) ...[
-            const SizedBox(height: NazarSpacing.sm),
+            const SizedBox(height: SavvoSpacing.sm),
             Wrap(
-              spacing: NazarSpacing.xs,
+              spacing: SavvoSpacing.xs,
               children: [
                 for (final p in const [50, 70, 80])
                   _Chip(
@@ -376,36 +376,36 @@ class _Step extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.lg),
+      padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: NazarSpacing.xxl),
+          const SizedBox(height: SavvoSpacing.xxl),
           FadeSlideIn(child: Center(child: hero)),
-          const SizedBox(height: NazarSpacing.xl),
+          const SizedBox(height: SavvoSpacing.xl),
           FadeSlideIn(
             index: 1,
-            child: Text(title, style: NazarText.largeTitle.resolve(context)),
+            child: Text(title, style: SavvoText.largeTitle.resolve(context)),
           ),
-          const SizedBox(height: NazarSpacing.xs),
+          const SizedBox(height: SavvoSpacing.xs),
           FadeSlideIn(
             index: 2,
-            child: Text(body, style: NazarText.secondary.resolve(context)),
+            child: Text(body, style: SavvoText.secondary.resolve(context)),
           ),
-          const SizedBox(height: NazarSpacing.xl),
+          const SizedBox(height: SavvoSpacing.xl),
           for (final (i, (icon, text)) in points.indexed)
             FadeSlideIn(
               index: 3 + i,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: NazarSpacing.md),
+                padding: const EdgeInsets.only(bottom: SavvoSpacing.md),
                 child: Row(
                   children: [
                     Icon(icon, size: 22, color: accent),
-                    const SizedBox(width: NazarSpacing.sm),
+                    const SizedBox(width: SavvoSpacing.sm),
                     Expanded(
-                      child: Text(text, style: NazarText.body.resolve(context)),
+                      child: Text(text, style: SavvoText.body.resolve(context)),
                     ),
                   ],
                 ),
@@ -428,10 +428,10 @@ class _IconHero extends StatelessWidget {
     width: 112,
     height: 112,
     decoration: const BoxDecoration(
-      color: NazarColors.mint,
+      color: SavvoColors.mint,
       shape: BoxShape.circle,
     ),
-    child: Icon(icon, size: 52, color: NazarColors.onTile),
+    child: Icon(icon, size: 52, color: SavvoColors.onTile),
   );
 }
 
@@ -448,11 +448,11 @@ class _AmountField extends StatelessWidget {
     keyboardType: TextInputType.number,
     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
     placeholder: '0',
-    style: NazarText.title.resolve(context),
-    padding: const EdgeInsets.all(NazarSpacing.md),
+    style: SavvoText.title.resolve(context),
+    padding: const EdgeInsets.all(SavvoSpacing.md),
     prefix: Padding(
-      padding: const EdgeInsets.only(left: NazarSpacing.md),
-      child: Text('₹', style: NazarText.title.resolve(context)),
+      padding: const EdgeInsets.only(left: SavvoSpacing.md),
+      child: Text('₹', style: SavvoText.title.resolve(context)),
     ),
   );
 }
@@ -474,21 +474,21 @@ class _Chip extends StatelessWidget {
     child: AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: const EdgeInsets.symmetric(
-        horizontal: NazarSpacing.md,
-        vertical: NazarSpacing.xs,
+        horizontal: SavvoSpacing.md,
+        vertical: SavvoSpacing.xs,
       ),
       decoration: BoxDecoration(
         color: selected
-            ? NazarColors.mint
-            : CupertinoDynamicColor.resolve(NazarColors.track, context),
-        borderRadius: BorderRadius.circular(NazarRadius.pill),
+            ? SavvoColors.mint
+            : CupertinoDynamicColor.resolve(SavvoColors.track, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.pill),
       ),
       child: Text(
         label,
-        style: NazarText.caption
+        style: SavvoText.caption
             .copyWith(
               fontWeight: FontWeight.w600,
-              color: selected ? NazarColors.onTile : NazarColors.ink,
+              color: selected ? SavvoColors.onTile : SavvoColors.ink,
             )
             .resolve(context),
       ),
@@ -514,10 +514,10 @@ class _Dots extends StatelessWidget {
           height: 6,
           decoration: BoxDecoration(
             color: CupertinoDynamicColor.resolve(
-              i <= index ? NazarColors.deepMint : NazarColors.track,
+              i <= index ? SavvoColors.deepMint : SavvoColors.track,
               context,
             ),
-            borderRadius: BorderRadius.circular(NazarRadius.pill),
+            borderRadius: BorderRadius.circular(SavvoRadius.pill),
           ),
         ),
     ],

@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/app.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/features/quick_add/quick_add_sheet.dart';
+import 'package:savvo/app.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/features/quick_add/quick_add_sheet.dart';
 
 import '../../helpers.dart';
 
@@ -11,7 +11,7 @@ void main() {
   Future<TestStores> pumpApp(WidgetTester tester) async {
     final stores = await makeStores();
     await tester.pumpWidget(
-      NazarApp(
+      SavvoApp(
         store: stores.store,
         settings: stores.settings,
         sms: stores.sms,

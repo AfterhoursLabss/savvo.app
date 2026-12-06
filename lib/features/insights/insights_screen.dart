@@ -73,8 +73,8 @@ class _InsightsScreenState extends State<InsightsScreen> {
           const CupertinoSliverNavigationBar(largeTitle: Text('Insights')),
           SliverPadding(
             padding: const EdgeInsets.symmetric(
-              horizontal: NazarSpacing.lg,
-              vertical: NazarSpacing.xs,
+              horizontal: SavvoSpacing.lg,
+              vertical: SavvoSpacing.xs,
             ),
             sliver: SliverList.list(
               children: [
@@ -93,13 +93,13 @@ class _InsightsScreenState extends State<InsightsScreen> {
                     for (final p in ReportPeriod.values)
                       p: Padding(
                         padding: const EdgeInsets.symmetric(
-                          vertical: NazarSpacing.xs - 2,
+                          vertical: SavvoSpacing.xs - 2,
                         ),
                         child: Text(p.label),
                       ),
                   },
                 ),
-                const SizedBox(height: NazarSpacing.md),
+                const SizedBox(height: SavvoSpacing.md),
                 _PeriodNavigator(
                   title: title,
                   canGoForward: _offset < 0,
@@ -112,7 +112,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
                           _offset = 0;
                         }),
                 ),
-                const SizedBox(height: NazarSpacing.md),
+                const SizedBox(height: SavvoSpacing.md),
                 // Swipe left/right anywhere on the numbers to change period.
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -153,11 +153,11 @@ class _InsightsScreenState extends State<InsightsScreen> {
                               : title.startsWith('Last')
                               ? 'Spent ${title.toLowerCase()}'
                               : 'Spent in $title',
-                          style: NazarText.secondary.resolve(context),
+                          style: SavvoText.secondary.resolve(context),
                         ),
                         AnimatedRupees(
                           paise: total,
-                          style: NazarText.amountHero.resolve(context),
+                          style: SavvoText.amountHero.resolve(context),
                         ),
                         _Comparison(
                           current: total,
@@ -170,7 +170,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: NazarSpacing.xl),
+                const SizedBox(height: SavvoSpacing.xl),
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
                   child: totals.isEmpty
@@ -179,7 +179,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
                               ? 'Nothing spent in this period yet.'
                               : 'Nothing spent in $title.',
                           key: const ValueKey('empty'),
-                          style: NazarText.secondary.resolve(context),
+                          style: SavvoText.secondary.resolve(context),
                         )
                       : _CategoryBars(
                           key: ValueKey('$_period$_offset'),
@@ -221,12 +221,12 @@ class _PeriodNavigator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
-    final muted = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
+    final muted = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     Widget arrow(IconData icon, String label, VoidCallback? onTap) =>
         CupertinoButton(
           padding: EdgeInsets.zero,
-          minimumSize: const Size.square(NazarSpacing.minTapTarget),
+          minimumSize: const Size.square(SavvoSpacing.minTapTarget),
           onPressed: onTap,
           child: Icon(
             icon,
@@ -237,8 +237,8 @@ class _PeriodNavigator extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.card, context),
-        borderRadius: BorderRadius.circular(NazarRadius.pill),
+        color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.pill),
       ),
       child: Row(
         children: [
@@ -250,7 +250,7 @@ class _PeriodNavigator extends StatelessWidget {
                 title,
                 key: ValueKey(title),
                 textAlign: TextAlign.center,
-                style: NazarText.body
+                style: SavvoText.body
                     .copyWith(fontWeight: FontWeight.w600)
                     .resolve(context),
               ),
@@ -258,8 +258,8 @@ class _PeriodNavigator extends StatelessWidget {
           ),
           if (onToday != null)
             CupertinoButton(
-              padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.xs),
-              minimumSize: const Size.square(NazarSpacing.minTapTarget),
+              padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.xs),
+              minimumSize: const Size.square(SavvoSpacing.minTapTarget),
               onPressed: onToday,
               child: const Text('Today', style: TextStyle(fontSize: 15)),
             ),
@@ -292,13 +292,13 @@ class _Comparison extends StatelessWidget {
     if (previous == 0) {
       return Text(
         'Nothing to compare with $label.',
-        style: NazarText.caption.resolve(context),
+        style: SavvoText.caption.resolve(context),
       );
     }
     final diff = current - previous;
     final less = diff <= 0;
     final color = CupertinoDynamicColor.resolve(
-      less ? NazarColors.deepMint : NazarColors.nearBudget,
+      less ? SavvoColors.deepMint : SavvoColors.nearBudget,
       context,
     );
     return AnimatedSwitcher(
@@ -313,10 +313,10 @@ class _Comparison extends StatelessWidget {
             size: 14,
             color: color,
           ),
-          const SizedBox(width: NazarSpacing.xxs),
+          const SizedBox(width: SavvoSpacing.xxs),
           Text(
             '${formatRupees(diff.abs())} ${less ? 'less' : 'more'} than $label',
-            style: NazarText.caption.copyWith(
+            style: SavvoText.caption.copyWith(
               color: color,
               fontWeight: FontWeight.w600,
             ),
@@ -351,15 +351,15 @@ class _CategoryBars extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final max = totals.first.amountPaise;
-    final card = CupertinoDynamicColor.resolve(NazarColors.card, context);
-    final track = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final card = CupertinoDynamicColor.resolve(SavvoColors.card, context);
+    final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     final brightness = CupertinoTheme.brightnessOf(context);
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: NazarSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.xs),
       decoration: BoxDecoration(
         color: card,
-        borderRadius: BorderRadius.circular(NazarRadius.card),
+        borderRadius: BorderRadius.circular(SavvoRadius.card),
       ),
       child: Column(
         children: [
@@ -375,13 +375,13 @@ class _CategoryBars extends StatelessWidget {
                 excludeSemantics: true,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: NazarSpacing.md,
-                    vertical: NazarSpacing.sm,
+                    horizontal: SavvoSpacing.md,
+                    vertical: SavvoSpacing.sm,
                   ),
                   child: Row(
                     children: [
                       CategoryTile(category: t.category, size: 32),
-                      const SizedBox(width: NazarSpacing.sm),
+                      const SizedBox(width: SavvoSpacing.sm),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -391,12 +391,12 @@ class _CategoryBars extends StatelessWidget {
                                 Expanded(
                                   child: Text(
                                     t.category.label,
-                                    style: NazarText.body.resolve(context),
+                                    style: SavvoText.body.resolve(context),
                                   ),
                                 ),
                                 Text(
                                   formatRupees(t.amountPaise),
-                                  style: NazarText.bodyStrong.resolve(context),
+                                  style: SavvoText.bodyStrong.resolve(context),
                                 ),
                                 AnimatedRotation(
                                   turns: expanded == t.category ? 0.25 : 0,
@@ -405,17 +405,17 @@ class _CategoryBars extends StatelessWidget {
                                     CupertinoIcons.chevron_right,
                                     size: 14,
                                     color: CupertinoDynamicColor.resolve(
-                                      NazarColors.inkSecondary,
+                                      SavvoColors.inkSecondary,
                                       context,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: NazarSpacing.xxs),
+                            const SizedBox(height: SavvoSpacing.xxs),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(
-                                NazarRadius.pill,
+                                SavvoRadius.pill,
                               ),
                               child: Stack(
                                 children: [
@@ -434,7 +434,7 @@ class _CategoryBars extends StatelessWidget {
                                           widthFactor: f,
                                           child: Container(
                                             height: 6,
-                                            color: NazarColors.strong(
+                                            color: SavvoColors.strong(
                                               t.category.tileColor,
                                               brightness,
                                             ),

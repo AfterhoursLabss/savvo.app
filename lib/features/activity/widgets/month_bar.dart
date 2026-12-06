@@ -42,7 +42,7 @@ class MonthBar extends StatelessWidget {
       height: 58,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.md),
+        padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.md),
         children: [
           _Chip(
             title: 'All time',
@@ -78,14 +78,14 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final onAccent = CupertinoDynamicColor.resolve(
-      NazarColors.onAccent,
+      SavvoColors.onAccent,
       context,
     );
-    final card = CupertinoDynamicColor.resolve(NazarColors.card, context);
+    final card = CupertinoDynamicColor.resolve(SavvoColors.card, context);
     return Padding(
-      padding: const EdgeInsets.only(right: NazarSpacing.xs),
+      padding: const EdgeInsets.only(right: SavvoSpacing.xs),
       child: Center(
         child: Pressable(
           haptic: false,
@@ -100,29 +100,29 @@ class _Chip extends StatelessWidget {
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
               padding: const EdgeInsets.symmetric(
-                horizontal: NazarSpacing.md,
+                horizontal: SavvoSpacing.md,
                 vertical: 6,
               ),
               decoration: BoxDecoration(
                 color: selected ? accent : card,
-                borderRadius: BorderRadius.circular(NazarRadius.card),
+                borderRadius: BorderRadius.circular(SavvoRadius.card),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     title,
-                    style: NazarText.secondary
+                    style: SavvoText.secondary
                         .copyWith(
                           fontWeight: FontWeight.w600,
-                          color: selected ? onAccent : NazarColors.ink,
+                          color: selected ? onAccent : SavvoColors.ink,
                         )
                         .resolve(context),
                   ),
                   if (subtitle != null)
                     Text(
                       subtitle!,
-                      style: NazarText.caption
+                      style: SavvoText.caption
                           .copyWith(
                             fontSize: 11,
                             color: selected ? onAccent : null,

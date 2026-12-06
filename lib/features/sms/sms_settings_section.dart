@@ -22,7 +22,7 @@ class SmsSettingsSection extends StatelessWidget {
       builder: (context) => CupertinoAlertDialog(
         title: const Text('Log payments from bank SMS?'),
         content: const Padding(
-          padding: EdgeInsets.only(top: NazarSpacing.xs),
+          padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
             'Nazar reads only messages from banks (never personal chats), '
             'right here on your phone. Nothing is uploaded. It will add your '
@@ -62,7 +62,7 @@ class SmsSettingsSection extends StatelessWidget {
       builder: (context) => CupertinoAlertDialog(
         title: const Text('Allow SMS in Settings'),
         content: const Padding(
-          padding: EdgeInsets.only(top: NazarSpacing.xs),
+          padding: EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
             'Android didn\'t give Nazar SMS access. If Nazar was installed '
             'from a file, Android blocks it until you allow it:\n\n'
@@ -127,7 +127,7 @@ class SmsSettingsSection extends StatelessWidget {
           trailing: CupertinoSwitch(
             value: sync.isEnabled,
             activeTrackColor: CupertinoDynamicColor.resolve(
-              NazarColors.deepMint,
+              SavvoColors.deepMint,
               context,
             ),
             onChanged: (on) {
@@ -143,7 +143,7 @@ class SmsSettingsSection extends StatelessWidget {
             trailing: sync.isBusy
                 ? DotsLoader(
                     color: CupertinoDynamicColor.resolve(
-                      NazarColors.deepMint,
+                      SavvoColors.deepMint,
                       context,
                     ),
                   )

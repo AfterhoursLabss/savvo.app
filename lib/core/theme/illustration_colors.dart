@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 /// Colours for Home's background illustration and the Nazar noticed tiles.
 /// Each pair is (light mode, dark mode); the dark ones are deep tints so the
 /// cards glow softly instead of glaring.
-abstract final class NazarIllustration {
+abstract final class SavvoIllustration {
   /// Backdrop blobs.
   static const blobMint = Color(0xFFA8E6CF);
 

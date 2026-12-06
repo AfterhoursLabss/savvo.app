@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/features/quick_add/quick_add_parser.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/features/quick_add/quick_add_parser.dart';
 
 void main() {
   test('amount first, then payee', () {

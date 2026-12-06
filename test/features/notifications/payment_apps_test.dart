@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/features/notifications/payment_apps.dart';
+import 'package:savvo/features/notifications/payment_apps.dart';
 
 void main() {
   test('Settings names every app whose alerts are read', () {

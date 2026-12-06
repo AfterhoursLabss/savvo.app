@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/features/quick_add/quick_add_launches.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/features/quick_add/quick_add_launches.dart';
 
 class _Shell {
   final opened = <Category?>[];

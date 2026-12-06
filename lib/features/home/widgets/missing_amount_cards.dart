@@ -32,7 +32,7 @@ class MissingAmountCards extends StatelessWidget {
       children: [
         for (final g in gaps.take(2))
           Padding(
-            padding: const EdgeInsets.only(top: NazarSpacing.sm),
+            padding: const EdgeInsets.only(top: SavvoSpacing.sm),
             child: _GapCard(key: ValueKey(g.id), gap: g),
           ),
       ],
@@ -107,12 +107,12 @@ class _GapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = AppScope.of(context).now;
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     return Container(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.glassCard, context),
-        borderRadius: BorderRadius.circular(NazarRadius.card),
+        color: CupertinoDynamicColor.resolve(SavvoColors.glassCard, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,63 +121,63 @@ class _GapCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: NazarSize.badge,
-                height: NazarSize.badge,
+                width: SavvoSize.badge,
+                height: SavvoSize.badge,
                 decoration: const BoxDecoration(
-                  color: NazarColors.peach,
+                  color: SavvoColors.peach,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   CupertinoIcons.question,
-                  size: NazarSize.badgeIcon,
-                  color: NazarColors.onTile,
+                  size: SavvoSize.badgeIcon,
+                  color: SavvoColors.onTile,
                 ),
               ),
-              const SizedBox(width: NazarSpacing.sm),
+              const SizedBox(width: SavvoSpacing.sm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       '${formatRupees(gap.amountPaise)} unaccounted',
-                      style: NazarText.title.resolve(context),
+                      style: SavvoText.title.resolve(context),
                     ),
-                    const SizedBox(height: NazarSpacing.xxs),
+                    const SizedBox(height: SavvoSpacing.xxs),
                     Text(
                       'On ${gap.accountLabel} '
                       '${sinceLabel(gap.since, now)}. Add it?',
-                      style: NazarText.caption.resolve(context),
+                      style: SavvoText.caption.resolve(context),
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: NazarSpacing.sm),
+          const SizedBox(height: SavvoSpacing.sm),
           Wrap(
-            spacing: NazarSpacing.xs,
-            runSpacing: NazarSpacing.xs,
+            spacing: SavvoSpacing.xs,
+            runSpacing: SavvoSpacing.xs,
             children: [
               ActionPill(
                 label: 'Add as expense',
                 fill: accent,
                 ink: CupertinoDynamicColor.resolve(
-                  NazarColors.onAccent,
+                  SavvoColors.onAccent,
                   context,
                 ),
                 onTap: () => _addAsExpense(context),
               ),
               ActionPill(
                 label: 'It was cash',
-                fill: CupertinoDynamicColor.resolve(NazarColors.track, context),
-                ink: CupertinoDynamicColor.resolve(NazarColors.ink, context),
+                fill: CupertinoDynamicColor.resolve(SavvoColors.track, context),
+                ink: CupertinoDynamicColor.resolve(SavvoColors.ink, context),
                 onTap: () => _cash(context),
               ),
               ActionPill(
                 label: 'Ignore',
-                fill: NazarColors.clear,
+                fill: SavvoColors.clear,
                 ink: CupertinoDynamicColor.resolve(
-                  NazarColors.inkSecondary,
+                  SavvoColors.inkSecondary,
                   context,
                 ),
                 onTap: () => _ignore(context),

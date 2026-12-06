@@ -1,8 +1,8 @@
 import 'package:flutter/painting.dart' show Color;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/categorize.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
+import 'package:savvo/data/categorize.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
 
 void main() {
   test('merchants from bank SMS', () {

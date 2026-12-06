@@ -9,9 +9,9 @@ import '../core/theme/theme.dart';
 ///
 /// Colours follow the brand: mint over Deep Mint in light mode, dark green
 /// over mint in dark mode. Set [interactive] to false for a static mark.
-class NazarLogo extends StatefulWidget {
+class SavvoLogo extends StatefulWidget {
   /// Creates the logo, [size] points wide.
-  const NazarLogo({
+  const SavvoLogo({
     super.key,
     this.size = 64,
     this.interactive = true,
@@ -29,10 +29,10 @@ class NazarLogo extends StatefulWidget {
   final bool onMint;
 
   @override
-  State<NazarLogo> createState() => _NazarLogoState();
+  State<SavvoLogo> createState() => _SavvoLogoState();
 }
 
-class _NazarLogoState extends State<NazarLogo>
+class _SavvoLogoState extends State<SavvoLogo>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
@@ -50,9 +50,9 @@ class _NazarLogoState extends State<NazarLogo>
   Widget build(BuildContext context) {
     final mark = AnimatedBuilder(
       animation: _c,
-      builder: (context, _) => NazarMark(
+      builder: (context, _) => SavvoMark(
         size: widget.size,
-        drop: nazarMarkDrop(_c.value),
+        drop: savvoMarkDrop(_c.value),
         onMint: widget.onMint,
       ),
     );
@@ -72,8 +72,8 @@ class _NazarLogoState extends State<NazarLogo>
 
 /// How far the lower half sits below its place at moment [t] (0..1) of a
 /// dip-and-rise: down for the first 30%, then back up with a small
-/// overshoot. 0 at both ends. Shared by [NazarLogo] and the launch intro.
-double nazarMarkDrop(double t) {
+/// overshoot. 0 at both ends. Shared by [SavvoLogo] and the launch intro.
+double savvoMarkDrop(double t) {
   const dip = Interval(0, 0.3, curve: Curves.easeInOut);
   const rise = Interval(0.3, 1, curve: Curves.easeOutBack);
   return 8 * dip.transform(t) * (1 - rise.transform(t));
@@ -85,9 +85,9 @@ double nazarMarkDrop(double t) {
 ///
 /// [onMint] draws the white-topped variant used on mint backgrounds (the
 /// app icon and splash); otherwise colours follow light/dark mode.
-class NazarMark extends StatelessWidget {
+class SavvoMark extends StatelessWidget {
   /// Creates the mark, [size] points wide.
-  const NazarMark({
+  const SavvoMark({
     super.key,
     this.size = 64,
     this.drop = 0,
@@ -110,12 +110,12 @@ class NazarMark extends StatelessWidget {
       painter: _MarkPainter(
         drop: drop,
         top: onMint
-            ? NazarColors.logoTopOnMint
-            : CupertinoDynamicColor.resolve(NazarColors.logoTop, context),
+            ? SavvoColors.logoTopOnMint
+            : CupertinoDynamicColor.resolve(SavvoColors.logoTop, context),
         // On mint the light-mode Deep Mint stays, even in dark mode.
         bottom: onMint
-            ? NazarColors.deepMint.color
-            : CupertinoDynamicColor.resolve(NazarColors.deepMint, context),
+            ? SavvoColors.deepMint.color
+            : CupertinoDynamicColor.resolve(SavvoColors.deepMint, context),
       ),
     );
   }

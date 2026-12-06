@@ -118,12 +118,12 @@ class PayeeRules extends Table {
 /// When the schema changes: bump [schemaVersion] and add a step to
 /// [migration]; never edit an old step.
 @DriftDatabase(tables: [Payments, CustomCategories, PayeeRules])
-class NazarDatabase extends _$NazarDatabase {
+class SavvoDatabase extends _$SavvoDatabase {
   /// Opens the database file on the device.
-  NazarDatabase() : super(driftDatabase(name: 'nazar'));
+  SavvoDatabase() : super(driftDatabase(name: 'nazar'));
 
   /// Opens a database over [executor] (e.g. in-memory for tests).
-  NazarDatabase.forTesting(super.executor);
+  SavvoDatabase.forTesting(super.executor);
 
   @override
   int get schemaVersion => 5;

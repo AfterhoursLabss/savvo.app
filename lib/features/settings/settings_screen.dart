@@ -11,8 +11,8 @@ import '../../data/models/category.dart';
 import '../../data/month_cycle.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/amount_dialog.dart';
-import '../../widgets/nazar_mark.dart';
-import '../../widgets/nazar_wordmark.dart';
+import '../../widgets/savvo_mark.dart';
+import '../../widgets/savvo_wordmark.dart';
 import '../categories/categories_screen.dart';
 import '../export/export_screen.dart';
 import '../notifications/notification_settings_section.dart';
@@ -47,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (context) => Container(
         height: 340,
-        color: CupertinoDynamicColor.resolve(NazarColors.background, context),
+        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
         child: SafeArea(
           top: false,
           child: Column(
@@ -67,13 +67,13 @@ class SettingsScreen extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: NazarSpacing.lg,
+                  horizontal: SavvoSpacing.lg,
                 ),
                 child: Text(
                   'Set this to your salary day. Home, your budget and income '
                   'then count from that day to the day before the next one.',
                   textAlign: TextAlign.center,
-                  style: NazarText.caption.resolve(context),
+                  style: SavvoText.caption.resolve(context),
                 ),
               ),
               Expanded(
@@ -257,16 +257,16 @@ class _BrandHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: NazarSpacing.xl),
+      padding: const EdgeInsets.only(top: SavvoSpacing.xl),
       child: Column(
         children: [
-          const NazarLogo(size: 88),
-          const SizedBox(height: NazarSpacing.sm),
-          const NazarWordmark(),
-          const SizedBox(height: NazarSpacing.xs),
+          const SavvoLogo(size: 88),
+          const SizedBox(height: SavvoSpacing.sm),
+          const SavvoWordmark(),
+          const SizedBox(height: SavvoSpacing.xs),
           Text(
             'Every rupee, noticed.',
-            style: NazarText.caption.resolve(context),
+            style: SavvoText.caption.resolve(context),
           ),
         ],
       ),

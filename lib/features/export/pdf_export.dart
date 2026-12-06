@@ -5,7 +5,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../core/format/currency.dart';
 import '../../core/format/date.dart';
-import '../../widgets/nazar_wordmark.dart';
+import '../../widgets/savvo_wordmark.dart';
 import 'export_report.dart';
 
 const _mint = PdfColor.fromInt(0xFFA8E6CF);
@@ -114,7 +114,7 @@ pw.Widget _header(ExportReport r) {
                 pw.Container(width: 1, height: 16, color: _deep),
                 pw.SizedBox(width: 6),
                 pw.Text(
-                  NazarWordmark.descriptor,
+                  SavvoWordmark.descriptor,
                   style: pw.TextStyle(
                     fontSize: 10,
                     fontWeight: pw.FontWeight.bold,
@@ -402,7 +402,7 @@ pw.Widget _footer(pw.Context context) {
     child: pw.Row(
       children: [
         pw.Text(
-          'Nazar · ${NazarWordmark.descriptor} · Made on your device; your data never left it.',
+          'Nazar · ${SavvoWordmark.descriptor} · Made on your device; your data never left it.',
           style: const pw.TextStyle(fontSize: 8, color: _grey),
         ),
         pw.Spacer(),

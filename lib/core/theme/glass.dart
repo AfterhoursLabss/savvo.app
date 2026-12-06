@@ -8,7 +8,7 @@ import 'colors.dart';
 ///
 /// A glass surface is: a blur + saturation boost of whatever is behind it, a
 /// soft top-to-bottom tint, a thin bright rim, and a wide soft shadow.
-abstract final class NazarGlass {
+abstract final class SavvoGlass {
   /// Blur radius applied to the content behind the glass.
   static const double blurSigma = 24;
 
@@ -38,8 +38,8 @@ abstract final class NazarGlass {
 
   /// The pill that sits behind the selected tab.
   static Color selection(Brightness b) => b == Brightness.dark
-      ? NazarColors.mint.withValues(alpha: 0.18)
-      : NazarColors.mint.withValues(alpha: 0.45);
+      ? SavvoColors.mint.withValues(alpha: 0.18)
+      : SavvoColors.mint.withValues(alpha: 0.45);
 }
 
 /// A colour matrix that scales saturation by [s] (1 = unchanged).

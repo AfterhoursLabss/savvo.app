@@ -33,7 +33,7 @@ enum AppThemeMode {
 /// Which typeface the app uses.
 enum AppFont {
   /// Nazar's own style (Poppins): rounder, friendlier. The default.
-  nazar('Nazar', 'Poppins'),
+  savvo('Nazar', 'Poppins'),
 
   /// The phone's font: SF Pro on iPhone, Roboto on Android.
   system('System', null);
@@ -96,10 +96,10 @@ class SettingsStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Current text style. Defaults to [AppFont.nazar].
+  /// Current text style. Defaults to [AppFont.savvo].
   AppFont get font => AppFont.values.firstWhere(
     (f) => f.name == _prefs.getString(_fontKey),
-    orElse: () => AppFont.nazar,
+    orElse: () => AppFont.savvo,
   );
 
   /// Saves the text style.

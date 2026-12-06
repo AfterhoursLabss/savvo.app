@@ -1705,9 +1705,9 @@ class PayeeRulesCompanion extends UpdateCompanion<PayeeRuleRow> {
   }
 }
 
-abstract class _$NazarDatabase extends GeneratedDatabase {
-  _$NazarDatabase(QueryExecutor e) : super(e);
-  $NazarDatabaseManager get managers => $NazarDatabaseManager(this);
+abstract class _$SavvoDatabase extends GeneratedDatabase {
+  _$SavvoDatabase(QueryExecutor e) : super(e);
+  $SavvoDatabaseManager get managers => $SavvoDatabaseManager(this);
   late final $PaymentsTable payments = $PaymentsTable(this);
   late final $CustomCategoriesTable customCategories = $CustomCategoriesTable(
     this,
@@ -1768,7 +1768,7 @@ typedef $$PaymentsTableUpdateCompanionBuilder =
     });
 
 class $$PaymentsTableFilterComposer
-    extends Composer<_$NazarDatabase, $PaymentsTable> {
+    extends Composer<_$SavvoDatabase, $PaymentsTable> {
   $$PaymentsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1865,7 +1865,7 @@ class $$PaymentsTableFilterComposer
 }
 
 class $$PaymentsTableOrderingComposer
-    extends Composer<_$NazarDatabase, $PaymentsTable> {
+    extends Composer<_$SavvoDatabase, $PaymentsTable> {
   $$PaymentsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1960,7 +1960,7 @@ class $$PaymentsTableOrderingComposer
 }
 
 class $$PaymentsTableAnnotationComposer
-    extends Composer<_$NazarDatabase, $PaymentsTable> {
+    extends Composer<_$SavvoDatabase, $PaymentsTable> {
   $$PaymentsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2031,7 +2031,7 @@ class $$PaymentsTableAnnotationComposer
 class $$PaymentsTableTableManager
     extends
         RootTableManager<
-          _$NazarDatabase,
+          _$SavvoDatabase,
           $PaymentsTable,
           PaymentRow,
           $$PaymentsTableFilterComposer,
@@ -2041,12 +2041,12 @@ class $$PaymentsTableTableManager
           $$PaymentsTableUpdateCompanionBuilder,
           (
             PaymentRow,
-            BaseReferences<_$NazarDatabase, $PaymentsTable, PaymentRow>,
+            BaseReferences<_$SavvoDatabase, $PaymentsTable, PaymentRow>,
           ),
           PaymentRow,
           PrefetchHooks Function()
         > {
-  $$PaymentsTableTableManager(_$NazarDatabase db, $PaymentsTable table)
+  $$PaymentsTableTableManager(_$SavvoDatabase db, $PaymentsTable table)
     : super(
         TableManagerState(
           db: db,
@@ -2141,7 +2141,7 @@ class $$PaymentsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$PaymentsTable, PaymentRow>(table),
-                  BaseReferences<_$NazarDatabase, $PaymentsTable, PaymentRow>(
+                  BaseReferences<_$SavvoDatabase, $PaymentsTable, PaymentRow>(
                     db,
                     table,
                     e,
@@ -2156,7 +2156,7 @@ class $$PaymentsTableTableManager
 
 typedef $$PaymentsTableProcessedTableManager =
     ProcessedTableManager<
-      _$NazarDatabase,
+      _$SavvoDatabase,
       $PaymentsTable,
       PaymentRow,
       $$PaymentsTableFilterComposer,
@@ -2164,7 +2164,7 @@ typedef $$PaymentsTableProcessedTableManager =
       $$PaymentsTableAnnotationComposer,
       $$PaymentsTableCreateCompanionBuilder,
       $$PaymentsTableUpdateCompanionBuilder,
-      (PaymentRow, BaseReferences<_$NazarDatabase, $PaymentsTable, PaymentRow>),
+      (PaymentRow, BaseReferences<_$SavvoDatabase, $PaymentsTable, PaymentRow>),
       PaymentRow,
       PrefetchHooks Function()
     >;
@@ -2190,7 +2190,7 @@ typedef $$CustomCategoriesTableUpdateCompanionBuilder =
     });
 
 class $$CustomCategoriesTableFilterComposer
-    extends Composer<_$NazarDatabase, $CustomCategoriesTable> {
+    extends Composer<_$SavvoDatabase, $CustomCategoriesTable> {
   $$CustomCategoriesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2230,7 +2230,7 @@ class $$CustomCategoriesTableFilterComposer
 }
 
 class $$CustomCategoriesTableOrderingComposer
-    extends Composer<_$NazarDatabase, $CustomCategoriesTable> {
+    extends Composer<_$SavvoDatabase, $CustomCategoriesTable> {
   $$CustomCategoriesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2270,7 +2270,7 @@ class $$CustomCategoriesTableOrderingComposer
 }
 
 class $$CustomCategoriesTableAnnotationComposer
-    extends Composer<_$NazarDatabase, $CustomCategoriesTable> {
+    extends Composer<_$SavvoDatabase, $CustomCategoriesTable> {
   $$CustomCategoriesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2302,7 +2302,7 @@ class $$CustomCategoriesTableAnnotationComposer
 class $$CustomCategoriesTableTableManager
     extends
         RootTableManager<
-          _$NazarDatabase,
+          _$SavvoDatabase,
           $CustomCategoriesTable,
           CustomCategoryRow,
           $$CustomCategoriesTableFilterComposer,
@@ -2313,7 +2313,7 @@ class $$CustomCategoriesTableTableManager
           (
             CustomCategoryRow,
             BaseReferences<
-              _$NazarDatabase,
+              _$SavvoDatabase,
               $CustomCategoriesTable,
               CustomCategoryRow
             >,
@@ -2322,7 +2322,7 @@ class $$CustomCategoriesTableTableManager
           PrefetchHooks Function()
         > {
   $$CustomCategoriesTableTableManager(
-    _$NazarDatabase db,
+    _$SavvoDatabase db,
     $CustomCategoriesTable table,
   ) : super(
         TableManagerState(
@@ -2375,7 +2375,7 @@ class $$CustomCategoriesTableTableManager
                 (e) => (
                   e.readTable<$CustomCategoriesTable, CustomCategoryRow>(table),
                   BaseReferences<
-                    _$NazarDatabase,
+                    _$SavvoDatabase,
                     $CustomCategoriesTable,
                     CustomCategoryRow
                   >(db, table, e),
@@ -2389,7 +2389,7 @@ class $$CustomCategoriesTableTableManager
 
 typedef $$CustomCategoriesTableProcessedTableManager =
     ProcessedTableManager<
-      _$NazarDatabase,
+      _$SavvoDatabase,
       $CustomCategoriesTable,
       CustomCategoryRow,
       $$CustomCategoriesTableFilterComposer,
@@ -2400,7 +2400,7 @@ typedef $$CustomCategoriesTableProcessedTableManager =
       (
         CustomCategoryRow,
         BaseReferences<
-          _$NazarDatabase,
+          _$SavvoDatabase,
           $CustomCategoriesTable,
           CustomCategoryRow
         >,
@@ -2424,7 +2424,7 @@ typedef $$PayeeRulesTableUpdateCompanionBuilder =
     });
 
 class $$PayeeRulesTableFilterComposer
-    extends Composer<_$NazarDatabase, $PayeeRulesTable> {
+    extends Composer<_$SavvoDatabase, $PayeeRulesTable> {
   $$PayeeRulesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2449,7 +2449,7 @@ class $$PayeeRulesTableFilterComposer
 }
 
 class $$PayeeRulesTableOrderingComposer
-    extends Composer<_$NazarDatabase, $PayeeRulesTable> {
+    extends Composer<_$SavvoDatabase, $PayeeRulesTable> {
   $$PayeeRulesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2474,7 +2474,7 @@ class $$PayeeRulesTableOrderingComposer
 }
 
 class $$PayeeRulesTableAnnotationComposer
-    extends Composer<_$NazarDatabase, $PayeeRulesTable> {
+    extends Composer<_$SavvoDatabase, $PayeeRulesTable> {
   $$PayeeRulesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2497,7 +2497,7 @@ class $$PayeeRulesTableAnnotationComposer
 class $$PayeeRulesTableTableManager
     extends
         RootTableManager<
-          _$NazarDatabase,
+          _$SavvoDatabase,
           $PayeeRulesTable,
           PayeeRuleRow,
           $$PayeeRulesTableFilterComposer,
@@ -2507,12 +2507,12 @@ class $$PayeeRulesTableTableManager
           $$PayeeRulesTableUpdateCompanionBuilder,
           (
             PayeeRuleRow,
-            BaseReferences<_$NazarDatabase, $PayeeRulesTable, PayeeRuleRow>,
+            BaseReferences<_$SavvoDatabase, $PayeeRulesTable, PayeeRuleRow>,
           ),
           PayeeRuleRow,
           PrefetchHooks Function()
         > {
-  $$PayeeRulesTableTableManager(_$NazarDatabase db, $PayeeRulesTable table)
+  $$PayeeRulesTableTableManager(_$SavvoDatabase db, $PayeeRulesTable table)
     : super(
         TableManagerState(
           db: db,
@@ -2552,7 +2552,7 @@ class $$PayeeRulesTableTableManager
                 (e) => (
                   e.readTable<$PayeeRulesTable, PayeeRuleRow>(table),
                   BaseReferences<
-                    _$NazarDatabase,
+                    _$SavvoDatabase,
                     $PayeeRulesTable,
                     PayeeRuleRow
                   >(db, table, e),
@@ -2566,7 +2566,7 @@ class $$PayeeRulesTableTableManager
 
 typedef $$PayeeRulesTableProcessedTableManager =
     ProcessedTableManager<
-      _$NazarDatabase,
+      _$SavvoDatabase,
       $PayeeRulesTable,
       PayeeRuleRow,
       $$PayeeRulesTableFilterComposer,
@@ -2576,15 +2576,15 @@ typedef $$PayeeRulesTableProcessedTableManager =
       $$PayeeRulesTableUpdateCompanionBuilder,
       (
         PayeeRuleRow,
-        BaseReferences<_$NazarDatabase, $PayeeRulesTable, PayeeRuleRow>,
+        BaseReferences<_$SavvoDatabase, $PayeeRulesTable, PayeeRuleRow>,
       ),
       PayeeRuleRow,
       PrefetchHooks Function()
     >;
 
-class $NazarDatabaseManager {
-  final _$NazarDatabase _db;
-  $NazarDatabaseManager(this._db);
+class $SavvoDatabaseManager {
+  final _$SavvoDatabase _db;
+  $SavvoDatabaseManager(this._db);
   $$PaymentsTableTableManager get payments =>
       $$PaymentsTableTableManager(_db, _db.payments);
   $$CustomCategoriesTableTableManager get customCategories =>

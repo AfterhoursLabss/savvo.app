@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/data/repositories/transaction_repository.dart';
-import 'package:nazar/data/transaction_store.dart';
-import 'package:nazar/features/notifications/notification_importer.dart';
-import 'package:nazar/features/notifications/notification_parser.dart';
-import 'package:nazar/features/sms/payment_match.dart';
-import 'package:nazar/features/sms/sms_importer.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/data/repositories/transaction_repository.dart';
+import 'package:savvo/data/transaction_store.dart';
+import 'package:savvo/features/notifications/notification_importer.dart';
+import 'package:savvo/features/notifications/notification_parser.dart';
+import 'package:savvo/features/sms/payment_match.dart';
+import 'package:savvo/features/sms/sms_importer.dart';
 
 /// The same payment arriving as a bank SMS and an app notification, in
 /// either order. Every name, number and reference is made up.

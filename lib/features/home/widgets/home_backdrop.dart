@@ -84,24 +84,24 @@ class _BackdropPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            NazarIllustration.blobMint.withValues(alpha: dark ? 0.10 : 0.28),
-            NazarIllustration.blobMint.withValues(alpha: 0),
+            SavvoIllustration.blobMint.withValues(alpha: dark ? 0.10 : 0.28),
+            SavvoIllustration.blobMint.withValues(alpha: 0),
           ],
         ).createShader(Offset.zero & size),
     );
-    _blob(canvas, Offset(w * 0.05, 40), 230, NazarIllustration.blobMint, a);
+    _blob(canvas, Offset(w * 0.05, 40), 230, SavvoIllustration.blobMint, a);
     _blob(
       canvas,
       Offset(w * 0.95, 70),
       200,
-      NazarIllustration.blobLavender,
+      SavvoIllustration.blobLavender,
       a * 0.8,
     );
     _blob(
       canvas,
       Offset(w * 0.85, 330),
       170,
-      NazarIllustration.blobPeach,
+      SavvoIllustration.blobPeach,
       a * 0.6,
     );
   }

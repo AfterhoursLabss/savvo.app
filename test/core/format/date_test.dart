@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/core/format/date.dart';
+import 'package:savvo/core/format/date.dart';
 
 void main() {
   final now = DateTime(2026, 11, 20, 15); // a Friday

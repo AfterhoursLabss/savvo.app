@@ -10,7 +10,7 @@ import '../../widgets/pressable.dart';
 import '../../widgets/toast.dart';
 import 'export_report.dart';
 import 'export_service.dart';
-import '../../widgets/nazar_button.dart';
+import '../../widgets/savvo_button.dart';
 
 /// Opens the export screen on the current tab's stack.
 void openExportScreen(BuildContext context) {
@@ -99,7 +99,7 @@ class _ExportScreenState extends State<ExportScreen> {
     final report = reportFor(_range);
 
     return CupertinoPageScaffold(
-      backgroundColor: NazarColors.groupedBackground,
+      backgroundColor: SavvoColors.groupedBackground,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Export'),
         previousPageTitle: 'Settings',
@@ -109,7 +109,7 @@ class _ExportScreenState extends State<ExportScreen> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.only(bottom: NazarSpacing.md),
+                padding: const EdgeInsets.only(bottom: SavvoSpacing.md),
                 children: [
                   CupertinoListSection.insetGrouped(
                     header: const Text('Period'),
@@ -143,12 +143,12 @@ class _ExportScreenState extends State<ExportScreen> {
                     hasLeading: false,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(NazarSpacing.md),
+                        padding: const EdgeInsets.all(SavvoSpacing.md),
                         child: Row(
                           children: [
                             for (final (i, f)
                                 in ExportFormat.values.indexed) ...[
-                              if (i > 0) const SizedBox(width: NazarSpacing.sm),
+                              if (i > 0) const SizedBox(width: SavvoSpacing.sm),
                               Expanded(
                                 child: _FormatCard(
                                   format: f,
@@ -167,9 +167,9 @@ class _ExportScreenState extends State<ExportScreen> {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
-                      NazarSpacing.lg,
-                      NazarSpacing.md,
-                      NazarSpacing.lg,
+                      SavvoSpacing.lg,
+                      SavvoSpacing.md,
+                      SavvoSpacing.lg,
                       0,
                     ),
                     child: _Preview(report: report, format: _format),
@@ -180,15 +180,15 @@ class _ExportScreenState extends State<ExportScreen> {
             // Pinned above the tab bar so the main action is always visible.
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                NazarSpacing.lg,
-                NazarSpacing.xs,
-                NazarSpacing.lg,
-                NazarSpacing.sm,
+                SavvoSpacing.lg,
+                SavvoSpacing.xs,
+                SavvoSpacing.lg,
+                SavvoSpacing.sm,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  NazarButton(
+                  SavvoButton(
                     key: _buttonKey,
                     icon: report.isEmpty
                         ? null
@@ -199,12 +199,12 @@ class _ExportScreenState extends State<ExportScreen> {
                     loading: _busy,
                     onPressed: report.isEmpty ? null : () => _export(report),
                   ),
-                  const SizedBox(height: NazarSpacing.xs),
+                  const SizedBox(height: SavvoSpacing.xs),
                   Text(
                     'Made on this phone. Nothing is uploaded; you choose '
                     'where to save or send it.',
                     textAlign: TextAlign.center,
-                    style: NazarText.caption.resolve(context),
+                    style: SavvoText.caption.resolve(context),
                   ),
                 ],
               ),
@@ -234,7 +234,7 @@ class _RangeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final r = report;
     final n = r?.paymentCount ?? 0;
     return CupertinoListTile(
@@ -270,18 +270,18 @@ class _FormatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
-    final track = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
+    final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     final (icon, blurb, tile) = switch (format) {
       ExportFormat.excel => (
         CupertinoIcons.table,
         'Sheets you can sort, filter and sum',
-        NazarColors.mint,
+        SavvoColors.mint,
       ),
       ExportFormat.pdf => (
         CupertinoIcons.doc_richtext,
         'A tidy report to read, print or send',
-        NazarColors.peach,
+        SavvoColors.peach,
       ),
     };
 
@@ -296,9 +296,9 @@ class _FormatCard extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 240),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.all(NazarSpacing.sm),
+          padding: const EdgeInsets.all(SavvoSpacing.sm),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(NazarRadius.card),
+            borderRadius: BorderRadius.circular(SavvoRadius.card),
             border: Border.all(
               color: selected ? accent : track,
               width: selected ? 2.5 : 1,
@@ -314,9 +314,9 @@ class _FormatCard extends StatelessWidget {
                     height: 36,
                     decoration: BoxDecoration(
                       color: tile,
-                      borderRadius: BorderRadius.circular(NazarRadius.sm),
+                      borderRadius: BorderRadius.circular(SavvoRadius.sm),
                     ),
-                    child: Icon(icon, size: 20, color: NazarColors.onTile),
+                    child: Icon(icon, size: 20, color: SavvoColors.onTile),
                   ),
                   const Spacer(),
                   AnimatedOpacity(
@@ -330,15 +330,15 @@ class _FormatCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.xs),
               Text(
                 format.label,
-                style: NazarText.body
+                style: SavvoText.body
                     .copyWith(fontWeight: FontWeight.w700)
                     .resolve(context),
               ),
               const SizedBox(height: 2),
-              Text(blurb, style: NazarText.caption.resolve(context)),
+              Text(blurb, style: SavvoText.caption.resolve(context)),
             ],
           ),
         ),
@@ -360,21 +360,21 @@ class _Preview extends StatelessWidget {
         ? 'Summary · Transactions · ${report.groupsByMonth ? 'By month' : 'By day'}'
         : 'Summary · Categories · ${report.groupsByMonth ? 'Months' : 'Days'} · All payments';
     return Container(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.card, context),
-        borderRadius: BorderRadius.circular(NazarRadius.card),
+        color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Total spent', style: NazarText.caption.resolve(context)),
+          Text('Total spent', style: SavvoText.caption.resolve(context)),
           AnimatedRupees(
             paise: report.spentPaise,
             duration: const Duration(milliseconds: 450),
-            style: NazarText.amountHero.copyWith(fontSize: 34).resolve(context),
+            style: SavvoText.amountHero.copyWith(fontSize: 34).resolve(context),
           ),
-          const SizedBox(height: NazarSpacing.xs),
+          const SizedBox(height: SavvoSpacing.xs),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 200),
             child: Column(
@@ -383,13 +383,13 @@ class _Preview extends StatelessWidget {
               children: [
                 Text(
                   '${report.paymentCount} payments · ${report.categories.length} categories',
-                  style: NazarText.secondary.resolve(context),
+                  style: SavvoText.secondary.resolve(context),
                 ),
-                const SizedBox(height: NazarSpacing.xxs),
-                Text(sheets, style: NazarText.caption.resolve(context)),
+                const SizedBox(height: SavvoSpacing.xxs),
+                Text(sheets, style: SavvoText.caption.resolve(context)),
                 Text(
                   '${report.fileStem}${format.extension}',
-                  style: NazarText.caption
+                  style: SavvoText.caption
                       .copyWith(
                         fontFeatures: const [FontFeature.tabularFigures()],
                       )
@@ -437,7 +437,7 @@ Future<(DateTime, DateTime)?> showDateRangeSheet(
             ),
           );
       return Container(
-        color: CupertinoDynamicColor.resolve(NazarColors.background, context),
+        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
         child: SafeArea(
           top: false,
           child: Column(
@@ -459,21 +459,21 @@ Future<(DateTime, DateTime)?> showDateRangeSheet(
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: NazarSpacing.lg,
+                  horizontal: SavvoSpacing.lg,
                 ),
                 child: Text(
                   'From',
-                  style: NazarText.sectionHeader.resolve(context),
+                  style: SavvoText.sectionHeader.resolve(context),
                 ),
               ),
               wheel(from, (d) => from = d),
               Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: NazarSpacing.lg,
+                  horizontal: SavvoSpacing.lg,
                 ),
                 child: Text(
                   'To',
-                  style: NazarText.sectionHeader.resolve(context),
+                  style: SavvoText.sectionHeader.resolve(context),
                 ),
               ),
               wheel(to, (d) => to = d),

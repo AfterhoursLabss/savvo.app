@@ -9,13 +9,13 @@ import 'colors.dart';
 /// uses its system font. Inter on Android is planned (see build plan).
 /// Colours are dynamic; Cupertino `Text` resolves them against the current
 /// brightness.
-abstract final class NazarText {
+abstract final class SavvoText {
   /// Hero amount, e.g. this month's total. The biggest thing on screen.
   static const amountHero = TextStyle(
     fontSize: 44,
     fontWeight: FontWeight.w800,
     letterSpacing: -1,
-    color: NazarColors.ink,
+    color: SavvoColors.ink,
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
@@ -24,37 +24,37 @@ abstract final class NazarText {
     fontSize: 34,
     fontWeight: FontWeight.w700,
     letterSpacing: 0.4,
-    color: NazarColors.ink,
+    color: SavvoColors.ink,
   );
 
   /// Title (22).
   static const title = TextStyle(
     fontSize: 22,
     fontWeight: FontWeight.w700,
-    color: NazarColors.ink,
+    color: SavvoColors.ink,
   );
 
   /// Body (17).
-  static const body = TextStyle(fontSize: 17, color: NazarColors.ink);
+  static const body = TextStyle(fontSize: 17, color: SavvoColors.ink);
 
   /// Body, emphasised: amounts inside list rows.
   static const bodyStrong = TextStyle(
     fontSize: 17,
     fontWeight: FontWeight.w600,
-    color: NazarColors.ink,
+    color: SavvoColors.ink,
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
   /// Secondary (15): subtitles, labels.
   static const secondary = TextStyle(
     fontSize: 15,
-    color: NazarColors.inkSecondary,
+    color: SavvoColors.inkSecondary,
   );
 
   /// Caption (13): dates, small hints.
   static const caption = TextStyle(
     fontSize: 13,
-    color: NazarColors.inkSecondary,
+    color: SavvoColors.inkSecondary,
   );
 
   /// Label under tab bar icons. Colour is set by the tab bar.
@@ -69,7 +69,7 @@ abstract final class NazarText {
     fontSize: 13,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.3,
-    color: NazarColors.inkSecondary,
+    color: SavvoColors.inkSecondary,
   );
 }
 
@@ -77,7 +77,7 @@ abstract final class NazarText {
 ///
 /// Plain [Text] does not resolve [CupertinoDynamicColor]s, so a dark-mode
 /// screen would paint light-mode ink (near black on black). Always use
-/// `NazarText.x.resolve(context)` (after any `copyWith`) in widgets.
+/// `SavvoText.x.resolve(context)` (after any `copyWith`) in widgets.
 extension ResolveTextStyle on TextStyle {
   /// Returns this style with its colour resolved against [context].
   TextStyle resolve(BuildContext context) {

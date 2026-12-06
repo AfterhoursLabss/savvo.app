@@ -67,33 +67,33 @@ class GlassTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final brightness = CupertinoTheme.brightnessOf(context);
-    const radius = BorderRadius.all(Radius.circular(NazarRadius.pill));
+    const radius = BorderRadius.all(Radius.circular(SavvoRadius.pill));
 
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        boxShadow: NazarGlass.shadow(brightness),
+        boxShadow: SavvoGlass.shadow(brightness),
       ),
       child: ClipRRect(
         borderRadius: radius,
         child: BackdropFilter(
           filter: ImageFilter.compose(
             outer: ImageFilter.blur(
-              sigmaX: NazarGlass.blurSigma,
-              sigmaY: NazarGlass.blurSigma,
+              sigmaX: SavvoGlass.blurSigma,
+              sigmaY: SavvoGlass.blurSigma,
             ),
-            inner: ColorFilter.matrix(saturationMatrix(NazarGlass.saturation)),
+            inner: ColorFilter.matrix(saturationMatrix(SavvoGlass.saturation)),
           ),
           child: Container(
             height: height,
-            padding: const EdgeInsets.all(NazarSpacing.xxs + 2),
+            padding: const EdgeInsets.all(SavvoSpacing.xxs + 2),
             decoration: BoxDecoration(
               borderRadius: radius,
-              border: Border.all(color: NazarGlass.rim(brightness), width: 1),
+              border: Border.all(color: SavvoGlass.rim(brightness), width: 1),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: NazarGlass.tint(brightness),
+                colors: SavvoGlass.tint(brightness),
               ),
             ),
             child: LayoutBuilder(
@@ -126,9 +126,9 @@ class GlassTabBar extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           borderRadius: radius,
-                          color: NazarGlass.selection(brightness),
+                          color: SavvoGlass.selection(brightness),
                           border: Border.all(
-                            color: NazarGlass.rim(brightness),
+                            color: SavvoGlass.rim(brightness),
                             width: 0.5,
                           ),
                         ),
@@ -181,8 +181,8 @@ class _CenterButtonState extends State<_CenterButton> {
 
   @override
   Widget build(BuildContext context) {
-    final fill = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
-    final onFill = CupertinoDynamicColor.resolve(NazarColors.onAccent, context);
+    final fill = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
+    final onFill = CupertinoDynamicColor.resolve(SavvoColors.onAccent, context);
     return Semantics(
       button: true,
       label: widget.label,
@@ -238,7 +238,7 @@ class _TabButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = CupertinoDynamicColor.resolve(
-      selected ? NazarColors.deepMint : NazarColors.inkSecondary,
+      selected ? SavvoColors.deepMint : SavvoColors.inkSecondary,
       context,
     );
     return Semantics(
@@ -270,7 +270,7 @@ class _TabButton extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            Text(item.label, style: NazarText.tabLabel.copyWith(color: color)),
+            Text(item.label, style: SavvoText.tabLabel.copyWith(color: color)),
           ],
         ),
       ),

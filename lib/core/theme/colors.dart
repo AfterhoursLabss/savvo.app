@@ -7,7 +7,7 @@ import 'package:flutter/cupertino.dart';
 /// [CupertinoDynamicColor]s; resolve them with
 /// `CupertinoDynamicColor.resolve(color, context)` before painting with them
 /// outside Cupertino widgets.
-abstract final class NazarColors {
+abstract final class SavvoColors {
   // ---- Brand ---------------------------------------------------------------
 
   /// Mint: brand fill for the icon, highlights and the budget ring. Too faint

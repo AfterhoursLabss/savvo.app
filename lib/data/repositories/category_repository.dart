@@ -26,7 +26,7 @@ class DriftCategoryRepository implements CategoryRepository {
   /// Creates a repository over [_db].
   DriftCategoryRepository(this._db);
 
-  final NazarDatabase _db;
+  final SavvoDatabase _db;
 
   @override
   Future<List<Category>> loadCustom() async {

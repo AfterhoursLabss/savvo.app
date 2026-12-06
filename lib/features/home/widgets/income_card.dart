@@ -33,11 +33,11 @@ class IncomeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final decoration = BoxDecoration(
-      color: CupertinoDynamicColor.resolve(NazarColors.glassCard, context),
-      borderRadius: BorderRadius.circular(NazarRadius.card),
+      color: CupertinoDynamicColor.resolve(SavvoColors.glassCard, context),
+      borderRadius: BorderRadius.circular(SavvoRadius.card),
     );
     final secondary = CupertinoDynamicColor.resolve(
-      NazarColors.inkSecondary,
+      SavvoColors.inkSecondary,
       context,
     );
 
@@ -49,23 +49,23 @@ class IncomeCard extends StatelessWidget {
           label: 'Add your monthly income',
           excludeSemantics: true,
           child: Container(
-            padding: const EdgeInsets.all(NazarSpacing.md),
+            padding: const EdgeInsets.all(SavvoSpacing.md),
             decoration: decoration,
             child: Row(
               children: [
                 const _Badge(icon: CupertinoIcons.add),
-                const SizedBox(width: NazarSpacing.sm),
+                const SizedBox(width: SavvoSpacing.sm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Add your monthly income',
-                        style: NazarText.bodyStrong.resolve(context),
+                        style: SavvoText.bodyStrong.resolve(context),
                       ),
                       Text(
                         "See what's left after spending",
-                        style: NazarText.caption.resolve(context),
+                        style: SavvoText.caption.resolve(context),
                       ),
                     ],
                   ),
@@ -96,7 +96,7 @@ class IncomeCard extends StatelessWidget {
             : '${formatRupees(left)} left from your income. Edit income',
         excludeSemantics: true,
         child: Container(
-          padding: const EdgeInsets.all(NazarSpacing.md),
+          padding: const EdgeInsets.all(SavvoSpacing.md),
           decoration: decoration,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,29 +106,29 @@ class IncomeCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       over ? 'Over your income' : 'Left from your income',
-                      style: NazarText.secondary.resolve(context),
+                      style: SavvoText.secondary.resolve(context),
                     ),
                   ),
                   Icon(CupertinoIcons.pencil, size: 16, color: secondary),
                 ],
               ),
-              const SizedBox(height: NazarSpacing.xxs),
+              const SizedBox(height: SavvoSpacing.xxs),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: AnimatedRupees(
                   paise: left,
-                  style: NazarText.title
+                  style: SavvoText.title
                       .copyWith(
                         fontSize: 28,
-                        color: over ? NazarColors.overBudget : null,
+                        color: over ? SavvoColors.overBudget : null,
                       )
                       .resolve(context),
                 ),
               ),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.xs),
               ClipRRect(
-                borderRadius: BorderRadius.circular(NazarRadius.pill),
+                borderRadius: BorderRadius.circular(SavvoRadius.pill),
                 child: SizedBox(
                   height: 8,
                   child: Stack(
@@ -136,7 +136,7 @@ class IncomeCard extends StatelessWidget {
                       Positioned.fill(
                         child: ColoredBox(
                           color: CupertinoDynamicColor.resolve(
-                            NazarColors.track,
+                            SavvoColors.track,
                             context,
                           ),
                         ),
@@ -156,8 +156,8 @@ class IncomeCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: NazarSpacing.xs),
-              Text(status, style: NazarText.caption.resolve(context)),
+              const SizedBox(height: SavvoSpacing.xs),
+              Text(status, style: SavvoText.caption.resolve(context)),
             ],
           ),
         ),
@@ -176,9 +176,9 @@ class _Badge extends StatelessWidget {
     width: 36,
     height: 36,
     decoration: const BoxDecoration(
-      color: NazarColors.mint,
+      color: SavvoColors.mint,
       shape: BoxShape.circle,
     ),
-    child: Icon(icon, size: 18, color: NazarColors.onTile),
+    child: Icon(icon, size: 18, color: SavvoColors.onTile),
   );
 }

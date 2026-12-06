@@ -1,9 +1,9 @@
 import 'package:excel/excel.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/features/export/excel_export.dart';
-import 'package:nazar/features/export/export_report.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/features/export/excel_export.dart';
+import 'package:savvo/features/export/export_report.dart';
 
 void main() {
   final now = DateTime(2026, 11, 29, 14, 30);

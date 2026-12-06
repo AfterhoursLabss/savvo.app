@@ -17,11 +17,11 @@ class FontPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = SettingsScope.of(context);
     return Padding(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       child: Row(
         children: [
           for (final (i, font) in AppFont.values.indexed) ...[
-            if (i > 0) const SizedBox(width: NazarSpacing.sm),
+            if (i > 0) const SizedBox(width: SavvoSpacing.sm),
             Expanded(
               child: _FontCard(
                 font: font,
@@ -55,8 +55,8 @@ class _FontCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
-    final track = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
+    final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     // The system font, explicitly (the app's default may be Poppins).
     const systemFamily = 'CupertinoSystemText';
     TextStyle inFont(TextStyle s) =>
@@ -81,9 +81,9 @@ class _FontCard extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 240),
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.all(NazarSpacing.sm),
+            padding: const EdgeInsets.all(SavvoSpacing.sm),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(NazarRadius.card),
+              borderRadius: BorderRadius.circular(SavvoRadius.card),
               border: Border.all(
                 color: selected ? accent : track,
                 width: selected ? 2.5 : 1,
@@ -98,7 +98,7 @@ class _FontCard extends StatelessWidget {
                     Text(
                       'Aa',
                       style: inFont(
-                        NazarText.largeTitle.copyWith(
+                        SavvoText.largeTitle.copyWith(
                           fontWeight: FontWeight.w700,
                           height: 1.1,
                         ),
@@ -116,13 +116,13 @@ class _FontCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: NazarSpacing.xs),
-                Text('₹1,250 · Swiggy', style: inFont(NazarText.bodyStrong)),
+                const SizedBox(height: SavvoSpacing.xs),
+                Text('₹1,250 · Swiggy', style: inFont(SavvoText.bodyStrong)),
                 Text(
-                  font == AppFont.nazar
+                  font == AppFont.savvo
                       ? 'Nazar · default'
                       : 'Your phone\'s font',
-                  style: inFont(NazarText.caption),
+                  style: inFont(SavvoText.caption),
                 ),
               ],
             ),

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/data/repositories/transaction_repository.dart';
-import 'package:nazar/data/transaction_store.dart';
-import 'package:nazar/features/notifications/notification_repair.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/data/repositories/transaction_repository.dart';
+import 'package:savvo/data/transaction_store.dart';
+import 'package:savvo/features/notifications/notification_repair.dart';
 
 /// Every name, amount and card number below is made up.
 void main() {

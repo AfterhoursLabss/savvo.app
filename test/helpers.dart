@@ -1,22 +1,22 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
-import 'package:nazar/data/app_scope.dart';
-import 'package:nazar/data/category_store.dart';
-import 'package:nazar/data/repositories/category_repository.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/data/repositories/transaction_repository.dart';
-import 'package:nazar/data/settings_store.dart';
-import 'package:nazar/data/transaction_store.dart';
-import 'package:nazar/features/app_usage/usage_source.dart';
-import 'package:nazar/features/app_usage/usage_watch.dart';
-import 'package:nazar/features/notifications/notification_parser.dart';
-import 'package:nazar/features/notifications/notification_source.dart';
-import 'package:nazar/features/notifications/notification_sync.dart';
-import 'package:nazar/features/sms/sms_importer.dart';
-import 'package:nazar/features/sms/sms_source.dart';
-import 'package:nazar/features/sms/sms_sync.dart';
-import 'package:nazar/widgets/theme_reveal.dart';
+import 'package:savvo/data/app_scope.dart';
+import 'package:savvo/data/category_store.dart';
+import 'package:savvo/data/repositories/category_repository.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/data/repositories/transaction_repository.dart';
+import 'package:savvo/data/settings_store.dart';
+import 'package:savvo/data/transaction_store.dart';
+import 'package:savvo/features/app_usage/usage_source.dart';
+import 'package:savvo/features/app_usage/usage_watch.dart';
+import 'package:savvo/features/notifications/notification_parser.dart';
+import 'package:savvo/features/notifications/notification_source.dart';
+import 'package:savvo/features/notifications/notification_sync.dart';
+import 'package:savvo/features/sms/sms_importer.dart';
+import 'package:savvo/features/sms/sms_source.dart';
+import 'package:savvo/features/sms/sms_sync.dart';
+import 'package:savvo/widgets/theme_reveal.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Fixed "now" used across widget tests (Friday 20 Nov 2026, noon).

@@ -9,7 +9,7 @@ import '../../data/models/category.dart';
 import '../../data/models/transaction.dart';
 import '../../widgets/category_tile.dart';
 import '../categories/apply_category.dart';
-import '../../widgets/nazar_mark.dart';
+import '../../widgets/savvo_mark.dart';
 import '../../widgets/pressable.dart';
 
 /// Opens the review flow for payments the app is unsure about.
@@ -35,7 +35,7 @@ class ReviewSheet extends StatelessWidget {
     final store = AppScope.of(context);
     final queue = store.needsReview;
     final background = CupertinoDynamicColor.resolve(
-      NazarColors.groupedBackground,
+      SavvoColors.groupedBackground,
       context,
     );
 
@@ -46,17 +46,17 @@ class ReviewSheet extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(NazarRadius.sheet),
+          top: Radius.circular(SavvoRadius.sheet),
         ),
       ),
       child: SafeArea(
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
-            NazarSpacing.lg,
-            NazarSpacing.sm,
-            NazarSpacing.lg,
-            NazarSpacing.lg,
+            SavvoSpacing.lg,
+            SavvoSpacing.sm,
+            SavvoSpacing.lg,
+            SavvoSpacing.lg,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -67,7 +67,7 @@ class ReviewSheet extends StatelessWidget {
                   Expanded(
                     child: Text(
                       'Review',
-                      style: NazarText.title.resolve(context),
+                      style: SavvoText.title.resolve(context),
                     ),
                   ),
                   AnimatedSwitcher(
@@ -75,17 +75,17 @@ class ReviewSheet extends StatelessWidget {
                     child: Text(
                       queue.isEmpty ? '' : '${queue.length} left',
                       key: ValueKey(queue.length),
-                      style: NazarText.secondary.resolve(context),
+                      style: SavvoText.secondary.resolve(context),
                     ),
                   ),
                   CupertinoButton(
-                    padding: const EdgeInsets.only(left: NazarSpacing.sm),
+                    padding: const EdgeInsets.only(left: SavvoSpacing.sm),
                     onPressed: () => Navigator.pop(context),
                     child: const Text('Done'),
                   ),
                 ],
               ),
-              const SizedBox(height: NazarSpacing.sm),
+              const SizedBox(height: SavvoSpacing.sm),
               AnimatedSize(
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.easeOutCubic,
@@ -137,53 +137,53 @@ class _ReviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = transaction;
-    final card = CupertinoDynamicColor.resolve(NazarColors.card, context);
+    final card = CupertinoDynamicColor.resolve(SavvoColors.card, context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.all(NazarSpacing.md),
+          padding: const EdgeInsets.all(SavvoSpacing.md),
           decoration: BoxDecoration(
             color: card,
-            borderRadius: BorderRadius.circular(NazarRadius.card),
+            borderRadius: BorderRadius.circular(SavvoRadius.card),
           ),
           child: Column(
             children: [
               CategoryTile(category: t.category, size: 48),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.xs),
               Text(
                 formatRupees(t.amountPaise),
-                style: NazarText.amountHero
+                style: SavvoText.amountHero
                     .copyWith(fontSize: 36)
                     .resolve(context),
               ),
-              Text(t.payee, style: NazarText.body.resolve(context)),
+              Text(t.payee, style: SavvoText.body.resolve(context)),
               Text(
                 formatDateTime(t.date),
-                style: NazarText.caption.resolve(context),
+                style: SavvoText.caption.resolve(context),
               ),
               if (t.rawSms != null) ...[
-                const SizedBox(height: NazarSpacing.sm),
+                const SizedBox(height: SavvoSpacing.sm),
                 Text(
                   t.rawSms!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: NazarText.caption.resolve(context),
+                  style: SavvoText.caption.resolve(context),
                 ),
               ],
             ],
           ),
         ),
-        const SizedBox(height: NazarSpacing.md),
-        Text('What was this?', style: NazarText.sectionHeader.resolve(context)),
-        const SizedBox(height: NazarSpacing.xxs),
+        const SizedBox(height: SavvoSpacing.md),
+        Text('What was this?', style: SavvoText.sectionHeader.resolve(context)),
+        const SizedBox(height: SavvoSpacing.xxs),
         Text(
           'Our guess is highlighted. Tap the right one to confirm.',
-          style: NazarText.caption.resolve(context),
+          style: SavvoText.caption.resolve(context),
         ),
-        const SizedBox(height: NazarSpacing.sm),
+        const SizedBox(height: SavvoSpacing.sm),
         _CategorySelector(
           guess: t.category,
           onPicked: (c) => _confirm(context, c),
@@ -220,8 +220,8 @@ class _CategorySelectorState extends State<_CategorySelector> {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: NazarSpacing.xs,
-      runSpacing: NazarSpacing.xs,
+      spacing: SavvoSpacing.xs,
+      runSpacing: SavvoSpacing.xs,
       children: [
         for (final c in Category.all)
           _CategoryChip(
@@ -251,9 +251,9 @@ class _CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final onAccent = CupertinoDynamicColor.resolve(
-      NazarColors.onAccent,
+      SavvoColors.onAccent,
       context,
     );
     return Pressable(
@@ -267,29 +267,29 @@ class _CategoryChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.fromLTRB(4, 4, NazarSpacing.sm, 4),
+          padding: const EdgeInsets.fromLTRB(4, 4, SavvoSpacing.sm, 4),
           decoration: BoxDecoration(
             color: selected
                 ? accent
-                : CupertinoDynamicColor.resolve(NazarColors.card, context),
-            borderRadius: BorderRadius.circular(NazarRadius.pill),
+                : CupertinoDynamicColor.resolve(SavvoColors.card, context),
+            borderRadius: BorderRadius.circular(SavvoRadius.pill),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               CategoryTile(category: category, size: 28),
-              const SizedBox(width: NazarSpacing.xs),
+              const SizedBox(width: SavvoSpacing.xs),
               Text(
                 category.label,
-                style: NazarText.secondary
+                style: SavvoText.secondary
                     .copyWith(
-                      color: selected ? onAccent : NazarColors.ink,
+                      color: selected ? onAccent : SavvoColors.ink,
                       fontWeight: selected ? FontWeight.w600 : null,
                     )
                     .resolve(context),
               ),
               if (selected) ...[
-                const SizedBox(width: NazarSpacing.xxs),
+                const SizedBox(width: SavvoSpacing.xxs),
                 Icon(CupertinoIcons.checkmark_alt, size: 16, color: onAccent),
               ],
             ],
@@ -306,7 +306,7 @@ class _AllDone extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: NazarSpacing.xl),
+      padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.xl),
       child: Column(
         children: [
           TweenAnimationBuilder<double>(
@@ -315,14 +315,14 @@ class _AllDone extends StatelessWidget {
             curve: Curves.elasticOut,
             builder: (context, s, child) =>
                 Transform.scale(scale: s, child: child),
-            child: const NazarLogo(size: 96),
+            child: const SavvoLogo(size: 96),
           ),
-          const SizedBox(height: NazarSpacing.md),
-          Text('All caught up', style: NazarText.title.resolve(context)),
-          const SizedBox(height: NazarSpacing.xxs),
+          const SizedBox(height: SavvoSpacing.md),
+          Text('All caught up', style: SavvoText.title.resolve(context)),
+          const SizedBox(height: SavvoSpacing.xxs),
           Text(
             'Every payment has a category.',
-            style: NazarText.secondary.resolve(context),
+            style: SavvoText.secondary.resolve(context),
           ),
         ],
       ),

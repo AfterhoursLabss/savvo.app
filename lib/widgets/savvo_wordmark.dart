@@ -6,9 +6,9 @@ import '../core/theme/theme.dart';
 /// `nazar | UPI expense tracker`. Same lockup as
 /// `branding/export/logo-lockup.png`, so the name never appears without
 /// saying what Nazar does.
-class NazarWordmark extends StatelessWidget {
+class SavvoWordmark extends StatelessWidget {
   /// Creates the lockup with "nazar" set at [size] points.
-  const NazarWordmark({super.key, this.size = 28, this.color, this.accent});
+  const SavvoWordmark({super.key, this.size = 28, this.color, this.accent});
 
   /// What sits beside the name, everywhere it appears.
   static const descriptor = 'UPI expense tracker';
@@ -16,18 +16,18 @@ class NazarWordmark extends StatelessWidget {
   /// Font size of "nazar"; the descriptor and rule scale with it.
   final double size;
 
-  /// Colour of "nazar". Defaults to [NazarColors.ink].
+  /// Colour of "nazar". Defaults to [SavvoColors.ink].
   final Color? color;
 
-  /// Colour of the rule and descriptor. Defaults to [NazarColors.deepMint].
+  /// Colour of the rule and descriptor. Defaults to [SavvoColors.deepMint].
   final Color? accent;
 
   @override
   Widget build(BuildContext context) {
     final ink =
-        color ?? CupertinoDynamicColor.resolve(NazarColors.ink, context);
+        color ?? CupertinoDynamicColor.resolve(SavvoColors.ink, context);
     final tint =
-        accent ?? CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+        accent ?? CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     return Semantics(
       label: 'nazar, $descriptor',
       excludeSemantics: true,
@@ -36,7 +36,7 @@ class NazarWordmark extends StatelessWidget {
         children: [
           Text(
             'nazar',
-            style: NazarText.title
+            style: SavvoText.title
                 .copyWith(
                   fontSize: size,
                   fontWeight: FontWeight.w800,
@@ -52,7 +52,7 @@ class NazarWordmark extends StatelessWidget {
           Text(
             // Two short lines, so the lockup stays compact.
             'UPI expense\ntracker',
-            style: NazarText.caption
+            style: SavvoText.caption
                 .copyWith(
                   fontSize: size * 0.36,
                   fontWeight: FontWeight.w600,

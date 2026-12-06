@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import '../core/theme/theme.dart';
 import 'dots_loader.dart';
 
-/// How prominent a [NazarButton] is.
-enum NazarButtonStyle {
+/// How prominent a [SavvoButton] is.
+enum SavvoButtonStyle {
   /// Filled Deep Mint: the screen's main action.
   primary,
 
@@ -15,7 +15,7 @@ enum NazarButtonStyle {
 
 /// Nazar's pill button. Every state stays readable in light and dark mode:
 ///
-/// - **enabled**: Deep Mint fill, contrasting text ([NazarColors.onAccent]);
+/// - **enabled**: Deep Mint fill, contrasting text ([SavvoColors.onAccent]);
 /// - **disabled** ([onPressed] null): a solid grey fill with clearly legible
 ///   grey text, so the label always shows what the button would do;
 /// - **loading**: keeps its fill and shows a [DotsLoader] instead of the
@@ -23,14 +23,14 @@ enum NazarButtonStyle {
 ///
 /// Use it instead of `CupertinoButton.filled`, whose disabled and loading
 /// states fade the text into the background.
-class NazarButton extends StatefulWidget {
+class SavvoButton extends StatefulWidget {
   /// Creates a button with [label].
-  const NazarButton({
+  const SavvoButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.loading = false,
-    this.style = NazarButtonStyle.primary,
+    this.style = SavvoButtonStyle.primary,
     this.icon,
     this.compact = false,
     this.expand = true,
@@ -46,7 +46,7 @@ class NazarButton extends StatefulWidget {
   final bool loading;
 
   /// Filled or tinted.
-  final NazarButtonStyle style;
+  final SavvoButtonStyle style;
 
   /// Optional leading icon.
   final IconData? icon;
@@ -58,17 +58,17 @@ class NazarButton extends StatefulWidget {
   final bool expand;
 
   @override
-  State<NazarButton> createState() => _NazarButtonState();
+  State<SavvoButton> createState() => _SavvoButtonState();
 }
 
-class _NazarButtonState extends State<NazarButton> {
+class _SavvoButtonState extends State<SavvoButton> {
   bool _down = false;
 
   @override
   Widget build(BuildContext context) {
     Color r(Color c) => CupertinoDynamicColor.resolve(c, context);
     final enabled = widget.onPressed != null && !widget.loading;
-    final primary = widget.style == NazarButtonStyle.primary;
+    final primary = widget.style == SavvoButtonStyle.primary;
     final disabled = widget.onPressed == null && !widget.loading;
     final dark = CupertinoTheme.brightnessOf(context) == Brightness.dark;
 
@@ -79,11 +79,11 @@ class _NazarButtonState extends State<NazarButton> {
       fill = dark ? const Color(0xFF3A3A3C) : const Color(0xFFE5E5EA);
       fg = dark ? const Color(0xFFAEAEB2) : const Color(0xFF6C6C70);
     } else if (primary) {
-      fill = r(NazarColors.deepMint);
-      fg = r(NazarColors.onAccent);
+      fill = r(SavvoColors.deepMint);
+      fg = r(SavvoColors.onAccent);
     } else {
-      fill = NazarColors.mint.withValues(alpha: dark ? 0.22 : 0.45);
-      fg = r(NazarColors.deepMint);
+      fill = SavvoColors.mint.withValues(alpha: dark ? 0.22 : 0.45);
+      fg = r(SavvoColors.deepMint);
     }
 
     final label = Row(
@@ -91,7 +91,7 @@ class _NazarButtonState extends State<NazarButton> {
       children: [
         if (widget.icon != null) ...[
           Icon(widget.icon, size: 18, color: fg),
-          const SizedBox(width: NazarSpacing.xs),
+          const SizedBox(width: SavvoSpacing.xs),
         ],
         Flexible(
           child: Text(
@@ -129,11 +129,11 @@ class _NazarButtonState extends State<NazarButton> {
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
             height: widget.compact ? 40 : 52,
-            padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.lg),
+            padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.lg),
             alignment: widget.expand ? Alignment.center : null,
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: BorderRadius.circular(NazarRadius.pill),
+              borderRadius: BorderRadius.circular(SavvoRadius.pill),
             ),
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 180),

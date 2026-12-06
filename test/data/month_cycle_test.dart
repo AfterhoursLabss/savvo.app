@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/month_cycle.dart';
+import 'package:savvo/data/month_cycle.dart';
 
 void main() {
   test('calendar months when the start day is 1', () {

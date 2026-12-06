@@ -1,17 +1,17 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/db/database.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/data/repositories/drift_transaction_repository.dart';
-import 'package:nazar/data/transaction_store.dart';
+import 'package:savvo/data/db/database.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/data/repositories/drift_transaction_repository.dart';
+import 'package:savvo/data/transaction_store.dart';
 
 void main() {
-  late NazarDatabase db;
+  late SavvoDatabase db;
   late DriftTransactionRepository repo;
 
   setUp(() {
-    db = NazarDatabase.forTesting(NativeDatabase.memory());
+    db = SavvoDatabase.forTesting(NativeDatabase.memory());
     repo = DriftTransactionRepository(db);
   });
   tearDown(() => db.close());
@@ -85,7 +85,7 @@ void main() {
   });
 
   test('upgrades a v1 database (adds the bank column) keeping rows', () async {
-    final old = NazarDatabase.forTesting(
+    final old = SavvoDatabase.forTesting(
       NativeDatabase.memory(
         setup: (raw) {
           raw.execute(

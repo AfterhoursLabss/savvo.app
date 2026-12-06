@@ -4,8 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme/theme.dart';
-import '../../widgets/nazar_button.dart';
-import '../../widgets/nazar_mark.dart';
+import '../../widgets/savvo_button.dart';
+import '../../widgets/savvo_mark.dart';
 import 'tour_keys.dart';
 
 /// One stop on the tour: what to light up and what to say.
@@ -180,7 +180,7 @@ class _TourOverlayState extends State<TourOverlay>
     final topLeft = me.globalToLocal(box.localToGlobal(Offset.zero));
     var rect = topLeft & box.size;
     if (step.slot != null) {
-      final inner = rect.deflate(NazarSpacing.xxs + 2);
+      final inner = rect.deflate(SavvoSpacing.xxs + 2);
       final w = inner.width / 5;
       rect = Rect.fromLTWH(
         inner.left + w * step.slot!,
@@ -253,16 +253,16 @@ class _TourOverlayState extends State<TourOverlay>
                 painter: _SpotlightPainter(
                   hole: r,
                   dim: const Color(0xB3000000),
-                  ring: NazarColors.mint,
+                  ring: SavvoColors.mint,
                 ),
               ),
             ),
           ),
         ),
         Positioned(
-          top: MediaQuery.paddingOf(context).top + NazarSpacing.xs,
-          left: NazarSpacing.lg,
-          right: NazarSpacing.lg,
+          top: MediaQuery.paddingOf(context).top + SavvoSpacing.xs,
+          left: SavvoSpacing.lg,
+          right: SavvoSpacing.lg,
           child: _XpBar(
             xp: widget.baseXp + _xp,
             total: widget.baseXp + _tourXp,
@@ -272,10 +272,10 @@ class _TourOverlayState extends State<TourOverlay>
           AnimatedPositioned(
             duration: const Duration(milliseconds: 380),
             curve: Curves.easeOutCubic,
-            left: NazarSpacing.lg,
-            right: NazarSpacing.lg,
-            top: below ? hole.bottom + NazarSpacing.sm : null,
-            bottom: below ? null : size.height - hole.top + NazarSpacing.sm,
+            left: SavvoSpacing.lg,
+            right: SavvoSpacing.lg,
+            top: below ? hole.bottom + SavvoSpacing.sm : null,
+            bottom: below ? null : size.height - hole.top + SavvoSpacing.sm,
             child: _Bubble(
               key: ValueKey(_index),
               step: step,
@@ -330,17 +330,17 @@ class _Bubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0.9, end: 1),
       duration: const Duration(milliseconds: 360),
       curve: Curves.easeOutBack,
       builder: (context, s, child) => Transform.scale(scale: s, child: child),
       child: Container(
-        padding: const EdgeInsets.all(NazarSpacing.md),
+        padding: const EdgeInsets.all(SavvoSpacing.md),
         decoration: BoxDecoration(
-          color: CupertinoDynamicColor.resolve(NazarColors.background, context),
-          borderRadius: BorderRadius.circular(NazarRadius.card),
+          color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
+          borderRadius: BorderRadius.circular(SavvoRadius.card),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -350,33 +350,33 @@ class _Bubble extends StatelessWidget {
               children: [
                 Text(
                   'Step ${index + 1} of $count',
-                  style: NazarText.caption.resolve(context),
+                  style: SavvoText.caption.resolve(context),
                 ),
                 const Spacer(),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: NazarSpacing.xs,
+                    horizontal: SavvoSpacing.xs,
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color: NazarColors.butter,
-                    borderRadius: BorderRadius.circular(NazarRadius.pill),
+                    color: SavvoColors.butter,
+                    borderRadius: BorderRadius.circular(SavvoRadius.pill),
                   ),
                   child: Text(
                     replay ? '✓ Earned' : '+${step.xp} XP',
-                    style: NazarText.caption.copyWith(
+                    style: SavvoText.caption.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: NazarColors.onTile,
+                      color: SavvoColors.onTile,
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: NazarSpacing.xxs),
-            Text(step.title, style: NazarText.title.resolve(context)),
-            const SizedBox(height: NazarSpacing.xxs),
-            Text(step.body, style: NazarText.secondary.resolve(context)),
-            const SizedBox(height: NazarSpacing.sm),
+            const SizedBox(height: SavvoSpacing.xxs),
+            Text(step.title, style: SavvoText.title.resolve(context)),
+            const SizedBox(height: SavvoSpacing.xxs),
+            Text(step.body, style: SavvoText.secondary.resolve(context)),
+            const SizedBox(height: SavvoSpacing.sm),
             Row(
               children: [
                 CupertinoButton(
@@ -384,11 +384,11 @@ class _Bubble extends StatelessWidget {
                   onPressed: onSkip,
                   child: Text(
                     'Skip tour',
-                    style: NazarText.secondary.resolve(context),
+                    style: SavvoText.secondary.resolve(context),
                   ),
                 ),
                 const Spacer(),
-                NazarButton(
+                SavvoButton(
                   label: index + 1 == count ? 'Finish' : 'Next',
                   compact: true,
                   expand: false,
@@ -398,7 +398,7 @@ class _Bubble extends StatelessWidget {
             ),
             Text(
               'Tap anywhere to continue',
-              style: NazarText.caption
+              style: SavvoText.caption
                   .copyWith(fontSize: 11, color: accent)
                   .resolve(context),
             ),
@@ -423,24 +423,24 @@ class _XpBar extends StatelessWidget {
         const Icon(
           CupertinoIcons.bolt_fill,
           size: 16,
-          color: NazarColors.butter,
+          color: SavvoColors.butter,
         ),
-        const SizedBox(width: NazarSpacing.xxs),
+        const SizedBox(width: SavvoSpacing.xxs),
         TweenAnimationBuilder<double>(
           tween: Tween(end: xp.toDouble()),
           duration: const Duration(milliseconds: 500),
           builder: (context, v, _) => Text(
             '${v.round()} XP',
-            style: NazarText.caption.copyWith(
+            style: SavvoText.caption.copyWith(
               color: const Color(0xFFFFFFFF),
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
-        const SizedBox(width: NazarSpacing.xs),
+        const SizedBox(width: SavvoSpacing.xs),
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(NazarRadius.pill),
+            borderRadius: BorderRadius.circular(SavvoRadius.pill),
             child: SizedBox(
               height: 6,
               child: Stack(
@@ -456,7 +456,7 @@ class _XpBar extends StatelessWidget {
                       alignment: Alignment.centerLeft,
                       widthFactor: v.clamp(0, 1),
                       heightFactor: 1,
-                      child: const ColoredBox(color: NazarColors.mint),
+                      child: const ColoredBox(color: SavvoColors.mint),
                     ),
                   ),
                 ],
@@ -490,11 +490,11 @@ class _BadgeCard extends StatelessWidget {
       curve: Curves.elasticOut,
       builder: (context, s, child) => Transform.scale(scale: s, child: child),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: NazarSpacing.xl),
-        padding: const EdgeInsets.all(NazarSpacing.lg),
+        margin: const EdgeInsets.symmetric(horizontal: SavvoSpacing.xl),
+        padding: const EdgeInsets.all(SavvoSpacing.lg),
         decoration: BoxDecoration(
-          color: CupertinoDynamicColor.resolve(NazarColors.background, context),
-          borderRadius: BorderRadius.circular(NazarRadius.sheet),
+          color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
+          borderRadius: BorderRadius.circular(SavvoRadius.sheet),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -503,38 +503,38 @@ class _BadgeCard extends StatelessWidget {
               width: 96,
               height: 96,
               decoration: const BoxDecoration(
-                color: NazarColors.mint,
+                color: SavvoColors.mint,
                 shape: BoxShape.circle,
               ),
               child: const Center(
-                child: NazarLogo(size: 60, interactive: false, onMint: true),
+                child: SavvoLogo(size: 60, interactive: false, onMint: true),
               ),
             ),
-            const SizedBox(height: NazarSpacing.md),
+            const SizedBox(height: SavvoSpacing.md),
             Text(
               replay ? 'Already yours' : 'Badge unlocked',
-              style: NazarText.caption.resolve(context),
+              style: SavvoText.caption.resolve(context),
             ),
             Text(
               TourOverlay.badge,
-              style: NazarText.largeTitle.resolve(context),
+              style: SavvoText.largeTitle.resolve(context),
             ),
-            const SizedBox(height: NazarSpacing.xxs),
+            const SizedBox(height: SavvoSpacing.xxs),
             Text(
               replay ? '$total XP in total' : '+$xp XP · $total XP in total',
-              style: NazarText.bodyStrong
-                  .copyWith(color: NazarColors.deepMint)
+              style: SavvoText.bodyStrong
+                  .copyWith(color: SavvoColors.deepMint)
                   .resolve(context),
             ),
-            const SizedBox(height: NazarSpacing.xs),
+            const SizedBox(height: SavvoSpacing.xs),
             Text(
               'Your XP is saved. Tap the ⚡ chip on Home to see your level '
               'and badges.',
               textAlign: TextAlign.center,
-              style: NazarText.secondary.resolve(context),
+              style: SavvoText.secondary.resolve(context),
             ),
-            const SizedBox(height: NazarSpacing.lg),
-            NazarButton(label: "Let's go", onPressed: onDone),
+            const SizedBox(height: SavvoSpacing.lg),
+            SavvoButton(label: "Let's go", onPressed: onDone),
           ],
         ),
       ),
@@ -564,7 +564,7 @@ class _SpotlightPainter extends CustomPainter {
     }
     final rrect = RRect.fromRectAndRadius(
       r,
-      Radius.circular(math.min(NazarRadius.card + 4, r.shortestSide / 2)),
+      Radius.circular(math.min(SavvoRadius.card + 4, r.shortestSide / 2)),
     );
     canvas.drawPath(
       Path.combine(PathOperation.difference, screen, Path()..addRRect(rrect)),
@@ -591,12 +591,12 @@ class _ConfettiPainter extends CustomPainter {
   final double t;
 
   static const _colors = [
-    NazarColors.mint,
-    NazarColors.peach,
-    NazarColors.lavender,
-    NazarColors.butter,
-    NazarColors.sky,
-    NazarColors.rose,
+    SavvoColors.mint,
+    SavvoColors.peach,
+    SavvoColors.lavender,
+    SavvoColors.butter,
+    SavvoColors.sky,
+    SavvoColors.rose,
   ];
 
   @override

@@ -11,7 +11,7 @@ import '../../widgets/category_tile.dart';
 import '../../widgets/flow_arrow.dart';
 import '../../widgets/transaction_row.dart' show categoryHeroTag;
 import 'activity_screen.dart' show deleteWithUndo;
-import '../../widgets/nazar_button.dart';
+import '../../widgets/savvo_button.dart';
 
 /// Opens the detail screen for the transaction with [id] on the current
 /// tab's navigation stack.
@@ -51,7 +51,7 @@ class TransactionDetailScreen extends StatelessWidget {
       builder: (context) => CupertinoAlertDialog(
         title: const Text('Note'),
         content: Padding(
-          padding: const EdgeInsets.only(top: NazarSpacing.sm),
+          padding: const EdgeInsets.only(top: SavvoSpacing.sm),
           child: CupertinoTextField(
             controller: controller,
             autofocus: true,
@@ -97,7 +97,7 @@ class TransactionDetailScreen extends StatelessWidget {
     final amount = formatRupees(t.amountPaise, showPaise: true);
 
     return CupertinoPageScaffold(
-      backgroundColor: NazarColors.groupedBackground,
+      backgroundColor: SavvoColors.groupedBackground,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Payment'),
         previousPageTitle: 'Back',
@@ -105,24 +105,24 @@ class TransactionDetailScreen extends StatelessWidget {
       child: SafeArea(
         child: ListView(
           children: [
-            const SizedBox(height: NazarSpacing.xl),
+            const SizedBox(height: SavvoSpacing.xl),
             Center(
               child: Hero(
                 tag: categoryHeroTag(t.id),
                 child: CategoryTile(category: t.category, size: 56),
               ),
             ),
-            const SizedBox(height: NazarSpacing.sm),
+            const SizedBox(height: SavvoSpacing.sm),
             Center(
               child: Text(
                 t.isDebit ? amount : '+$amount',
-                style: NazarText.amountHero
+                style: SavvoText.amountHero
                     .copyWith(
                       color: t.excluded
-                          ? NazarColors.inkSecondary
+                          ? SavvoColors.inkSecondary
                           : t.isDebit
                           ? null
-                          : NazarColors.deepMint,
+                          : SavvoColors.deepMint,
                       decoration: t.excluded
                           ? TextDecoration.lineThrough
                           : null,
@@ -134,11 +134,11 @@ class TransactionDetailScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 FlowArrow(direction: t.direction, size: 16),
-                const SizedBox(width: NazarSpacing.xxs),
+                const SizedBox(width: SavvoSpacing.xxs),
                 Flexible(
                   child: Text(
                     '${t.isDebit ? 'Paid to' : 'Received from'} ${t.payee}',
-                    style: NazarText.secondary.resolve(context),
+                    style: SavvoText.secondary.resolve(context),
                   ),
                 ),
               ],
@@ -147,17 +147,17 @@ class TransactionDetailScreen extends StatelessWidget {
               Center(
                 child: Text(
                   'Not counted: money moved between your own accounts',
-                  style: NazarText.caption.resolve(context),
+                  style: SavvoText.caption.resolve(context),
                 ),
               ),
             if (t.needsReview)
               Padding(
-                padding: const EdgeInsets.only(top: NazarSpacing.md),
+                padding: const EdgeInsets.only(top: SavvoSpacing.md),
                 child: Center(
-                  child: NazarButton(
+                  child: SavvoButton(
                     label: 'Looks right',
                     icon: CupertinoIcons.checkmark_alt,
-                    style: NazarButtonStyle.tinted,
+                    style: SavvoButtonStyle.tinted,
                     compact: true,
                     expand: false,
                     onPressed: () =>
@@ -197,10 +197,10 @@ class TransactionDetailScreen extends StatelessWidget {
                 footer: const Text('Stays on this phone.'),
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(NazarSpacing.md),
+                    padding: const EdgeInsets.all(SavvoSpacing.md),
                     child: Text(
                       t.rawSms!,
-                      style: NazarText.secondary.resolve(context),
+                      style: SavvoText.secondary.resolve(context),
                     ),
                   ),
                 ],
@@ -211,10 +211,10 @@ class TransactionDetailScreen extends StatelessWidget {
                 footer: const Text('Stays on this phone.'),
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(NazarSpacing.md),
+                    padding: const EdgeInsets.all(SavvoSpacing.md),
                     child: Text(
                       t.rawNotification!,
-                      style: NazarText.secondary.resolve(context),
+                      style: SavvoText.secondary.resolve(context),
                     ),
                   ),
                 ],
@@ -225,7 +225,7 @@ class TransactionDetailScreen extends StatelessWidget {
                   title: Text(
                     'Delete payment',
                     style: const TextStyle(
-                      color: NazarColors.overBudget,
+                      color: SavvoColors.overBudget,
                     ).resolve(context),
                   ),
                   onTap: () => _delete(context, t),

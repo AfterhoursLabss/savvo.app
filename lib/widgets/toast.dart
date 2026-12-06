@@ -95,8 +95,8 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
     final brightness = CupertinoTheme.brightnessOf(context);
     final barBottom = media.padding.bottom > 0
         ? media.padding.bottom
-        : NazarSpacing.md;
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+        : SavvoSpacing.md;
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final curve = CurvedAnimation(
       parent: _c,
       curve: Curves.easeOutBack,
@@ -104,9 +104,9 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
     );
 
     return Positioned(
-      left: NazarSpacing.lg,
-      right: NazarSpacing.lg,
-      bottom: barBottom + GlassTabBar.height + NazarSpacing.sm,
+      left: SavvoSpacing.lg,
+      right: SavvoSpacing.lg,
+      bottom: barBottom + GlassTabBar.height + SavvoSpacing.sm,
       child: FadeTransition(
         opacity: _c,
         child: SlideTransition(
@@ -120,37 +120,37 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
             onDismissed: (_) => widget.onDone(),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(NazarRadius.card),
-                boxShadow: NazarGlass.shadow(brightness),
+                borderRadius: BorderRadius.circular(SavvoRadius.card),
+                boxShadow: SavvoGlass.shadow(brightness),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(NazarRadius.card),
+                borderRadius: BorderRadius.circular(SavvoRadius.card),
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: NazarSpacing.md,
-                      vertical: NazarSpacing.sm,
+                      horizontal: SavvoSpacing.md,
+                      vertical: SavvoSpacing.sm,
                     ),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(NazarRadius.card),
-                      border: Border.all(color: NazarGlass.rim(brightness)),
+                      borderRadius: BorderRadius.circular(SavvoRadius.card),
+                      border: Border.all(color: SavvoGlass.rim(brightness)),
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: NazarGlass.tint(brightness),
+                        colors: SavvoGlass.tint(brightness),
                       ),
                     ),
                     child: Row(
                       children: [
                         Icon(widget.icon, color: accent, size: 22),
-                        const SizedBox(width: NazarSpacing.sm),
+                        const SizedBox(width: SavvoSpacing.sm),
                         Expanded(
                           child: Text(
                             widget.message,
-                            style: NazarText.secondary
+                            style: SavvoText.secondary
                                 .copyWith(
-                                  color: NazarColors.ink,
+                                  color: SavvoColors.ink,
                                   fontWeight: FontWeight.w600,
                                 )
                                 .resolve(context),
@@ -159,10 +159,10 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
                         if (widget.actionLabel != null)
                           CupertinoButton(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: NazarSpacing.sm,
+                              horizontal: SavvoSpacing.sm,
                             ),
                             minimumSize: const Size.square(
-                              NazarSpacing.minTapTarget,
+                              SavvoSpacing.minTapTarget,
                             ),
                             onPressed: () {
                               widget.onAction?.call();

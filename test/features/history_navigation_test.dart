@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/features/activity/activity_screen.dart';
-import 'package:nazar/features/insights/insights_screen.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/features/activity/activity_screen.dart';
+import 'package:savvo/features/insights/insights_screen.dart';
 
 import '../helpers.dart';
 

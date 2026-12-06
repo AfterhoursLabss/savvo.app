@@ -24,7 +24,7 @@ class FlowArrow extends StatelessWidget {
         out ? CupertinoIcons.arrow_up_right : CupertinoIcons.arrow_down_left,
         size: size,
         color: CupertinoDynamicColor.resolve(
-          out ? NazarColors.moneyOut : NazarColors.moneyIn,
+          out ? SavvoColors.moneyOut : SavvoColors.moneyIn,
           context,
         ),
       ),

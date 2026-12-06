@@ -19,7 +19,7 @@ class BanksScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final banks = AppScope.of(context).smsBanks;
     return CupertinoPageScaffold(
-      backgroundColor: NazarColors.groupedBackground,
+      backgroundColor: SavvoColors.groupedBackground,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Banks detected'),
         previousPageTitle: 'Settings',
@@ -28,12 +28,12 @@ class BanksScreen extends StatelessWidget {
         child: banks.isEmpty
             ? Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(NazarSpacing.xxl),
+                  padding: const EdgeInsets.all(SavvoSpacing.xxl),
                   child: Text(
                     'No bank payments yet. They appear here as bank SMS are '
                     'logged.',
                     textAlign: TextAlign.center,
-                    style: NazarText.secondary.resolve(context),
+                    style: SavvoText.secondary.resolve(context),
                   ),
                 ),
               )
@@ -74,13 +74,13 @@ class _BankBadge extends StatelessWidget {
       height: 28,
       alignment: Alignment.center,
       decoration: const BoxDecoration(
-        color: NazarColors.mint,
+        color: SavvoColors.mint,
         shape: BoxShape.circle,
       ),
       child: Text(
         name.characters.first,
-        style: NazarText.caption.copyWith(
-          color: NazarColors.onTile,
+        style: SavvoText.caption.copyWith(
+          color: SavvoColors.onTile,
           fontWeight: FontWeight.w700,
         ),
       ),

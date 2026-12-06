@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/features/home/nudges.dart';
-import 'package:nazar/features/home/widgets/nudge_cards.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/features/home/nudges.dart';
+import 'package:savvo/features/home/widgets/nudge_cards.dart';
 
 void main() {
   testWidgets('each kind gets its own tile and badge', (tester) async {

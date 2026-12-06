@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/data/month_cycle.dart';
-import 'package:nazar/features/home/nudges.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/data/month_cycle.dart';
+import 'package:savvo/features/home/nudges.dart';
 
 void main() {
   final now = DateTime(2026, 11, 20, 18);

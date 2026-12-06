@@ -76,7 +76,7 @@ class Category {
     id: 'food',
     label: 'Food',
     iconKey: 'cart',
-    tileColor: NazarColors.peach,
+    tileColor: SavvoColors.peach,
     description: 'Restaurants, food delivery, cafes, snacks, chai',
   );
 
@@ -85,7 +85,7 @@ class Category {
     id: 'groceries',
     label: 'Groceries',
     iconKey: 'basket',
-    tileColor: NazarColors.peach,
+    tileColor: SavvoColors.peach,
     description: 'Milk, vegetables, kirana, supermarket, quick delivery',
   );
 
@@ -94,7 +94,7 @@ class Category {
     id: 'shopping',
     label: 'Shopping',
     iconKey: 'bag',
-    tileColor: NazarColors.lavender,
+    tileColor: SavvoColors.lavender,
     description: 'Clothes, gadgets, online orders',
   );
 
@@ -103,7 +103,7 @@ class Category {
     id: 'travel',
     label: 'Travel',
     iconKey: 'car',
-    tileColor: NazarColors.sky,
+    tileColor: SavvoColors.sky,
     description: 'Cabs, autos, metro, trains, flights, tolls, parking',
   );
 
@@ -112,7 +112,7 @@ class Category {
     id: 'fuel',
     label: 'Fuel',
     iconKey: 'drop',
-    tileColor: NazarColors.sky,
+    tileColor: SavvoColors.sky,
     description: 'Petrol, diesel, CNG',
   );
 
@@ -121,7 +121,7 @@ class Category {
     id: 'bills',
     label: 'Bills',
     iconKey: 'doc',
-    tileColor: NazarColors.butter,
+    tileColor: SavvoColors.butter,
     description: 'Phone, internet, electricity, gas, subscriptions, insurance',
   );
 
@@ -130,7 +130,7 @@ class Category {
     id: 'home',
     label: 'Home',
     iconKey: 'house',
-    tileColor: NazarColors.sand,
+    tileColor: SavvoColors.sand,
     description: 'Rent, society maintenance, repairs, furniture, house help',
   );
 
@@ -139,7 +139,7 @@ class Category {
     id: 'health',
     label: 'Health',
     iconKey: 'heart',
-    tileColor: NazarColors.lavender,
+    tileColor: SavvoColors.lavender,
     description: 'Medicines, doctors, tests, hospital, gym',
   );
 
@@ -148,7 +148,7 @@ class Category {
     id: 'education',
     label: 'Education',
     iconKey: 'book',
-    tileColor: NazarColors.rose,
+    tileColor: SavvoColors.rose,
     description: 'School and college fees, tuition, courses, books, exams',
   );
 
@@ -157,7 +157,7 @@ class Category {
     id: 'investment',
     label: 'Investment',
     iconKey: 'chart',
-    tileColor: NazarColors.sage,
+    tileColor: SavvoColors.sage,
     description: 'Mutual funds, SIP, stocks, gold, PPF, NPS, fixed deposits',
   );
 
@@ -166,7 +166,7 @@ class Category {
     id: 'personal_care',
     label: 'Personal care',
     iconKey: 'scissors',
-    tileColor: NazarColors.rose,
+    tileColor: SavvoColors.rose,
     description: 'Salon, haircut, spa, grooming, cosmetics, laundry',
   );
 
@@ -175,7 +175,7 @@ class Category {
     id: 'emi',
     label: 'EMI & loans',
     iconKey: 'creditcard',
-    tileColor: NazarColors.butter,
+    tileColor: SavvoColors.butter,
     description: 'Loan EMIs, Bajaj Finserv, home or car loan, BNPL repayments',
   );
 
@@ -184,7 +184,7 @@ class Category {
     id: 'gifts',
     label: 'Gifts & donations',
     iconKey: 'gift',
-    tileColor: NazarColors.rose,
+    tileColor: SavvoColors.rose,
     description: 'Gifts, donations, temple, charity, shagun',
   );
 
@@ -193,7 +193,7 @@ class Category {
     id: 'cash',
     label: 'Cash',
     iconKey: 'cash',
-    tileColor: NazarColors.sage,
+    tileColor: SavvoColors.sage,
     description: 'ATM withdrawals',
   );
 
@@ -202,7 +202,7 @@ class Category {
     id: 'charges',
     label: 'Fees & charges',
     iconKey: 'percent',
-    tileColor: NazarColors.neutralTile,
+    tileColor: SavvoColors.neutralTile,
     description: 'Bank charges, service fees, late fees, GST, taxes',
   );
 
@@ -211,7 +211,7 @@ class Category {
     id: 'income',
     label: 'Income',
     iconKey: 'income',
-    tileColor: NazarColors.mint,
+    tileColor: SavvoColors.mint,
     description: 'Salary, refunds, interest, cashback, money received',
   );
 
@@ -220,7 +220,7 @@ class Category {
     id: 'entertainment',
     label: 'Fun',
     iconKey: 'film',
-    tileColor: NazarColors.lavender,
+    tileColor: SavvoColors.lavender,
     description: 'Movies, events, games, outings',
   );
 
@@ -229,7 +229,7 @@ class Category {
     id: 'transfer',
     label: 'Transfers',
     iconKey: 'arrows',
-    tileColor: NazarColors.neutralTile,
+    tileColor: SavvoColors.neutralTile,
     description: 'Money sent to friends and family',
   );
 
@@ -238,7 +238,7 @@ class Category {
     id: 'other',
     label: 'Other',
     iconKey: 'grid',
-    tileColor: NazarColors.neutralTile,
+    tileColor: SavvoColors.neutralTile,
     description: 'Anything that fits nowhere else',
   );
 

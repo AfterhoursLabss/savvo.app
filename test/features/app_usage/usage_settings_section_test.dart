@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/features/app_usage/usage_settings_section.dart';
+import 'package:savvo/features/app_usage/usage_settings_section.dart';
 
 import '../../helpers.dart';
 

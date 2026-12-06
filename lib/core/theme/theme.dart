@@ -18,28 +18,28 @@ const nazarFontFamily = 'Poppins';
 /// phone's setting. Pass [fontFamily] to use a bundled font everywhere
 /// (titles, lists, buttons, nav bars); null keeps the system font (SF Pro on
 /// iPhone, Roboto on Android).
-CupertinoThemeData buildNazarTheme({
+CupertinoThemeData buildSavvoTheme({
   Brightness? brightness,
   String? fontFamily,
 }) {
   const base = CupertinoTextThemeData(
-    primaryColor: NazarColors.deepMint,
-    textStyle: NazarText.body,
-    navLargeTitleTextStyle: NazarText.largeTitle,
+    primaryColor: SavvoColors.deepMint,
+    textStyle: SavvoText.body,
+    navLargeTitleTextStyle: SavvoText.largeTitle,
   );
   TextStyle f(TextStyle s) =>
       fontFamily == null ? s : s.copyWith(fontFamily: fontFamily);
 
   return CupertinoThemeData(
     brightness: brightness,
-    primaryColor: NazarColors.deepMint,
-    primaryContrastingColor: NazarColors.onAccent,
-    scaffoldBackgroundColor: NazarColors.groupedBackground,
+    primaryColor: SavvoColors.deepMint,
+    primaryContrastingColor: SavvoColors.onAccent,
+    scaffoldBackgroundColor: SavvoColors.groupedBackground,
     barBackgroundColor: CupertinoColors.systemGroupedBackground,
     textTheme: fontFamily == null
         ? base
         : CupertinoTextThemeData(
-            primaryColor: NazarColors.deepMint,
+            primaryColor: SavvoColors.deepMint,
             textStyle: f(base.textStyle),
             actionTextStyle: f(base.actionTextStyle),
             actionSmallTextStyle: f(base.actionSmallTextStyle),

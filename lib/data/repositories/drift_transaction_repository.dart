@@ -8,7 +8,7 @@ class DriftTransactionRepository implements TransactionRepository {
   /// Creates a repository over [db].
   DriftTransactionRepository(this._db);
 
-  final NazarDatabase _db;
+  final SavvoDatabase _db;
 
   @override
   Future<List<Transaction>> loadAll() async {

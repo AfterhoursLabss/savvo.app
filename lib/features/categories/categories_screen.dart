@@ -25,7 +25,7 @@ class CategoriesScreen extends StatelessWidget {
     final custom = store.custom;
 
     return CupertinoPageScaffold(
-      backgroundColor: NazarColors.groupedBackground,
+      backgroundColor: SavvoColors.groupedBackground,
       navigationBar: CupertinoNavigationBar(
         middle: const Text('Categories'),
         previousPageTitle: 'Settings',
@@ -54,7 +54,7 @@ class CategoriesScreen extends StatelessWidget {
                   leading: Icon(
                     CupertinoIcons.add_circled_solid,
                     color: CupertinoDynamicColor.resolve(
-                      NazarColors.deepMint,
+                      SavvoColors.deepMint,
                       context,
                     ),
                   ),

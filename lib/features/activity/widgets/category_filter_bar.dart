@@ -28,7 +28,7 @@ class CategoryFilterBar extends StatelessWidget {
       height: 44,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.md),
+        padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.md),
         children: [
           _Pill(
             label: 'All',
@@ -63,15 +63,15 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
-    final card = CupertinoDynamicColor.resolve(NazarColors.card, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
+    final card = CupertinoDynamicColor.resolve(SavvoColors.card, context);
     final onAccent = CupertinoDynamicColor.resolve(
-      NazarColors.onAccent,
+      SavvoColors.onAccent,
       context,
     );
 
     return Padding(
-      padding: const EdgeInsets.only(right: NazarSpacing.xs),
+      padding: const EdgeInsets.only(right: SavvoSpacing.xs),
       child: Center(
         child: Pressable(
           haptic: false,
@@ -87,26 +87,26 @@ class _Pill extends StatelessWidget {
               curve: Curves.easeOutCubic,
               height: 36,
               padding: EdgeInsets.only(
-                left: category == null ? NazarSpacing.md : 4,
-                right: NazarSpacing.md,
+                left: category == null ? SavvoSpacing.md : 4,
+                right: SavvoSpacing.md,
               ),
               decoration: BoxDecoration(
                 color: selected ? accent : card,
-                borderRadius: BorderRadius.circular(NazarRadius.pill),
+                borderRadius: BorderRadius.circular(SavvoRadius.pill),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (category != null) ...[
                     CategoryTile(category: category!, size: 28),
-                    const SizedBox(width: NazarSpacing.xs),
+                    const SizedBox(width: SavvoSpacing.xs),
                   ],
                   AnimatedDefaultTextStyle(
                     duration: const Duration(milliseconds: 220),
-                    style: NazarText.secondary
+                    style: SavvoText.secondary
                         .copyWith(
                           fontWeight: FontWeight.w600,
-                          color: selected ? onAccent : NazarColors.ink,
+                          color: selected ? onAccent : SavvoColors.ink,
                         )
                         .resolve(context),
                     child: Text(label),

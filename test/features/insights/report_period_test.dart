@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/month_cycle.dart';
-import 'package:nazar/features/insights/report_period.dart';
+import 'package:savvo/data/month_cycle.dart';
+import 'package:savvo/features/insights/report_period.dart';
 
 void main() {
   final now = DateTime(2026, 11, 20, 15); // Friday

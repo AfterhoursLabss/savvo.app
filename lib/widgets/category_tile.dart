@@ -24,9 +24,9 @@ class CategoryTile extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           color: category.tileColor,
-          borderRadius: BorderRadius.circular(NazarRadius.sm),
+          borderRadius: BorderRadius.circular(SavvoRadius.sm),
         ),
-        child: Icon(category.icon, size: size * 0.5, color: NazarColors.onTile),
+        child: Icon(category.icon, size: size * 0.5, color: SavvoColors.onTile),
       ),
     );
   }

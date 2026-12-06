@@ -15,11 +15,11 @@ class AppearancePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = SettingsScope.of(context);
     return Padding(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       child: Row(
         children: [
           for (final (i, mode) in AppThemeMode.values.indexed) ...[
-            if (i > 0) const SizedBox(width: NazarSpacing.sm),
+            if (i > 0) const SizedBox(width: SavvoSpacing.sm),
             Expanded(
               child: _ModeCard(
                 mode: mode,
@@ -61,8 +61,8 @@ class _ModeCardState extends State<_ModeCard> {
 
   @override
   Widget build(BuildContext context) {
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
-    final track = CupertinoDynamicColor.resolve(NazarColors.track, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
+    final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
 
     return Semantics(
       button: true,
@@ -88,18 +88,18 @@ class _ModeCardState extends State<_ModeCard> {
                 height: 92,
                 padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(NazarRadius.card),
+                  borderRadius: BorderRadius.circular(SavvoRadius.card),
                   border: Border.all(
                     color: widget.selected ? accent : track,
                     width: widget.selected ? 2.5 : 1,
                   ),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(NazarRadius.card - 3),
+                  borderRadius: BorderRadius.circular(SavvoRadius.card - 3),
                   child: _Preview(mode: widget.mode),
                 ),
               ),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.xs),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -108,10 +108,10 @@ class _ModeCardState extends State<_ModeCard> {
                     size: 14,
                     color: widget.selected ? accent : null,
                   ),
-                  const SizedBox(width: NazarSpacing.xxs),
+                  const SizedBox(width: SavvoSpacing.xxs),
                   AnimatedDefaultTextStyle(
                     duration: const Duration(milliseconds: 200),
-                    style: NazarText.caption
+                    style: SavvoText.caption
                         .copyWith(
                           fontWeight: widget.selected
                               ? FontWeight.w700
@@ -220,7 +220,7 @@ class _MiniScreen extends StatelessWidget {
                         height: 14,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: NazarColors.mint, width: 3),
+                          border: Border.all(color: SavvoColors.mint, width: 3),
                         ),
                       ),
                     ],

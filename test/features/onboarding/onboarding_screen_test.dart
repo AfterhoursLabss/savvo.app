@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/app.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/features/quick_add/quick_add_launches.dart';
-import 'package:nazar/shell/app_shell.dart';
+import 'package:savvo/app.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/features/quick_add/quick_add_launches.dart';
+import 'package:savvo/shell/app_shell.dart';
 
 import '../../helpers.dart';
 
@@ -17,7 +17,7 @@ void main() {
       prefs: {'onboarding_done': false, 'tour_done': true},
     );
     await tester.pumpWidget(
-      NazarApp(
+      SavvoApp(
         store: stores.store,
         settings: stores.settings,
         sms: stores.sms,

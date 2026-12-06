@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/data/repositories/transaction_repository.dart';
-import 'package:nazar/data/transaction_store.dart';
-import 'package:nazar/features/sms/sms_importer.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/data/repositories/transaction_repository.dart';
+import 'package:savvo/data/transaction_store.dart';
+import 'package:savvo/features/sms/sms_importer.dart';
 
 void main() {
   late TransactionStore store;

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/core/format/currency.dart';
+import 'package:savvo/core/format/currency.dart';
 
 void main() {
   group('formatRupees', () {

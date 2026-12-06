@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/app.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/shell/glass_tab_bar.dart';
+import 'package:savvo/app.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/shell/glass_tab_bar.dart';
 
 import '../helpers.dart';
 
@@ -13,7 +13,7 @@ void main() {
   ) async {
     final stores = await makeStores();
     await tester.pumpWidget(
-      NazarApp(
+      SavvoApp(
         store: stores.store,
         settings: stores.settings,
         sms: stores.sms,
@@ -54,7 +54,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      NazarApp(
+      SavvoApp(
         store: stores.store,
         settings: stores.settings,
         sms: stores.sms,

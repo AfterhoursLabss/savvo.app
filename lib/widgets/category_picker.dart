@@ -48,9 +48,9 @@ class _CategorySheet extends StatelessWidget {
         maxHeight: MediaQuery.sizeOf(context).height * 0.85,
       ),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.background, context),
+        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(NazarRadius.sheet),
+          top: Radius.circular(SavvoRadius.sheet),
         ),
       ),
       child: SafeArea(
@@ -61,15 +61,15 @@ class _CategorySheet extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                NazarSpacing.lg,
-                NazarSpacing.xs,
-                NazarSpacing.xs,
+                SavvoSpacing.lg,
+                SavvoSpacing.xs,
+                SavvoSpacing.xs,
                 0,
               ),
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(title, style: NazarText.title.resolve(context)),
+                    child: Text(title, style: SavvoText.title.resolve(context)),
                   ),
                   CupertinoButton(
                     onPressed: () => Navigator.pop(context),
@@ -81,15 +81,15 @@ class _CategorySheet extends StatelessWidget {
             Flexible(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
-                  NazarSpacing.md,
-                  NazarSpacing.xs,
-                  NazarSpacing.md,
-                  NazarSpacing.lg,
+                  SavvoSpacing.md,
+                  SavvoSpacing.xs,
+                  SavvoSpacing.md,
+                  SavvoSpacing.lg,
                 ),
                 child: Wrap(
                   alignment: WrapAlignment.spaceBetween,
-                  spacing: NazarSpacing.xxs,
-                  runSpacing: NazarSpacing.sm,
+                  spacing: SavvoSpacing.xxs,
+                  runSpacing: SavvoSpacing.sm,
                   children: [
                     if (allowAll)
                       _AllTile(
@@ -133,7 +133,7 @@ class _AllTile extends StatelessWidget {
       id: 'all',
       label: 'All',
       iconKey: 'grid',
-      tileColor: NazarColors.neutralTile,
+      tileColor: SavvoColors.neutralTile,
       description: 'Every category',
     ),
     selected: selected,

@@ -8,7 +8,7 @@ import '../../data/models/category.dart';
 import '../../widgets/category_tile.dart';
 import '../../widgets/pressable.dart';
 import '../../widgets/toast.dart';
-import '../../widgets/nazar_button.dart';
+import '../../widgets/savvo_button.dart';
 
 /// Opens the editor to create a category (or edit [existing], a custom one).
 /// Returns the saved category, or null if cancelled or deleted.
@@ -42,7 +42,7 @@ class _CategoryEditorState extends State<CategoryEditor> {
     text: widget.existing?.description,
   );
   late String _icon = widget.existing?.iconKey ?? 'tag';
-  late Color _color = widget.existing?.tileColor ?? NazarColors.mint;
+  late Color _color = widget.existing?.tileColor ?? SavvoColors.mint;
   bool _saving = false;
 
   bool get _valid =>
@@ -129,7 +129,7 @@ class _CategoryEditorState extends State<CategoryEditor> {
       description: _description.text,
       isCustom: true,
     );
-    final accent = CupertinoDynamicColor.resolve(NazarColors.deepMint, context);
+    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
     return Container(
@@ -137,19 +137,19 @@ class _CategoryEditorState extends State<CategoryEditor> {
         maxHeight: MediaQuery.sizeOf(context).height * 0.9,
       ),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.background, context),
+        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(NazarRadius.sheet),
+          top: Radius.circular(SavvoRadius.sheet),
         ),
       ),
       child: SafeArea(
         top: false,
         child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(
-            NazarSpacing.lg,
-            NazarSpacing.md,
-            NazarSpacing.lg,
-            NazarSpacing.lg + bottomInset,
+            SavvoSpacing.lg,
+            SavvoSpacing.md,
+            SavvoSpacing.lg,
+            SavvoSpacing.lg + bottomInset,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -157,27 +157,27 @@ class _CategoryEditorState extends State<CategoryEditor> {
               Row(
                 children: [
                   CategoryTile(category: preview, size: 44),
-                  const SizedBox(width: NazarSpacing.sm),
+                  const SizedBox(width: SavvoSpacing.sm),
                   Expanded(
                     child: Text(
                       widget.existing == null
                           ? 'New category'
                           : 'Edit category',
-                      style: NazarText.title.resolve(context),
+                      style: SavvoText.title.resolve(context),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: NazarSpacing.md),
+              const SizedBox(height: SavvoSpacing.md),
               CupertinoTextField(
                 controller: _name,
                 autofocus: widget.existing == null,
                 placeholder: 'Name, e.g. Pets',
                 maxLength: 24,
-                padding: const EdgeInsets.all(NazarSpacing.sm),
+                padding: const EdgeInsets.all(SavvoSpacing.sm),
                 onChanged: (_) => setState(() {}),
               ),
-              const SizedBox(height: NazarSpacing.sm),
+              const SizedBox(height: SavvoSpacing.sm),
               CupertinoTextField(
                 controller: _description,
                 placeholder:
@@ -185,21 +185,21 @@ class _CategoryEditorState extends State<CategoryEditor> {
                     'dog food, grooming',
                 minLines: 2,
                 maxLines: 4,
-                padding: const EdgeInsets.all(NazarSpacing.sm),
+                padding: const EdgeInsets.all(SavvoSpacing.sm),
                 onChanged: (_) => setState(() {}),
               ),
-              const SizedBox(height: NazarSpacing.xxs),
+              const SizedBox(height: SavvoSpacing.xxs),
               Text(
                 'Required. Nazar matches payees against these words to file '
                 'payments here automatically.',
-                style: NazarText.caption.resolve(context),
+                style: SavvoText.caption.resolve(context),
               ),
-              const SizedBox(height: NazarSpacing.md),
-              Text('Icon', style: NazarText.sectionHeader.resolve(context)),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.md),
+              Text('Icon', style: SavvoText.sectionHeader.resolve(context)),
+              const SizedBox(height: SavvoSpacing.xs),
               Wrap(
-                spacing: NazarSpacing.xs,
-                runSpacing: NazarSpacing.xs,
+                spacing: SavvoSpacing.xs,
+                runSpacing: SavvoSpacing.xs,
                 children: [
                   for (final e in categoryIcons.entries)
                     Pressable(
@@ -214,12 +214,12 @@ class _CategoryEditorState extends State<CategoryEditor> {
                         height: 44,
                         decoration: BoxDecoration(
                           color: e.key == _icon ? _color : null,
-                          borderRadius: BorderRadius.circular(NazarRadius.sm),
+                          borderRadius: BorderRadius.circular(SavvoRadius.sm),
                           border: Border.all(
                             color: e.key == _icon
                                 ? accent
                                 : CupertinoDynamicColor.resolve(
-                                    NazarColors.track,
+                                    SavvoColors.track,
                                     context,
                                   ),
                             width: e.key == _icon ? 2 : 1,
@@ -229,9 +229,9 @@ class _CategoryEditorState extends State<CategoryEditor> {
                           e.value,
                           size: 20,
                           color: e.key == _icon
-                              ? NazarColors.onTile
+                              ? SavvoColors.onTile
                               : CupertinoDynamicColor.resolve(
-                                  NazarColors.inkSecondary,
+                                  SavvoColors.inkSecondary,
                                   context,
                                 ),
                         ),
@@ -239,13 +239,13 @@ class _CategoryEditorState extends State<CategoryEditor> {
                     ),
                 ],
               ),
-              const SizedBox(height: NazarSpacing.md),
-              Text('Colour', style: NazarText.sectionHeader.resolve(context)),
-              const SizedBox(height: NazarSpacing.xs),
+              const SizedBox(height: SavvoSpacing.md),
+              Text('Colour', style: SavvoText.sectionHeader.resolve(context)),
+              const SizedBox(height: SavvoSpacing.xs),
               Wrap(
-                spacing: NazarSpacing.sm,
+                spacing: SavvoSpacing.sm,
                 children: [
-                  for (final c in NazarColors.tilePalette)
+                  for (final c in SavvoColors.tilePalette)
                     Pressable(
                       haptic: false,
                       onTap: () {
@@ -270,8 +270,8 @@ class _CategoryEditorState extends State<CategoryEditor> {
                     ),
                 ],
               ),
-              const SizedBox(height: NazarSpacing.lg),
-              NazarButton(
+              const SizedBox(height: SavvoSpacing.lg),
+              SavvoButton(
                 label: _valid
                     ? (widget.existing == null ? 'Add category' : 'Save')
                     : 'Add a name and description',

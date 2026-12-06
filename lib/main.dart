@@ -24,11 +24,11 @@ import 'features/sms/sms_source.dart';
 import 'features/sms/sms_sync.dart';
 
 /// Entry point. Opens the on-device database, loads payments and settings,
-/// then runs [NazarApp].
+/// then runs [SavvoApp].
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final db = NazarDatabase();
+  final db = SavvoDatabase();
   final repository = DriftTransactionRepository(db);
   if (kDebugMode) await _seedSampleDataOnce(repository);
 
@@ -64,7 +64,7 @@ Future<void> main() async {
   unawaited(QuickAddLaunches.start());
 
   runApp(
-    NazarApp(
+    SavvoApp(
       store: store,
       settings: settings,
       sms: sms,

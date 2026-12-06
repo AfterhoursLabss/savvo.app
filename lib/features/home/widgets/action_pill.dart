@@ -33,18 +33,18 @@ class ActionPill extends StatelessWidget {
     child: Semantics(
       button: true,
       child: Container(
-        constraints: const BoxConstraints(minHeight: NazarSpacing.minTapTarget),
-        padding: const EdgeInsets.symmetric(horizontal: NazarSpacing.md),
+        constraints: const BoxConstraints(minHeight: SavvoSpacing.minTapTarget),
+        padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.md),
         decoration: BoxDecoration(
           color: fill,
-          borderRadius: BorderRadius.circular(NazarRadius.pill),
+          borderRadius: BorderRadius.circular(SavvoRadius.pill),
         ),
         // Hug the label (a Container alignment would fill the row).
         child: Align(
           widthFactor: 1,
           child: Text(
             label,
-            style: NazarText.caption
+            style: SavvoText.caption
                 .copyWith(color: ink, fontWeight: FontWeight.w600)
                 .resolve(context),
           ),

@@ -14,7 +14,7 @@ class SliverBottomInset extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
       child: SizedBox(
-        height: MediaQuery.paddingOf(context).bottom + NazarSpacing.md,
+        height: MediaQuery.paddingOf(context).bottom + SavvoSpacing.md,
       ),
     );
   }

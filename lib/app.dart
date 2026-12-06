@@ -19,9 +19,9 @@ import 'widgets/theme_reveal.dart';
 /// The theme follows [SettingsStore.themeMode] (system, light or dark);
 /// changes made through [ThemeReveal] animate with a circular reveal. The
 /// animated logo ([IntroOverlay]) plays once at launch.
-class NazarApp extends StatelessWidget {
+class SavvoApp extends StatelessWidget {
   /// Creates the app around already-loaded stores.
-  const NazarApp({
+  const SavvoApp({
     super.key,
     required this.store,
     required this.settings,
@@ -72,7 +72,7 @@ class NazarApp extends StatelessWidget {
                   builder: (context, _) => CupertinoApp(
                     title: 'Nazar',
                     debugShowCheckedModeBanner: false,
-                    theme: buildNazarTheme(
+                    theme: buildSavvoTheme(
                       brightness: settings.themeMode.brightness,
                       fontFamily: settings.font.family,
                     ),

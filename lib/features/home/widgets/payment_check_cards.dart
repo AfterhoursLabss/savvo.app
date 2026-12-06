@@ -50,7 +50,7 @@ class PaymentCheckCards extends StatelessWidget {
             ? const SizedBox(key: ValueKey('none'), width: double.infinity)
             : Padding(
                 key: ValueKey(visits.first.id),
-                padding: const EdgeInsets.only(top: NazarSpacing.sm),
+                padding: const EdgeInsets.only(top: SavvoSpacing.sm),
                 child: _VisitCard(visit: visits.first, total: visits.length),
               ),
       ),
@@ -117,10 +117,10 @@ class _VisitCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final now = AppScope.of(context).now;
     return Container(
-      padding: const EdgeInsets.all(NazarSpacing.md),
+      padding: const EdgeInsets.all(SavvoSpacing.md),
       decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(NazarColors.glassCard, context),
-        borderRadius: BorderRadius.circular(NazarRadius.card),
+        color: CupertinoDynamicColor.resolve(SavvoColors.glassCard, context),
+        borderRadius: BorderRadius.circular(SavvoRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,45 +129,45 @@ class _VisitCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: NazarSize.badge,
-                height: NazarSize.badge,
+                width: SavvoSize.badge,
+                height: SavvoSize.badge,
                 decoration: const BoxDecoration(
-                  color: NazarColors.mint,
+                  color: SavvoColors.mint,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   CupertinoIcons.arrow_up_right,
-                  size: NazarSize.badgeIcon,
-                  color: NazarColors.onTile,
+                  size: SavvoSize.badgeIcon,
+                  color: SavvoColors.onTile,
                 ),
               ),
-              const SizedBox(width: NazarSpacing.sm),
+              const SizedBox(width: SavvoSpacing.sm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Did you pay with ${visit.appName}?',
-                      style: NazarText.title.resolve(context),
+                      style: SavvoText.title.resolve(context),
                     ),
-                    const SizedBox(height: NazarSpacing.xs),
+                    const SizedBox(height: SavvoSpacing.xs),
                     Wrap(
-                      spacing: NazarSpacing.xs,
-                      runSpacing: NazarSpacing.xxs,
+                      spacing: SavvoSpacing.xs,
+                      runSpacing: SavvoSpacing.xxs,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: NazarSpacing.sm,
-                            vertical: NazarSpacing.xxs,
+                            horizontal: SavvoSpacing.sm,
+                            vertical: SavvoSpacing.xxs,
                           ),
                           decoration: BoxDecoration(
                             color: CupertinoDynamicColor.resolve(
-                              NazarColors.track,
+                              SavvoColors.track,
                               context,
                             ),
                             borderRadius: BorderRadius.circular(
-                              NazarRadius.pill,
+                              SavvoRadius.pill,
                             ),
                           ),
                           child: Row(
@@ -175,18 +175,18 @@ class _VisitCard extends StatelessWidget {
                             children: [
                               Icon(
                                 CupertinoIcons.clock,
-                                size: NazarSize.badgeIcon,
+                                size: SavvoSize.badgeIcon,
                                 color: CupertinoDynamicColor.resolve(
-                                  NazarColors.ink,
+                                  SavvoColors.ink,
                                   context,
                                 ),
                               ),
-                              const SizedBox(width: NazarSpacing.xxs),
+                              const SizedBox(width: SavvoSpacing.xxs),
                               Text(
                                 visitChipLabel(visit.end, now),
-                                style: NazarText.caption
+                                style: SavvoText.caption
                                     .copyWith(
-                                      color: NazarColors.ink,
+                                      color: SavvoColors.ink,
                                       fontWeight: FontWeight.w600,
                                     )
                                     .resolve(context),
@@ -197,42 +197,42 @@ class _VisitCard extends StatelessWidget {
                         if (total > 1)
                           Text(
                             '1 of $total',
-                            style: NazarText.caption.resolve(context),
+                            style: SavvoText.caption.resolve(context),
                           ),
                       ],
                     ),
-                    const SizedBox(height: NazarSpacing.xs),
+                    const SizedBox(height: SavvoSpacing.xs),
                     Text(
                       'Nothing was logged around then.',
-                      style: NazarText.caption.resolve(context),
+                      style: SavvoText.caption.resolve(context),
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: NazarSpacing.sm),
+          const SizedBox(height: SavvoSpacing.sm),
           Wrap(
-            spacing: NazarSpacing.xs,
-            runSpacing: NazarSpacing.xs,
+            spacing: SavvoSpacing.xs,
+            runSpacing: SavvoSpacing.xs,
             children: [
               ActionPill(
                 label: 'Add payment',
                 fill: CupertinoDynamicColor.resolve(
-                  NazarColors.deepMint,
+                  SavvoColors.deepMint,
                   context,
                 ),
                 ink: CupertinoDynamicColor.resolve(
-                  NazarColors.onAccent,
+                  SavvoColors.onAccent,
                   context,
                 ),
                 onTap: () => _add(context),
               ),
               ActionPill(
                 label: 'No',
-                fill: NazarColors.clear,
+                fill: SavvoColors.clear,
                 ink: CupertinoDynamicColor.resolve(
-                  NazarColors.inkSecondary,
+                  SavvoColors.inkSecondary,
                   context,
                 ),
                 onTap: () => _no(context),

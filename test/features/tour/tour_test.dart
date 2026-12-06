@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nazar/widgets/nazar_mark.dart';
-import 'package:nazar/app.dart';
-import 'package:nazar/data/models/category.dart';
-import 'package:nazar/data/models/transaction.dart';
-import 'package:nazar/features/tour/progress_sheet.dart';
-import 'package:nazar/features/tour/quests_card.dart';
-import 'package:nazar/features/tour/tour_overlay.dart';
+import 'package:savvo/widgets/savvo_mark.dart';
+import 'package:savvo/app.dart';
+import 'package:savvo/data/models/category.dart';
+import 'package:savvo/data/models/transaction.dart';
+import 'package:savvo/features/tour/progress_sheet.dart';
+import 'package:savvo/features/tour/quests_card.dart';
+import 'package:savvo/features/tour/tour_overlay.dart';
 
 import '../../helpers.dart';
 
@@ -32,7 +32,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      NazarApp(
+      SavvoApp(
         store: stores.store,
         settings: stores.settings,
         sms: stores.sms,
@@ -75,7 +75,7 @@ void main() {
     expect(find.text('Badge unlocked'), findsOneWidget);
     // The badge circle is mint: the logo's top half turns white to show.
     expect(
-      tester.widget<NazarMark>(find.byType(NazarMark).last).onMint,
+      tester.widget<SavvoMark>(find.byType(SavvoMark).last).onMint,
       isTrue,
     );
     expect(find.text(TourOverlay.badge), findsOneWidget);
