@@ -102,7 +102,7 @@ the user only taps if something is wrong.
 10. Small payments with no SMS (banks skip them, e.g. HDFC under ₹100; UPI Lite): on Android Savvo also
     reads payment app alerts once the user allows Notification access, only from: Google Pay, PhonePe, Paytm, BHIM, Amazon Pay, MobiKwik, Freecharge, CRED, super.money, Navi and the HDFC, SBI (YONO, BHIM SBI Pay), ICICI, Axis, Kotak and IDFC FIRST bank apps
     (the list in `lib/features/notifications/payment_apps.dart`; keep this line in step with it). A payment seen as both an SMS and an alert is logged once (same UPI reference, or
-    same amount and direction within 3 minutes; names may differ, since the app uses the contact's name and
+    same amount and direction within 3 minutes, or up to 2 days for a credit card bill payment, which settles late; names may differ, since the app uses the contact's name and
     the bank the UPI id, and a look-alike name only picks between two candidates); the bank's values win and the app's
     payee fills in a missing name. A "Self transfer" alert, and the bank credit it
     caused on the user's other account, are left out of totals. When a bank SMS balance drops more than the logged payments explain,
