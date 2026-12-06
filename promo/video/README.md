@@ -1,6 +1,6 @@
 # Promo video
 
-`nazar-promo-1080p.mp4`: a 40-second, 1920×1080 launch video for the X/Twitter thread, with an original
+`savvo-promo-1080p.mp4`: a 40-second, 1920×1080 launch video for the X/Twitter thread, with an original
 soundtrack and sound effects (H.264 + AAC stereo, about -16 LUFS).
 
 ## Storyboard
@@ -8,10 +8,10 @@ soundtrack and sound effects (H.264 + AAC stereo, about -16 LUFS).
 | Time | Scene | On screen |
 | --- | --- | --- |
 | 0–5 s | The problem | "₹20 chai." The usual form (amount, category, date) gets struck out. "For every chai? Nope." |
-| 5–9.5 s | Reveal | The eye logo blinks, then *nazar · Every rupee, noticed.* "Not another expense tracker. One that tracks itself." |
+| 5–9.5 s | Reveal | The eye logo blinks, then *savvo · Get savvy with your money* "Not another expense tracker. One that tracks itself." |
 | 9.5–16.5 s | How it works | A bank SMS arrives, a mint scan reads it, and amount, payee, category and date fly into the phone as a new row. |
 | 16.5–21.5 s | Privacy | "No servers. No login. No bank access." "Your data never leaves your phone." |
-| 21.5–27 s | Nazar noticed | The Heads up, Nice and Tip tiles from the app. |
+| 21.5–27 s | Savvo noticed | The Heads up, Nice and Tip tiles from the app. |
 | 27–31 s | Export | Excel and PDF reports. "For taxes, or splitting rent with roommates." |
 | 31–34 s | Teaser | "One more thing." A locked, blurred card. "Coming soon." |
 | 34–40 s | End card | Logo, tagline, github.com/oxvishall/nazar.app, "Star it on GitHub". |
@@ -29,7 +29,7 @@ promo/video/mux.sh path/to/track.mp3 --drop 62.4  # or say where the drop is in 
 `mux.sh` does the following:
 - trims 40 s around the drop and fades it in and out
 - masters the music to -14 LUFS
-- lays Nazar's UI sounds on top (`audio/soundtrack.mjs --sfx-only`: SMS ding, pops, the "logged" chime,
+- lays Savvo's UI sounds on top (`audio/soundtrack.mjs --sfx-only`: SMS ding, pops, the "logged" chime,
   ticks)
 
 The free sources below are good for this. Check each track's licence before posting.
@@ -44,7 +44,7 @@ The free sources below are good for this. Check each track's licence before post
 
 It uses the app's own design system: Poppins (from `assets/fonts`), Mint `#A8E6CF`, Deep Mint `#17785A`,
 Forest `#0F3D2E`, the pastel tiles, the eye logo, the glass cards, the money in/out arrows and the
-Nazar noticed tile gradients.
+Savvo noticed tile gradients.
 
 ## Edit and re-render
 

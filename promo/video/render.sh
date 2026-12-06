@@ -12,7 +12,7 @@ DURATION=40
 PAGE="file://$PWD/src/promo.html"
 FRAMES="$(mktemp -d)"
 mkdir -p "$PWD/build"
-OUT="$PWD/build/nazar-promo-silent.mp4"
+OUT="$PWD/build/savvo-promo-silent.mp4"
 trap 'rm -rf "$FRAMES"' EXIT
 
 total=$((DURATION * FPS))

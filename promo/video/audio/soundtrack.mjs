@@ -1,11 +1,11 @@
-// Original hype soundtrack and SFX for the Nazar promo, synthesised from scratch
+// Original hype soundtrack and SFX for the Savvo promo, synthesised from scratch
 // (no samples, no stock music, nothing to license).
 //
 //   node promo/video/audio/soundtrack.mjs out.wav
 //
 // Trailer-style pop × orchestral hybrid at 125 BPM in B minor / D major:
 // tension build → drop on the logo → orchestral breakdown on privacy → second
-// drop on "Nazar noticed" → heartbeat teaser → final drop on the end card.
+// drop on "Savvo noticed" → heartbeat teaser → final drop on the end card.
 // SFX are all tonal (no noise sweeps). Times mirror src/promo.html.
 
 import { writeFileSync } from 'node:fs';
@@ -358,7 +358,7 @@ hit(19.45, [50, 57, 62, 66, 69], .9);                     // "Your data never le
 brass(19.5, 1.2, [62, 66, 69, 74], .35, { swell: true });
 riser(21.6, 1.0, 47, .75);
 
-// 5 · DROP 2 on "Nazar noticed" (21.6 – 30.8), hook up an octave at the end.
+// 5 · DROP 2 on "Savvo noticed" (21.6 – 30.8), hook up an octave at the end.
 hit(21.6, [47, 54, 59, 62], 1.1);
 drop(21.6, 4);
 drop(21.6 + 4 * BAR, 1, { leadUp: 12 });

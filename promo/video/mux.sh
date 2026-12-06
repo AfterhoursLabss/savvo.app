@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Adds sound to build/nazar-promo-silent.mp4 -> nazar-promo-1080p.mp4.
+# Adds sound to build/savvo-promo-silent.mp4 -> savvo-promo-1080p.mp4.
 #
 #   promo/video/mux.sh                         # synthesised soundtrack (fallback)
 #   promo/video/mux.sh path/to/track.mp3       # a licensed music track
@@ -7,13 +7,13 @@
 #
 # With a track: finds its biggest drop (largest rise in loudness) and lines it up
 # with the logo reveal at 5 s, unless --drop says where the drop is. Fades in and
-# out, masters the music to -14 LUFS and lays Nazar's UI sounds (SMS ding, pops,
+# out, masters the music to -14 LUFS and lays Savvo's UI sounds (SMS ding, pops,
 # chimes, ticks) quietly on top. render.sh calls this with no arguments.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
-VIDEO=build/nazar-promo-silent.mp4
-OUT=nazar-promo-1080p.mp4
+VIDEO=build/savvo-promo-silent.mp4
+OUT=savvo-promo-1080p.mp4
 LOGO_AT=5.0            # where the first drop should land in the video
 LEN=40
 
