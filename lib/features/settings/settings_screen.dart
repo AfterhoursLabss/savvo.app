@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 
@@ -19,6 +18,7 @@ import '../export/export_screen.dart';
 import '../notifications/notification_settings_section.dart';
 import '../sms/sms_settings_section.dart';
 import '../../widgets/sliver_bottom_inset.dart';
+import 'money_editors.dart';
 import 'widgets/appearance_picker.dart';
 import 'widgets/font_picker.dart';
 
@@ -30,80 +30,6 @@ import 'widgets/font_picker.dart';
 class SettingsScreen extends StatelessWidget {
   /// Creates the Settings tab.
   const SettingsScreen({super.key});
-
-  Future<void> _editBudget(BuildContext context) async {
-    final settings = SettingsScope.read(context);
-    final paise = await showAmountDialog(
-      context,
-      title: 'Monthly budget',
-      initialPaise: settings.monthlyBudgetPaise,
-    );
-    if (paise != null) await settings.setMonthlyBudget(paise);
-  }
-
-  Future<void> _editStartDay(BuildContext context) async {
-    final settings = SettingsScope.read(context);
-    var day = settings.monthStartDay;
-    final ok = await showCupertinoModalPopup<bool>(
-      context: context,
-      builder: (context) => Container(
-        height: 340,
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  CupertinoButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: const Text('Cancel'),
-                  ),
-                  const Spacer(),
-                  CupertinoButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: const Text('Done'),
-                  ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SavvoSpacing.lg,
-                ),
-                child: Text(
-                  'Set this to your salary day. Home, your budget and income '
-                  'then count from that day to the day before the next one.',
-                  textAlign: TextAlign.center,
-                  style: SavvoText.caption.resolve(context),
-                ),
-              ),
-              Expanded(
-                child: CupertinoPicker(
-                  itemExtent: 36,
-                  scrollController: FixedExtentScrollController(
-                    initialItem: day - 1,
-                  ),
-                  onSelectedItemChanged: (i) {
-                    HapticFeedback.selectionClick();
-                    day = i + 1;
-                  },
-                  children: [
-                    for (var d = 1; d <= 28; d++)
-                      Center(
-                        child: Text(
-                          d == 1 ? '1st (calendar month)' : ordinal(d),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (ok == true) await settings.setMonthStartDay(day);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +75,7 @@ class SettingsScreen extends StatelessWidget {
                           : '${ordinal(settings.monthStartDay)} (salary day)',
                     ),
                     trailing: const CupertinoListTileChevron(),
-                    onTap: () => _editStartDay(context),
+                    onTap: () => editMonthStartDay(context),
                   ),
                   CupertinoListTile(
                     title: const Text('Monthly budget'),
@@ -157,7 +83,7 @@ class SettingsScreen extends StatelessWidget {
                       formatRupees(settings.monthlyBudgetPaise),
                     ),
                     trailing: const CupertinoListTileChevron(),
-                    onTap: () => _editBudget(context),
+                    onTap: () => editMonthlyBudget(context),
                   ),
                 ],
               ),
