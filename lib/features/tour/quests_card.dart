@@ -104,13 +104,13 @@ class QuestsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = SettingsScope.of(context);
-    if (!settings.tourDone || settings.questsHidden) {
-      return const SizedBox.shrink();
-    }
     final quests = buildQuests(context);
     final total = quests.fold(0, (s, q) => s + q.xp);
     final xp = quests.where((q) => q.done).fold(0, (s, q) => s + q.xp);
     final allDone = xp == total;
+    if (!questsCardVisible(settings, allDone: allDone)) {
+      return const SizedBox.shrink();
+    }
     if (allDone && !settings.badges.contains('money_master')) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => settings.earnBadge('money_master'),
@@ -150,15 +150,22 @@ class QuestsCard extends StatelessWidget {
                     .copyWith(fontWeight: FontWeight.w700)
                     .resolve(context),
               ),
-              CupertinoButton(
-                padding: const EdgeInsets.only(left: SavvoSpacing.xs),
-                minimumSize: const Size(32, 32),
-                onPressed: () => settings.setQuestsHidden(),
-                child: Semantics(
-                  label: 'Close getting started',
-                  child: Icon(CupertinoIcons.xmark, size: 16, color: secondary),
+              // Quests are how XP (and so unlocks) is earned: the card can
+              // only be closed once they're all done.
+              if (allDone)
+                CupertinoButton(
+                  padding: const EdgeInsets.only(left: SavvoSpacing.xs),
+                  minimumSize: const Size(32, 32),
+                  onPressed: () => settings.setQuestsHidden(),
+                  child: Semantics(
+                    label: 'Close getting started',
+                    child: Icon(
+                      CupertinoIcons.xmark,
+                      size: 16,
+                      color: secondary,
+                    ),
+                  ),
                 ),
-              ),
             ],
           ),
           const SizedBox(height: SavvoSpacing.xs),
@@ -296,6 +303,12 @@ class _QuestRow extends StatelessWidget {
   }
 }
 
+/// True when the getting-started card shows: after the tour, until every
+/// quest is done and the user closes it. Closing it earlier (before quests
+/// earned XP for unlocks) no longer hides it while quests remain.
+bool questsCardVisible(SettingsStore settings, {required bool allDone}) =>
+    settings.tourDone && !(allDone && settings.questsHidden);
+
 /// [QuestsCard] with the spacing it needs above it; nothing at all when the
 /// card is hidden.
 class QuestsSlot extends StatelessWidget {
@@ -305,7 +318,10 @@ class QuestsSlot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = SettingsScope.of(context);
-    final visible = settings.tourDone && !settings.questsHidden;
+    final visible = questsCardVisible(
+      settings,
+      allDone: buildQuests(context).every((q) => q.done),
+    );
     return AnimatedSize(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeOutCubic,

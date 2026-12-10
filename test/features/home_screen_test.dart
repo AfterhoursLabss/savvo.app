@@ -171,7 +171,8 @@ void main() {
     await tester.pumpWidget(wrapApp(stores, const HomeScreen()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('Add your monthly income'));
+    // The income card (the getting-started quest below says the same).
+    await tester.tap(find.bySemanticsLabel('Add your monthly income').first);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(CupertinoTextField), '30000');
     await tester.tap(find.text('Save'));

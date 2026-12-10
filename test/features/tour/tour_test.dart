@@ -110,10 +110,15 @@ void main() {
     await _settle(tester);
     expect(find.text('60 / 100 XP'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Close getting started'));
-    await _settle(tester);
-    expect(stores.settings.questsHidden, isTrue);
-    expect(find.byType(QuestsCard), findsNothing);
+    // Quests earn the XP for unlocks: no closing until they're all done.
+    expect(find.bySemanticsLabel('Close getting started'), findsNothing);
+  });
+
+  testWidgets('closed early before this update: shows again until done', (
+    tester,
+  ) async {
+    await pumpApp(tester, {'quests_hidden': true});
+    expect(find.byType(QuestsCard), findsOneWidget);
   });
 
   testWidgets('replaying the tour keeps XP instead of adding or resetting', (
