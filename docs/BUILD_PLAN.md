@@ -113,6 +113,12 @@ the user only taps if something is wrong.
     its time and "1 of 3" when more wait (reopening within 3 minutes is one visit): Add (Quick add at that time,
     the app recorded) or No. Checked when Savvo opens; nothing runs in the background.
 11. XP and badges are saved on the phone and never go down (tour, quests, badges); Home shows a ⚡ chip.
+    XP opens features at milestones, claimed with a tap and a full-screen celebration (XP is never spent):
+    Monthly budget 60, Your own categories 140, Payday month 200, Insights history (Week/Year, earlier
+    periods) 260. The last stays within the 270 XP anyone gets from the tour, quests and Money Master, so
+    everything opens in the first sessions. Logging, Quick add, Home, Activity, alerts, appearance and text
+    style are always free. People who updated keep a budget, payday or categories they had already set. The
+    getting-started card can't be closed until every quest is done.
 
 **Tabs and screens**
 
@@ -125,7 +131,7 @@ the user only taps if something is wrong.
 | Insights | Reports | Week / Month / Year spend by category, AI summary in two sentences | Segmented control, bar chart |
 | Insights | Ask | "How much on food in November?" with the answer and matching payments | Chat-style sheet, suggested questions |
 | Settings | Settings | Monthly income, month starts on (salary day), budgets, payment app alerts (Notification access), money you send (Usage access), categories, banks detected, iPhone Shortcut setup, export to Excel/PDF, privacy, backup | Inset grouped list, switches |
-| (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional), monthly budget (suggested at 70% of income) | Page dots, one big button per screen |
+| (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional); the budget is an XP unlock (suggested at 70% of income when opened) | Page dots, one big button per screen |
 | (first run) | Product tour | Gamified spotlight tour over Home and the tab bar (+20 XP a step, "Sharp Eye" badge), then a "Getting started" quests card on Home (Level 2 / "Money Master" badge). Replay from Settings → Help | Dim overlay with spotlight, XP bar, confetti once |
 
 **Where AI is used**

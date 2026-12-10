@@ -78,6 +78,9 @@ flutter run
 - Keep it calm: one moving thing at a time per area, no looping animations (the logo only moves when tapped or at launch).
 - The name never appears alone in product UI: use `SavvoWordmark` ("savvo | UPI expense tracker").
   The name and tagline come from `AppStrings` (lib/core/strings.dart), never typed again in a screen.
+- Features locked behind XP are listed in `unlockCatalog` (lib/features/unlocks/unlocks.dart) and gated
+  with `whenUnlocked` / `isUnlocked`. The last milestone must stay within `guaranteedXp` (a test checks it),
+  and core logging, privacy controls and accuracy features are never locked.
 - Tour targets are marked with `TourKeys` (lib/features/tour/tour_keys.dart). If you move or remove a
   spotlighted widget, keep its key on it or update `defaultTourSteps`.
 - New Home nudges go in `NudgeEngine` with a test; rules must skip themselves when data is too thin to

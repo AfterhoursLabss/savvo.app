@@ -24,6 +24,7 @@ lib/
     settings_store.dart         SettingsStore (theme mode, budget; SharedPreferences) + SettingsScope
   shell/
     app_shell.dart              4 tabs in an IndexedStack (own navigators), fade-through on switch
+    shell_tabs.dart             ShellTabs: lets code outside the shell switch tabs (an unlock's "Try it")
     glass_tab_bar.dart          Floating liquid-glass tab bar with centre + for Quick add (same on Android and iOS)
   features/
     home/                       Dashboard: greeting + live logo (no title), month total, ring, week chart, latest,
@@ -40,9 +41,11 @@ lib/
     notifications/              Payment app alerts (Android): allowlist, parser, importer, sync, Settings UI
     app_usage/                  When payment apps were open (Android usage access): sessions, watcher,
                                 Settings UI; feeds Home's "Did you pay with …?" card
-    settings/                   Appearance, budget, about
+    settings/                   Appearance, budget, about; money_editors.dart (budget and payday pickers)
+    tour/                       Product tour, getting-started quests, XP, levels and badges
+    unlocks/                    XP unlocks: catalogue + milestones, locked sheet, claim flow, celebration
   widgets/                      Shared widgets: rows, tiles, Pressable, AnimatedRupees, FadeSlideIn,
-                                toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal
+                                toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal, confetti
 branding/                       Logo SVGs, HTML sources and rendered cover/poster/store graphics
 tool/                           Scripts (make_icons.sh)
 test/                           Mirrors lib/
@@ -158,6 +161,7 @@ Build order from the plan:
   - [x] Onboarding (`lib/features/onboarding/`) and gamified tour + quests (`lib/features/tour/`)
   - [x] Salary-day month cycle (`lib/data/month_cycle.dart`), custom export dates, dated Quick add
   - [x] Saved XP, levels and badges (`lib/features/tour/progress.dart`)
+  - [x] XP unlocks with a celebration (`lib/features/unlocks/`)
   - [x] Money in / out everywhere (red ↗ / green ↙ arrows), monthly income on Home, automatic "not counted"
   - [x] Local database (Drift / SQLite)
   - [x] Savvo text style (Poppins) with a System option
