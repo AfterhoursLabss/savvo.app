@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:savvo/features/unlocks/unlocks.dart';
 import 'package:savvo/data/app_scope.dart';
 import 'package:savvo/data/category_store.dart';
 import 'package:savvo/data/repositories/category_repository.dart';
@@ -183,6 +184,8 @@ Future<TestStores> makeStores({
     'onboarding_done': true,
     'tour_done': true,
     'quests_hidden': true,
+    // Features are unlocked too, unless a test is about locking them.
+    'unlocks': [for (final u in Unlock.values) u.name],
     ...prefs,
   });
   final categories = CategoryStore(InMemoryCategoryRepository());

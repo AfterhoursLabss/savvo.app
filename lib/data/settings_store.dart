@@ -72,6 +72,8 @@ class SettingsStore extends ChangeNotifier {
   static const _questsHiddenKey = 'quests_hidden';
   static const _tourXpKey = 'tour_xp';
   static const _badgesKey = 'badges';
+  static const _unlocksKey = 'unlocks';
+  static const _unlocksCheckedKey = 'unlocks_grandfathered';
 
   /// XP the tour is worth.
   static const tourReward = 140;
@@ -134,6 +136,9 @@ class SettingsStore extends ChangeNotifier {
   /// Monthly spending budget in paise.
   int get monthlyBudgetPaise => _prefs.getInt(_budgetKey) ?? defaultBudgetPaise;
 
+  /// True once a budget was saved (not just the default).
+  bool get hasBudget => _prefs.containsKey(_budgetKey);
+
   /// True once the first-run welcome screens were finished or skipped.
   bool get onboardingDone => _prefs.getBool(_onboardedKey) ?? false;
 
@@ -184,6 +189,37 @@ class SettingsStore extends ChangeNotifier {
     if (_prefs.getInt(_tourXpKey) == tourReward) return;
     await _prefs.setInt(_tourXpKey, tourReward);
     await earnBadge('sharp_eye');
+  }
+
+  /// Id of the "Payday month" unlock: until it is claimed, months start on
+  /// the 1st whatever day was saved. Matches `Unlock.paydayMonth.name`.
+  static const paydayUnlock = 'paydayMonth';
+
+  /// Features the user has claimed with XP (ids from `unlockCatalog`).
+  Set<String> get unlocked => {...?_prefs.getStringList(_unlocksKey)};
+
+  /// True once the feature [id] was claimed.
+  bool isUnlocked(String id) => unlocked.contains(id);
+
+  /// Records [id] as claimed (idempotent).
+  Future<void> unlock(String id) async {
+    final list = _prefs.getStringList(_unlocksKey) ?? const [];
+    if (list.contains(id)) return;
+    await _prefs.setStringList(_unlocksKey, [...list, id]);
+    notifyListeners();
+  }
+
+  /// Once, when unlocks arrive in an update: someone who already set a
+  /// budget, a payday or their own categories keeps them, so nothing they
+  /// use disappears. New installs (onboarding not done yet) start locked.
+  Future<void> grandfatherUnlocks({required bool hasCustomCategories}) async {
+    if (_prefs.getBool(_unlocksCheckedKey) ?? false) return;
+    if (onboardingDone) {
+      if (hasBudget) await unlock('budget');
+      if (savedMonthStartDay != 1) await unlock(paydayUnlock);
+      if (hasCustomCategories) await unlock('customCategories');
+    }
+    await _prefs.setBool(_unlocksCheckedKey, true);
   }
 
   /// Saves a badge as earned (idempotent).
@@ -258,8 +294,12 @@ class SettingsStore extends ChangeNotifier {
   }
 
   /// Day the user's money month starts (their salary day), 1–28. 1 means
-  /// calendar months.
-  int get monthStartDay => (_prefs.getInt(_cycleKey) ?? 1).clamp(1, 28);
+  /// calendar months, which is also what applies until "Payday month" is
+  /// unlocked ([paydayUnlock]).
+  int get monthStartDay => isUnlocked(paydayUnlock) ? savedMonthStartDay : 1;
+
+  /// The start day as saved, whether or not "Payday month" is unlocked.
+  int get savedMonthStartDay => (_prefs.getInt(_cycleKey) ?? 1).clamp(1, 28);
 
   /// The user's money month (see [MonthCycle]).
   MonthCycle get cycle => MonthCycle(monthStartDay);
