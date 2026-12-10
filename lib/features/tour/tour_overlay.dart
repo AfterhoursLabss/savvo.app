@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme/theme.dart';
+import '../../widgets/confetti.dart';
 import '../../widgets/savvo_button.dart';
 import '../../widgets/savvo_mark.dart';
 import 'tour_keys.dart';
@@ -292,7 +293,7 @@ class _TourOverlayState extends State<TourOverlay>
               child: AnimatedBuilder(
                 animation: _confetti,
                 builder: (context, _) =>
-                    CustomPaint(painter: _ConfettiPainter(_confetti.value)),
+                    CustomPaint(painter: ConfettiPainter(_confetti.value)),
               ),
             ),
           ),
@@ -582,47 +583,4 @@ class _SpotlightPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SpotlightPainter old) =>
       old.hole != hole || old.dim != dim;
-}
-
-/// One burst of confetti falling from the top; [t] runs 0 → 1 once.
-class _ConfettiPainter extends CustomPainter {
-  _ConfettiPainter(this.t);
-
-  final double t;
-
-  static const _colors = [
-    SavvoColors.mint,
-    SavvoColors.peach,
-    SavvoColors.lavender,
-    SavvoColors.butter,
-    SavvoColors.sky,
-    SavvoColors.rose,
-  ];
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (t == 0 || t == 1) return;
-    final rnd = math.Random(7);
-    final paint = Paint();
-    for (var i = 0; i < 60; i++) {
-      final x0 = rnd.nextDouble() * size.width;
-      final drift = (rnd.nextDouble() - 0.5) * 120;
-      final speed = 0.6 + rnd.nextDouble() * 0.6;
-      final y = -20 + t * speed * (size.height + 40);
-      final x = x0 + drift * t;
-      final spin = t * 10 * (rnd.nextBool() ? 1 : -1);
-      paint.color = _colors[i % _colors.length].withValues(
-        alpha: (1 - t).clamp(0, 1),
-      );
-      canvas
-        ..save()
-        ..translate(x, y)
-        ..rotate(spin)
-        ..drawRect(const Rect.fromLTWH(-4, -2, 8, 4), paint)
-        ..restore();
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ConfettiPainter old) => old.t != t;
 }
