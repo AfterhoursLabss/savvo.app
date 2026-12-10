@@ -472,3 +472,35 @@ class _ReadyCard extends StatelessWidget {
     );
   }
 }
+
+/// "🔒 200 XP" for a locked feature's row (e.g. in Settings).
+class LockedInfo extends StatelessWidget {
+  /// Creates the label for [unlock].
+  const LockedInfo(this.unlock, {super.key});
+
+  /// Which feature.
+  final Unlock unlock;
+
+  @override
+  Widget build(BuildContext context) {
+    final grey = CupertinoDynamicColor.resolve(
+      SavvoColors.inkSecondary,
+      context,
+    );
+    return Semantics(
+      label: 'Locked, opens at ${unlockInfo(unlock).xp} XP',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(CupertinoIcons.lock_fill, size: 14, color: grey),
+          const SizedBox(width: 4),
+          Text(
+            '${unlockInfo(unlock).xp} XP',
+            style: SavvoText.secondary.resolve(context),
+          ),
+        ],
+      ),
+    );
+  }
+}

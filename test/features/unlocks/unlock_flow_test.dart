@@ -56,9 +56,7 @@ void main() {
     expect(find.text('Your own categories'), findsOneWidget);
   });
 
-  testWidgets('"Try it" opens the feature: the budget editor', (
-    tester,
-  ) async {
+  testWidgets('"Try it" opens the feature: the budget editor', (tester) async {
     await pumpHome(tester);
     await tester.tap(find.text('Unlock'));
     await tester.pumpAndSettle();

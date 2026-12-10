@@ -14,6 +14,8 @@ import '../../widgets/sliver_bottom_inset.dart';
 import '../../widgets/transaction_row.dart';
 import '../activity/transaction_detail_screen.dart';
 import 'report_period.dart';
+import '../unlocks/unlock_flow.dart';
+import '../unlocks/unlocks.dart';
 
 /// Insights tab: total spent this week, month or year (counts to the new
 /// value when the period changes), how it compares with the previous
@@ -53,6 +55,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final cycle = SettingsScope.of(context).cycle;
+    final historyOpen = isUnlocked(context, Unlock.insightsHistory);
     final noun = _period == ReportPeriod.month ? cycle.noun : _period.name;
     final anchor = _period.shift(store.now, _offset, cycle: cycle);
     final (from, to) = _period.rangeAround(anchor, cycle: cycle);
@@ -82,6 +85,10 @@ class _InsightsScreenState extends State<InsightsScreen> {
                   groupValue: _period,
                   onValueChanged: (p) {
                     if (p == null) return;
+                    if (p != ReportPeriod.month && !historyOpen) {
+                      showLockedSheet(context, Unlock.insightsHistory);
+                      return;
+                    }
                     HapticFeedback.selectionClick();
                     setState(() {
                       _period = p;
@@ -95,7 +102,19 @@ class _InsightsScreenState extends State<InsightsScreen> {
                         padding: const EdgeInsets.symmetric(
                           vertical: SavvoSpacing.xs - 2,
                         ),
-                        child: Text(p.label),
+                        child: p == ReportPeriod.month || historyOpen
+                            ? Text(p.label)
+                            : Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    CupertinoIcons.lock_fill,
+                                    size: 12,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(p.label),
+                                ],
+                              ),
                       ),
                   },
                 ),
@@ -103,7 +122,9 @@ class _InsightsScreenState extends State<InsightsScreen> {
                 _PeriodNavigator(
                   title: title,
                   canGoForward: _offset < 0,
-                  onBack: () => _step(-1),
+                  onBack: historyOpen
+                      ? () => _step(-1)
+                      : () => showLockedSheet(context, Unlock.insightsHistory),
                   onForward: () => _step(1),
                   onToday: _offset == 0
                       ? null

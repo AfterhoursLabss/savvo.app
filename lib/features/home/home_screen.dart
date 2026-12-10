@@ -15,6 +15,7 @@ import '../app_usage/app_sessions.dart';
 import '../app_usage/usage_watch.dart';
 import '../review/review_sheet.dart';
 import '../unlocks/unlock_flow.dart';
+import '../unlocks/unlocks.dart';
 import '../tour/progress_sheet.dart';
 import '../tour/quests_card.dart';
 import '../tour/tour_keys.dart';
@@ -59,6 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final settings = SettingsScope.of(context);
+    final budgetOpen = isUnlocked(context, Unlock.budget);
     final latest = store.latest();
     final reviewCount = store.needsReviewCount;
     // The user's money month: calendar month, or from their salary day.
@@ -141,7 +143,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             : 'Spent since ${from.day} ${formatMonth(from).substring(0, 3)}',
                         spentPaise: spent,
                         receivedPaise: store.receivedBetween(from, to),
-                        budgetPaise: settings.monthlyBudgetPaise,
+                        budgetPaise: budgetOpen
+                            ? settings.monthlyBudgetPaise
+                            : null,
+                        lockedBudgetNote:
+                            'Budget opens at ${unlockInfo(Unlock.budget).xp} XP',
+                        onLockedBudget: () =>
+                            showLockedSheet(context, Unlock.budget),
                       ),
                     ),
                     const SizedBox(height: SavvoSpacing.sm),
@@ -210,7 +218,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         nudges: NudgeEngine.build(
                           transactions: store.transactions,
                           now: store.now,
-                          budgetPaise: settings.monthlyBudgetPaise,
+                          budgetPaise: budgetOpen
+                              ? settings.monthlyBudgetPaise
+                              : 0,
                           incomePaise: settings.monthlyIncomePaise,
                           cycle: cycle,
                         ),

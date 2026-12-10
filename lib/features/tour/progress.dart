@@ -135,7 +135,10 @@ class Progress {
       final to = cycle.endOf(from);
       final spent = store.spentBetween(from, to);
       if (spent == 0) continue;
-      if (spent <= settings.monthlyBudgetPaise) out.add('budget_keeper');
+      if (settings.isUnlocked('budget') &&
+          spent <= settings.monthlyBudgetPaise) {
+        out.add('budget_keeper');
+      }
       if (settings.hasIncome && spent <= settings.monthlyIncomePaise * 0.8) {
         out.add('saver');
       }

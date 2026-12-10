@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/format/currency.dart';
 import '../../core/strings.dart';
 import '../../core/theme/theme.dart';
 import '../../data/settings_store.dart';
@@ -9,7 +8,6 @@ import '../../widgets/fade_slide_in.dart';
 import '../../widgets/savvo_button.dart';
 import '../../widgets/savvo_mark.dart';
 import '../../widgets/savvo_wordmark.dart';
-import '../../widgets/pressable.dart';
 import '../app_usage/usage_watch.dart';
 import '../notifications/notification_sync.dart';
 import '../sms/sms_sync.dart';
@@ -18,8 +16,9 @@ import '../sms/sms_sync.dart';
 /// 1. what Savvo does; 2. privacy, and turning on bank SMS (Android);
 /// 3. (Android) payment app alerts, for small payments banks don't text
 /// about; 4. (Android) usage access, to ask about money sent with apps
-/// that send no alert for it; 5. monthly income (optional); 6. monthly
-/// budget (suggested from income).
+/// that send no alert for it; 5. monthly income (optional). A monthly
+/// budget is an XP unlock (60 XP, reached during the tour), so it isn't
+/// asked here.
 ///
 /// Finishing or skipping saves what was entered and sets
 /// [SettingsStore.onboardingDone]; the app then shows the tab shell and the
@@ -32,7 +31,7 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-enum _StepId { welcome, privacy, alerts, usage, income, budget }
+enum _StepId { welcome, privacy, alerts, usage, income }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   late final _flow = [
@@ -41,16 +40,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (NotificationScope.read(context).isSupported) _StepId.alerts,
     if (UsageScope.read(context).isSupported) _StepId.usage,
     _StepId.income,
-    _StepId.budget,
   ];
   int get _steps => _flow.length;
   final _pages = PageController();
   final _income = TextEditingController();
-  late final _budget = TextEditingController(
-    text: (SettingsScope.read(context).monthlyBudgetPaise ~/ 100).toString(),
-  );
   int _page = 0;
-  bool _budgetTouched = false;
   bool _enablingSms = false;
 
   @override
@@ -64,22 +58,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void dispose() {
     _pages.dispose();
     _income.dispose();
-    _budget.dispose();
     super.dispose();
   }
 
   int get _incomeRupees => int.tryParse(_income.text) ?? 0;
-  int get _budgetRupees => int.tryParse(_budget.text) ?? 0;
 
   void _next() {
     HapticFeedback.lightImpact();
     FocusScope.of(context).unfocus();
-    if (_flow[_page] == _StepId.income &&
-        !_budgetTouched &&
-        _incomeRupees > 0) {
-      // Suggest spending 70% of income, rounded to ₹1,000.
-      _budget.text = ((_incomeRupees * 0.7 / 1000).round() * 1000).toString();
-    }
     if (_page == _steps - 1) {
       _finish();
       return;
@@ -114,7 +100,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final settings = SettingsScope.read(context);
     HapticFeedback.mediumImpact();
     if (_incomeRupees > 0) await settings.setMonthlyIncome(_incomeRupees * 100);
-    if (_budgetRupees > 0) await settings.setMonthlyBudget(_budgetRupees * 100);
     await settings.setOnboardingDone();
   }
 
@@ -206,17 +191,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ],
                 ),
                 _StepId.income => SavvoButton(
-                  label: _incomeRupees > 0 ? 'Continue' : 'Skip for now',
+                  label: _incomeRupees > 0
+                      ? 'Start using Savvo'
+                      : 'Skip for now',
                   style: _incomeRupees > 0
                       ? SavvoButtonStyle.primary
                       : SavvoButtonStyle.tinted,
                   onPressed: _next,
-                ),
-                _StepId.budget => SavvoButton(
-                  label: _budgetRupees > 0
-                      ? 'Start using Savvo'
-                      : 'Add a budget to start',
-                  onPressed: _budgetRupees > 0 ? _next : null,
                 ),
               },
             ),
@@ -308,45 +289,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       field: _AmountField(
         controller: _income,
         onChanged: (_) => setState(() {}),
-      ),
-    ),
-    _StepId.budget => _Step(
-      hero: const _IconHero(CupertinoIcons.chart_pie_fill),
-      title: 'How much do you want to spend?',
-      body: _incomeRupees > 0
-          ? 'Spending 70–80% of ${formatRupees(_incomeRupees * 100)} '
-                'leaves the rest for savings.'
-          : 'A monthly budget. Savvo tells you when you are '
-                'getting close.',
-      field: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _AmountField(
-            controller: _budget,
-            onChanged: (_) => setState(() => _budgetTouched = true),
-          ),
-          if (_incomeRupees > 0) ...[
-            const SizedBox(height: SavvoSpacing.sm),
-            Wrap(
-              spacing: SavvoSpacing.xs,
-              children: [
-                for (final p in const [50, 70, 80])
-                  _Chip(
-                    label: '$p% of income',
-                    selected:
-                        _budgetRupees ==
-                        (_incomeRupees * p / 100 / 1000).round() * 1000,
-                    onTap: () => setState(() {
-                      _budgetTouched = true;
-                      _budget.text =
-                          ((_incomeRupees * p / 100 / 1000).round() * 1000)
-                              .toString();
-                    }),
-                  ),
-              ],
-            ),
-          ],
-        ],
       ),
     ),
   };
@@ -475,45 +417,6 @@ class _AmountField extends StatelessWidget {
     prefix: Padding(
       padding: const EdgeInsets.only(left: SavvoSpacing.md),
       child: Text('₹', style: SavvoText.title.resolve(context)),
-    ),
-  );
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Pressable(
-    onTap: onTap,
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      padding: const EdgeInsets.symmetric(
-        horizontal: SavvoSpacing.md,
-        vertical: SavvoSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: selected
-            ? SavvoColors.mint
-            : CupertinoDynamicColor.resolve(SavvoColors.track, context),
-        borderRadius: BorderRadius.circular(SavvoRadius.pill),
-      ),
-      child: Text(
-        label,
-        style: SavvoText.caption
-            .copyWith(
-              fontWeight: FontWeight.w600,
-              color: selected ? SavvoColors.onTile : SavvoColors.ink,
-            )
-            .resolve(context),
-      ),
     ),
   );
 }

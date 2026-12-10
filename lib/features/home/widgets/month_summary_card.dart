@@ -5,6 +5,7 @@ import '../../../core/theme/theme.dart';
 import '../../../data/models/transaction.dart';
 import '../../../widgets/animated_rupees.dart';
 import '../../../widgets/flow_arrow.dart';
+import '../../../widgets/pressable.dart';
 import 'budget_ring.dart';
 
 /// The hero card on Home: this month's spend in large type, the budget ring,
@@ -17,6 +18,8 @@ class MonthSummaryCard extends StatelessWidget {
     required this.spentPaise,
     required this.receivedPaise,
     required this.budgetPaise,
+    this.lockedBudgetNote,
+    this.onLockedBudget,
   });
 
   /// Heading above the amount: "Spent in November" or, with a salary-day
@@ -29,15 +32,25 @@ class MonthSummaryCard extends StatelessWidget {
   /// Amount received this month (salary, refunds, transfers in), in paise.
   final int receivedPaise;
 
-  /// Monthly budget, in paise.
-  final int budgetPaise;
+  /// Monthly budget, in paise; null while the budget is still locked (an
+  /// XP unlock), which shows a lock instead of the ring.
+  final int? budgetPaise;
+
+  /// Line shown while the budget is locked ("Budget opens at 60 XP").
+  final String? lockedBudgetNote;
+
+  /// Tapping the lock (shows how to unlock it).
+  final VoidCallback? onLockedBudget;
 
   @override
   Widget build(BuildContext context) {
-    final used = budgetPaise == 0 ? 0.0 : spentPaise / budgetPaise;
-    final left = budgetPaise - spentPaise;
-    final status = left >= 0
-        ? '${formatRupees(left)} left of ${formatRupees(budgetPaise)}'
+    final budget = budgetPaise;
+    final used = budget == null || budget == 0 ? 0.0 : spentPaise / budget;
+    final left = (budget ?? 0) - spentPaise;
+    final status = budget == null
+        ? lockedBudgetNote ?? ''
+        : left >= 0
+        ? '${formatRupees(left)} left of ${formatRupees(budget)}'
         : "You're ${formatRupees(-left)} over budget";
 
     return Container(
@@ -69,7 +82,9 @@ class MonthSummaryCard extends StatelessWidget {
                       status,
                       style: SavvoText.caption
                           .copyWith(
-                            color: left >= 0 ? null : SavvoColors.overBudget,
+                            color: budget == null || left >= 0
+                                ? null
+                                : SavvoColors.overBudget,
                           )
                           .resolve(context),
                     ),
@@ -77,7 +92,10 @@ class MonthSummaryCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: SavvoSpacing.md),
-              BudgetRing(used: used),
+              if (budget == null)
+                _LockedRing(onTap: onLockedBudget)
+              else
+                BudgetRing(used: used),
             ],
           ),
           Padding(
@@ -178,6 +196,44 @@ class FlowStat extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Where the budget ring goes while the budget is locked: an empty ring with
+/// a lock. Tapping it shows what unlocks it.
+class _LockedRing extends StatelessWidget {
+  const _LockedRing({this.onTap});
+
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
+    return Pressable(
+      onTap: onTap,
+      child: Semantics(
+        button: true,
+        label: 'Monthly budget is locked. Show how to unlock it',
+        excludeSemantics: true,
+        child: Container(
+          width: 72,
+          height: 72,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: track, width: 8),
+          ),
+          alignment: Alignment.center,
+          child: Icon(
+            CupertinoIcons.lock_fill,
+            size: 22,
+            color: CupertinoDynamicColor.resolve(
+              SavvoColors.inkSecondary,
+              context,
+            ),
+          ),
+        ),
       ),
     );
   }

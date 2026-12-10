@@ -41,7 +41,7 @@ final List<TourStep> defaultTourSteps = [
   TourStep(
     key: TourKeys.summary,
     title: 'Your month at a glance',
-    body: 'What you spent, money in and out, and how much budget is left.',
+    body: 'What you spent this month, and money in and out.',
   ),
   TourStep(
     key: TourKeys.income,

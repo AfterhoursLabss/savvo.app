@@ -18,6 +18,8 @@ import '../export/export_screen.dart';
 import '../notifications/notification_settings_section.dart';
 import '../sms/sms_settings_section.dart';
 import '../../widgets/sliver_bottom_inset.dart';
+import '../unlocks/unlock_flow.dart';
+import '../unlocks/unlocks.dart';
 import 'money_editors.dart';
 import 'widgets/appearance_picker.dart';
 import 'widgets/font_picker.dart';
@@ -69,21 +71,31 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   CupertinoListTile(
                     title: const Text('Month starts on'),
-                    additionalInfo: Text(
-                      settings.monthStartDay == 1
-                          ? '1st'
-                          : '${ordinal(settings.monthStartDay)} (salary day)',
-                    ),
+                    additionalInfo: settings.isUnlocked(Unlock.paydayMonth.name)
+                        ? Text(
+                            settings.monthStartDay == 1
+                                ? '1st'
+                                : '${ordinal(settings.monthStartDay)} (salary day)',
+                          )
+                        : const LockedInfo(Unlock.paydayMonth),
                     trailing: const CupertinoListTileChevron(),
-                    onTap: () => editMonthStartDay(context),
+                    onTap: () => whenUnlocked(
+                      context,
+                      Unlock.paydayMonth,
+                      () => editMonthStartDay(context),
+                    ),
                   ),
                   CupertinoListTile(
                     title: const Text('Monthly budget'),
-                    additionalInfo: Text(
-                      formatRupees(settings.monthlyBudgetPaise),
-                    ),
+                    additionalInfo: settings.isUnlocked(Unlock.budget.name)
+                        ? Text(formatRupees(settings.monthlyBudgetPaise))
+                        : const LockedInfo(Unlock.budget),
                     trailing: const CupertinoListTileChevron(),
-                    onTap: () => editMonthlyBudget(context),
+                    onTap: () => whenUnlocked(
+                      context,
+                      Unlock.budget,
+                      () => editMonthlyBudget(context),
+                    ),
                   ),
                 ],
               ),

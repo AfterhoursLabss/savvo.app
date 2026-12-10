@@ -5,6 +5,8 @@ import '../../data/category_store.dart';
 import '../../data/models/category.dart';
 import '../../widgets/category_tile.dart';
 import 'category_editor.dart';
+import '../unlocks/unlock_flow.dart';
+import '../unlocks/unlocks.dart';
 
 /// Opens the categories list on the current tab.
 void openCategoriesScreen(BuildContext context) {
@@ -23,6 +25,12 @@ class CategoriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = CategoryScope.of(context);
     final custom = store.custom;
+    final open = isUnlocked(context, Unlock.customCategories);
+    void add() => whenUnlocked(
+      context,
+      Unlock.customCategories,
+      () => showCategoryEditor(context),
+    );
 
     return CupertinoPageScaffold(
       backgroundColor: SavvoColors.groupedBackground,
@@ -31,8 +39,11 @@ class CategoriesScreen extends StatelessWidget {
         previousPageTitle: 'Settings',
         trailing: CupertinoButton(
           padding: EdgeInsets.zero,
-          onPressed: () => showCategoryEditor(context),
-          child: const Icon(CupertinoIcons.add, semanticLabel: 'New category'),
+          onPressed: add,
+          child: Icon(
+            open ? CupertinoIcons.add : CupertinoIcons.lock_fill,
+            semanticLabel: open ? 'New category' : 'New category, locked',
+          ),
         ),
       ),
       child: SafeArea(
@@ -59,7 +70,10 @@ class CategoriesScreen extends StatelessWidget {
                     ),
                   ),
                   title: const Text('New category'),
-                  onTap: () => showCategoryEditor(context),
+                  additionalInfo: open
+                      ? null
+                      : const LockedInfo(Unlock.customCategories),
+                  onTap: add,
                 ),
               ],
             ),

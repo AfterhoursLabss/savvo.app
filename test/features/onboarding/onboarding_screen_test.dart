@@ -33,7 +33,7 @@ void main() {
   }
 
   testWidgets(
-    'first run walks through welcome, SMS, alerts, usage, income and budget',
+    'first run walks through welcome, SMS, alerts, usage and income',
     (tester) async {
       final stores = await pumpFresh(tester);
       expect(find.text(AppStrings.appTagline), findsOneWidget);
@@ -67,19 +67,13 @@ void main() {
       expect(find.text('Skip for now'), findsOneWidget);
       await tester.enterText(find.byType(CupertinoTextField), '50000');
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
-
-      // Budget suggested at 70% of income.
-      expect(find.text('35000'), findsOneWidget);
-      await tester.tap(find.text('80% of income'));
-      await tester.pumpAndSettle();
+      // Income is the last step: a budget is an XP unlock now.
       await tester.tap(find.text('Start using Savvo'));
       await tester.pumpAndSettle();
 
       expect(stores.settings.onboardingDone, isTrue);
       expect(stores.settings.monthlyIncomePaise, 5000000);
-      expect(stores.settings.monthlyBudgetPaise, 4000000);
+      expect(stores.settings.hasBudget, isFalse);
       expect(find.byType(AppShell), findsOneWidget);
     },
   );
