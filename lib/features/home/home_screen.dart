@@ -14,6 +14,7 @@ import '../activity/transaction_detail_screen.dart';
 import '../app_usage/app_sessions.dart';
 import '../app_usage/usage_watch.dart';
 import '../review/review_sheet.dart';
+import '../unlocks/unlock_flow.dart';
 import '../tour/progress_sheet.dart';
 import '../tour/quests_card.dart';
 import '../tour/tour_keys.dart';
@@ -191,6 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         dismissed: settings.dismissedVisits,
                       ),
                     ),
+                    const UnlockReadyCard(),
                     const QuestsSlot(),
                     const SizedBox(height: SavvoSpacing.sm),
                     FadeSlideIn(

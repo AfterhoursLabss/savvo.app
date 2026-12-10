@@ -19,6 +19,7 @@ import '../features/tour/progress.dart';
 import '../features/tour/tour_keys.dart';
 import '../features/tour/tour_overlay.dart';
 import 'glass_tab_bar.dart';
+import 'shell_tabs.dart';
 
 /// The 4-tab layout (Home, Activity, Insights, Settings) with a floating
 /// [GlassTabBar] over the content. The bar's centre + opens Quick add from
@@ -107,6 +108,7 @@ class _AppShellState extends State<AppShell>
     );
     // Opened from the home screen widget: straight into Quick add.
     QuickAddLaunches.listen(_openFromWidget);
+    ShellTabs.requests.addListener(_onTabRequest);
   }
 
   @override
@@ -149,8 +151,14 @@ class _AppShellState extends State<AppShell>
   @override
   void dispose() {
     QuickAddLaunches.stop(_openFromWidget);
+    ShellTabs.requests.removeListener(_onTabRequest);
     _switch.dispose();
     super.dispose();
+  }
+
+  void _onTabRequest() {
+    final tab = ShellTabs.requests.value;
+    if (tab != null && mounted) _select(tab);
   }
 
   void _select(int index) {

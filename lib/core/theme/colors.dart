@@ -147,4 +147,10 @@ abstract final class SavvoColors {
 
   /// No fill (text-only pills and buttons).
   static const clear = Color(0x00000000);
+
+  /// Deep forest backdrop behind an unlock celebration (same in both modes).
+  static const celebration = Color(0xF20B231B);
+
+  /// Text and icons on [celebration].
+  static const onCelebration = Color(0xFFFFFFFF);
 }
