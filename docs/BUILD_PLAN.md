@@ -164,6 +164,73 @@ tapping it opens the file.
 - If the phone was off on the 1st, it catches up the next time the app runs and never skips a month.
 - Keeps the last 12 reports; older ones are deleted unless the user moved them.
 
+**Future: Savvo Pass (paid export) and opt-in backup** *(planned Dec 2026, not built)*
+
+Everything that logs, sorts and explains money stays free. XP unlocks the deeper features (see rule 11).
+The one paid thing is unlimited export, sold as a one-time pass, not a renewing subscription.
+
+*The plans.* One product family, **Savvo Pass**, with three passes:
+
+| Pass | Lasts | Price | Per month | Label on the card | Badge in the app | Play base plan id |
+| --- | --- | --- | --- | --- | --- | --- |
+| Quarter Pass | 3 months | ₹199 | ₹66 | Try it | Mint ring, "3M" | `quarter` |
+| Half-year Pass | 6 months | ₹349 | ₹58 | Most popular | Deep Mint ring, "6M" | `half-year` |
+| Year Pass | 12 months | ₹699 → suggest **₹599** | ₹58 → ₹50 | Best value | Forest ring with a butter star, "1Y" | `year` |
+
+- **Pricing check:** at ₹699 the Year Pass costs the same per month as two Half-year Passes (2 × ₹349 = ₹698), so
+  nobody has a reason to pick it. ₹599 makes it clearly the best value (25% less per month than the Quarter
+  Pass); or keep ₹699 and raise the Half-year Pass to ₹379.
+- While a pass is active, Settings shows its badge and "Savvo Pass · Year · until 10 Dec 2027"; Export has no
+  limits. When it ends, Export goes back to the free allowance and nothing else changes. Buying again before
+  the end adds the new time on top.
+- Free allowance (to decide): suggestion is this month's report as PDF, once a month; everything else
+  (Excel, custom dates, unlimited exports) needs a pass.
+
+*Google Play payments: answers.*
+
+- **Must we use Google Play Billing?** Yes. Selling a digital feature (unlocked export) inside an app from the
+  Play Store must go through Play Billing. In India, User Choice Billing also allows an extra option such as
+  UPI through a payment gateway at a slightly lower Google fee, but Play Billing must still be offered. Start
+  with Play Billing only.
+- **Which product type?** Play's *prepaid plans*: a subscription product whose base plans are "prepaid", a
+  fixed time with no auto-renewal, which the buyer can extend. This is exactly "pay once for 3, 6 or 12
+  months", and Google tracks when it ends. One product `savvo_pass` with the three base plans above.
+- **Google's fee:** 15% for subscriptions, prepaid plans included. Google collects and pays GST for buyers in
+  India. Check the current terms before launch.
+- **What we need to do:**
+  1. Play Console: set up a payments profile (merchant account, bank account, PAN, GST if registered).
+  2. Create `savvo_pass` with the three prepaid base plans and their ₹ prices.
+  3. Add Play Billing to the app with the Flutter `in_app_purchase` package (a new package: record why in
+     `ARCHITECTURE.md`). Show the passes in Export and Settings, buy, then **acknowledge each purchase within
+     3 days** or Google refunds it.
+  4. Verify purchases. Savvo has no server, so either check them on the phone (simpler, easier to
+     bypass) or add one small function that asks the Google Play Developer API (safer, and it receives
+     Google's purchase notifications). Decide before launch.
+  5. Restore: after a reinstall or on a new phone, ask Play for the account's purchases; the pass comes back
+     automatically. Google, not our backup, is the record of who paid.
+  6. Test with license testers on an internal testing track (purchases only work for an app uploaded to Play).
+  7. Update the privacy policy and the Play Data safety form; refunds go through Google Play.
+  8. iPhone later: the same passes through Apple's in-app purchase.
+
+*Opt-in backup.*
+
+- **Where:** the user's own Google Drive, in the hidden app-data folder that only Savvo can read. No Savvo
+  server, so "nothing leaves your phone unless you choose to" stays true. Needs Google sign-in for that one
+  Drive permission.
+- **Encrypted on the phone first** with a passphrase the user picks, so Google can't read it either. Losing
+  the passphrase means the backup can't be restored; say so plainly.
+- **What's in it:** payments (with their SMS and alert texts, account numbers already masked), categories and
+  learned payee rules, income, budget, payday, and XP, badges and unlocked features. The pass is *not* taken
+  from the backup: Google Play restores it (see above), so a backup can't fake one.
+- **When:** "Back up now" in Settings → Data, plus an automatic backup once a day when charging on Wi-Fi. Keep
+  the last 7.
+- **Restore:** onboarding offers "Restore from backup" on a new phone: sign in, passphrase, done.
+- **Why not our own database (e.g. Firebase):** it would put everyone's payments on our server and break the
+  privacy promise. Only consider it, with end-to-end encryption, if sync between Android and iPhone is wanted.
+
+*Open questions for you:* final Year Pass price; what the free export allowance is; on-phone vs server
+purchase checks; whether backup is free (suggested: yes, it protects people's data) or part of the pass.
+
 **Backups:** the phone's automatic backups (Android Auto Backup to Google Drive, device-to-device transfer,
 iCloud backup) are turned off for Savvo, so payments never leave the phone silently. Savvo's own Backup
 (Settings → Data, opt-in) will be the only way to move history to a new phone; until then, Export keeps a copy.
