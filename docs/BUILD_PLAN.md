@@ -237,6 +237,40 @@ The one paid thing is unlimited export, sold as a one-time pass, not a renewing 
 *Open questions for you:* final Year Pass price; what the free export allowance is; on-phone vs server
 purchase checks; whether backup is free (suggested: yes, it protects people's data) or part of the pass.
 
+**Future: in-app ads** *(planned Dec 2026, not built; decision: no ads for now)*
+
+*How ads would work.* Google AdMob, which works with an individual account:
+
+1. Create an AdMob account (bank account, PAN and tax info as an individual), add the app, and link it once it
+   is on the Play Store.
+2. Host `app-ads.txt` at the root of the website (savvo.web) so networks can verify the seller.
+3. Create ad units: banner, interstitial, rewarded, native or app open.
+4. Add the `google_mobile_ads` Flutter package (a new package: record why in `ARCHITECTURE.md`) and Google's
+   consent tool (UMP).
+5. Update the Play Data safety form (the ad SDK collects the advertising ID and device data), mark the listing
+   "contains ads", and update the privacy policy.
+6. AdMob pays monthly once earnings pass its payment threshold. Other networks (Meta Audience Network,
+   AppLovin, Unity, InMobi) can be added later through mediation.
+
+*Why not now.*
+
+- Ads break the promise: an ad SDK sends device identifiers and usage data to ad networks, so "nothing leaves
+  your phone" and "no trackers" (app, website, FAQ, `llms.txt`) would no longer be true.
+- Trust: people give Savvo their bank SMS; loan or betting ads next to their spending look bad.
+- Google forbids using SMS-derived data for ads; nothing from SMS may ever reach an ad SDK.
+- Earnings are low early: ad rates in India are among the lowest, so a few hundred users earn little from
+  banners. One Quarter Pass (₹199) is worth a very large number of banner views.
+
+*Decision.* No ads; "no ads, no trackers" is a selling point and Savvo Pass is the income. If ads are ever
+added, only like this:
+
+- **Opt-in rewarded ads only**, e.g. "Watch a short ad to export this report once" for people without a pass.
+  No banners, interstitials or app-open ads.
+- **Never** on Home, Activity, Insights or any screen showing the user's money.
+- **Non-personalized ads only**, and block loans, gambling, crypto and similar categories in AdMob.
+- **Load the ad SDK only when someone taps that button**, so the rest of the app stays tracker-free, and say
+  so plainly in the privacy policy and on the website.
+
 **Backups:** the phone's automatic backups (Android Auto Backup to Google Drive, device-to-device transfer,
 iCloud backup) are turned off for Savvo, so payments never leave the phone silently. Savvo's own Backup
 (Settings → Data, opt-in) will be the only way to move history to a new phone; until then, Export keeps a copy.
