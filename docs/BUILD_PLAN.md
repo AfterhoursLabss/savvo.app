@@ -172,6 +172,9 @@ tapping it opens the file.
 
 **Future: Savvo Pass (paid export) and opt-in backup** *(planned Dec 2026, not built)*
 
+The order all income sources come in (grants, tip jar, Founder lifetime pass, Savvo Pass) is in
+[MONETIZATION_ROADMAP.md](MONETIZATION_ROADMAP.md).
+
 Everything that logs, sorts and explains money stays free. XP unlocks the deeper features (see rule 11).
 The one paid thing is unlimited export, sold as a one-time pass, not a renewing subscription.
 
