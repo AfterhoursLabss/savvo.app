@@ -190,6 +190,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         store.transactions,
                         now: store.now,
                         dismissed: settings.dismissedGaps,
+                        // Not watching yet (SMS off): nothing to ask about.
+                        watchingSince: settings.balanceWatchSince ?? store.now,
                       ),
                     ),
                     PaymentCheckCards(

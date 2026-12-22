@@ -26,7 +26,10 @@ void main() {
   final yesterday = testNow.subtract(const Duration(hours: 26));
   final today = testNow.subtract(const Duration(hours: 1));
 
-  Future<TestStores> pumpHome(WidgetTester tester) async {
+  Future<TestStores> pumpHome(
+    WidgetTester tester, {
+    Map<String, Object> prefs = const {},
+  }) async {
     tester.view
       ..physicalSize = const Size(1170, 5000)
       ..devicePixelRatio = 3;
@@ -36,6 +39,7 @@ void main() {
         sms('a', 500, yesterday, 10000),
         sms('b', 300, today, 9580),
       ],
+      prefs: prefs,
     );
     await tester.pumpWidget(wrapApp(stores, const HomeScreen()));
     await tester.pumpAndSettle();
@@ -95,5 +99,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('₹120 unaccounted'), findsOneWidget);
     expect(stores.settings.dismissedGaps, isEmpty);
+  });
+
+  testWidgets('a gap from before Savvo was set up is never asked about', (
+    tester,
+  ) async {
+    // Bank SMS turned on today at 9 AM: the ₹120 gap started yesterday, in
+    // messages the first import read, so it isn't shown.
+    await pumpHome(
+      tester,
+      prefs: {
+        'balance_watch_since_ms': testNow
+            .subtract(const Duration(hours: 3))
+            .millisecondsSinceEpoch,
+      },
+    );
+    expect(find.text('Add as expense'), findsNothing);
   });
 }

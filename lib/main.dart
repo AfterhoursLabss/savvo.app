@@ -41,6 +41,7 @@ Future<void> main() async {
   );
   final (settings, _) = await (SettingsStore.load(), store.load()).wait;
   await _repairOnUpgrade(store, settings);
+  if (settings.smsEnabled) await settings.startBalanceWatch();
   await settings.grandfatherUnlocks(
     hasCustomCategories: categories.custom.isNotEmpty,
   );

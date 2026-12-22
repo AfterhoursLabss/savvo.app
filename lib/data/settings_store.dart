@@ -79,6 +79,7 @@ class SettingsStore extends ChangeNotifier {
   static const tourReward = 140;
   static const _fontKey = 'font';
   static const _smsKey = 'sms_enabled';
+  static const _balanceWatchKey = 'balance_watch_since_ms';
   static const _smsScanKey = 'sms_last_scan_ms';
   static const _dismissedGapsKey = 'dismissed_balance_gaps';
   static const _dismissedVisitsKey = 'dismissed_app_visits';
@@ -113,10 +114,32 @@ class SettingsStore extends ChangeNotifier {
   /// Whether the user turned on reading bank SMS (Android).
   bool get smsEnabled => _prefs.getBool(_smsKey) ?? false;
 
-  /// Saves the SMS on/off choice.
+  /// Saves the SMS on/off choice. Turning it on for the first time starts
+  /// the balance check ([balanceWatchSince]).
   Future<void> setSmsEnabled(bool on) async {
     await _prefs.setBool(_smsKey, on);
+    if (on) await startBalanceWatch();
     notifyListeners();
+  }
+
+  /// When Savvo started watching bank balances: "Missing amount" cards only
+  /// ask about money that left after this. The first SMS import reads months
+  /// of messages, and gaps from before Savvo was installed (when nothing could
+  /// have caught a small payment) would only alarm people. Null until bank
+  /// SMS is turned on.
+  DateTime? get balanceWatchSince {
+    final ms = _prefs.getInt(_balanceWatchKey);
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  /// Starts the balance check now, unless it already started. Also run once
+  /// at launch for people who turned SMS on before this existed.
+  Future<void> startBalanceWatch() async {
+    if (_prefs.containsKey(_balanceWatchKey)) return;
+    await _prefs.setInt(
+      _balanceWatchKey,
+      DateTime.now().millisecondsSinceEpoch,
+    );
   }
 
   /// When bank SMS were last scanned, or null if never.

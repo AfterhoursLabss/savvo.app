@@ -41,7 +41,9 @@ class BalanceGap {
 const minBalanceGapPaise = 100;
 
 /// Finds [BalanceGap]s in [all] whose lower balance was seen in the last
-/// [lookback] before [now], newest first, leaving out [dismissed] ids.
+/// [lookback] before [now], newest first, leaving out [dismissed] ids. With
+/// [watchingSince], only gaps that start after it (when Savvo began
+/// watching) count: older ones happened before anything could catch them.
 ///
 /// For each account, every two bank SMS in a row that carry a balance are
 /// compared: expected = earlier balance − debits + credits logged on that
@@ -62,6 +64,7 @@ List<BalanceGap> findBalanceGaps(
   required DateTime now,
   Set<String> dismissed = const {},
   Duration lookback = const Duration(days: 31),
+  DateTime? watchingSince,
 }) {
   String keyOf(Transaction t) => '${t.bank ?? ''}|${t.account}';
   final byAccount = <String, List<Transaction>>{};
@@ -95,6 +98,7 @@ List<BalanceGap> findBalanceGaps(
       final a = points[i - 1];
       final b = points[i];
       if (b.date.isBefore(cutoff)) continue;
+      if (watchingSince != null && a.date.isBefore(watchingSince)) continue;
       bool inWindow(Transaction t) =>
           t.id == b.id ||
           (t.id != a.id && t.date.isAfter(a.date) && !t.date.isAfter(b.date));

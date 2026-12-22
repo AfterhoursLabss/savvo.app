@@ -181,4 +181,25 @@ void main() {
       isEmpty,
     );
   });
+
+  group('only from when Savvo started watching', () {
+    final all = [
+      sms('a', 500, hour: 9, balance: 10000),
+      sms('b', 300, hour: 12, balance: 9580), // ₹120 gap, 9:00 → 12:00
+      sms('c', 100, hour: 17, balance: 9440), // ₹40 gap, 12:00 → 17:00
+    ];
+
+    test('gaps from before install (the first SMS import) are left out', () {
+      final gaps = findBalanceGaps(
+        all,
+        now: now,
+        watchingSince: day.add(const Duration(hours: 10)),
+      );
+      expect(gaps.single.amountPaise, 4000);
+    });
+
+    test('nothing yet when watching only just started', () {
+      expect(findBalanceGaps(all, now: now, watchingSince: now), isEmpty);
+    });
+  });
 }

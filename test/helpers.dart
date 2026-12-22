@@ -184,6 +184,8 @@ Future<TestStores> makeStores({
     'onboarding_done': true,
     'tour_done': true,
     'quests_hidden': true,
+    // Balances watched from the start of time, unless a test says otherwise.
+    'balance_watch_since_ms': 0,
     // Features are unlocked too, unless a test is about locking them.
     'unlocks': [for (final u in Unlock.values) u.name],
     ...prefs,
