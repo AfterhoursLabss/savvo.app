@@ -35,4 +35,4 @@ Bank SMS from HDFC Bank, SBI, ICICI Bank, Axis Bank, SBI Card, Paytm and other b
 
 Savvo is not affiliated with any bank or payment app.
 
-Privacy policy: <website>/privacy
+Privacy policy: https://savvo.oxvishall.xyz/privacy

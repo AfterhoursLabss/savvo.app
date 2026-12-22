@@ -16,6 +16,6 @@ uploaded automatically later):
 | `ta-IN/` | Tamil | Same as Hindi |
 
 Rules kept: only what the app does today (no planned AI features), no "best" or "#1", no ranking or price
-claims, no emoji, and the not-affiliated line under the bank and app names. Replace `<website>` in each
-`full_description.txt` with the deployed site's address before publishing, and have a native speaker read the
-Hindi and Tamil once.
+claims, no emoji, and the not-affiliated line under the bank and app names. The privacy policy is
+https://savvo.oxvishall.xyz/privacy (also the Privacy policy URL in Play Console). Have a native speaker read
+the Hindi and Tamil once.

@@ -35,4 +35,4 @@ HDFC Bank, SBI, ICICI Bank, Axis Bank, SBI Card, Paytm மற்றும் ப
 
 Savvo எந்த வங்கி அல்லது பணம் செலுத்தும் செயலியுடனும் இணைக்கப்படவில்லை.
 
-தனியுரிமைக் கொள்கை: <website>/privacy
+தனியுரிமைக் கொள்கை: https://savvo.oxvishall.xyz/privacy

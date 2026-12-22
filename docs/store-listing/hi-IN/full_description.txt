@@ -35,4 +35,4 @@ HDFC Bank, SBI, ICICI Bank, Axis Bank, SBI Card, Paytm और दूसरे �
 
 Savvo किसी बैंक या पेमेंट ऐप से जुड़ा नहीं है।
 
-प्राइवेसी पॉलिसी: <website>/privacy
+प्राइवेसी पॉलिसी: https://savvo.oxvishall.xyz/privacy
