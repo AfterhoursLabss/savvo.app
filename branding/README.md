@@ -44,7 +44,7 @@ Descriptor: **UPI expense tracker**, set beside the wordmark after a thin Deep M
 | `app-icon-rounded-1024.png` | 1024² | Docs, website, social avatars |
 | `cover-1200x630.png` | 1200×630 | README header, Open Graph / link previews |
 | `github-social-1280x640.png` | 1280×640 | GitHub → Settings → Social preview |
-| `play-feature-1024x500.png` | 1024×500 | Google Play feature graphic |
+| `play-feature-1024x500.png` | 1024×500 | Old feature graphic (iPhone frame); use `play-store/feature-graphic/` instead |
 | `poster-1080x1920.png` | 1080×1920 | Portrait poster: stories, launch posts, Play promo |
 | `logo-animated.gif`, `logo-animated-dark.gif` | 480², looping | Animated logo (same motion as the in-app launch intro) |
 
@@ -59,3 +59,8 @@ branding/render.sh
 Rendering takes about 2 minutes (the GIFs are 60 frames each, encoded with ffmpeg).
 Edit `src/*.html` (shared styles in `src/brand.css`, the phone mockup in `src/phone.js`), then re-run.
 App icons in `android/` and `ios/` are generated from `export/app-icon-1024.png` (see `tool/make_icons.sh`).
+
+## Google Play store images
+
+The store listing images (feature graphic, 512 icon, phone, 7-inch tablet and foldable screenshots) live in
+`play-store/`, one folder per Play Console field. See `play-store/README.md`.

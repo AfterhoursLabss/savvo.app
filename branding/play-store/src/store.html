@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Savvo Play Store images</title>
+<!--
+  Google Play store images, drawn around real screens captured from the app (screens/*.png, made-up sample
+  data). Rendered by ../render.sh: store.html?id=<id> at the size listed in SHOTS below.
+  Style: a short plain headline and one line on flat mint, the device underneath. No gradients, no emoji.
+-->
+<style>
+@font-face{font-family:P;font-weight:500;src:url(../../../assets/fonts/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(../../../assets/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(../../../assets/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(../../../assets/fonts/Poppins-ExtraBold.ttf)}
+:root{--mint:#A8E6CF;--forest:#0F3D2E;--deep:#17785A;--sub:#1F5A45;--paper:#F6F8F7}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;font-family:P,sans-serif}
+#c{position:relative;overflow:hidden;background:var(--mint)}
+h1{font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--forest)}
+p.sub{font-weight:500;line-height:1.38;color:var(--sub)}
+.abs{position:absolute}
+/* Devices: plain dark bezels, no reflections or shadows beyond one soft drop. */
+.dev{position:absolute;background:#1B1D1C;box-shadow:0 40px 90px -40px rgba(15,61,46,.55)}
+.dev img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.dev .scr{overflow:hidden;width:100%;height:100%;background:#F2F2F7}
+.brand{display:flex;align-items:center;gap:16px}
+.brand b{font-weight:800;color:var(--forest);letter-spacing:-.005em}
+.brand i{background:var(--deep)}
+.brand span{font-weight:600;color:var(--deep);line-height:1.15;font-style:normal}
+.points{display:flex;flex-direction:column;gap:28px}
+.pt{display:flex;gap:30px;align-items:flex-start;background:#fff;border-radius:40px;padding:40px 44px}
+.pt .ck{flex:none;width:64px;height:64px;border-radius:50%;background:var(--forest);display:grid;place-items:center}
+.pt h3{font-weight:700;color:var(--forest);letter-spacing:-.01em}
+.pt p{font-weight:500;color:#4A5D55;line-height:1.4;margin-top:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mark" viewBox="0 0 64 64"><path d="M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z" fill="#FFFFFF"/><path d="M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z" fill="#17785A"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z" fill="#A8E6CF"/></symbol>
+</defs></svg>
+<div id="c"></div>
+<script>
+// Every image: size, layout and words. Captions are plain and say what the screen shows.
+const SHOTS = {
+  // Phone: 1080x1920 (9:16)
+  'phone-1': {w:1080,h:1920,kind:'phone',img:'phone-home.png',t:'Every payment, logged for you',s:'Savvo reads your bank SMS and fills in your expenses. No typing.'},
+  'phone-2': {w:1080,h:1920,kind:'phone',img:'phone-insights.png',t:'See where your money goes',s:'Spending by category for any week, month or year.'},
+  'phone-3': {w:1080,h:1920,kind:'phone',img:'phone-activity.png',t:'Every payment in one place',s:'Search, filter, and see money in and out by day.'},
+  'phone-4': {w:1080,h:1920,kind:'phone',img:'phone-categories.png',t:'Sorted into categories',s:'Correct a payee once and Savvo remembers it.'},
+  'phone-5': {w:1080,h:1920,kind:'privacy'},
+  'phone-6': {w:1080,h:1920,kind:'phone',img:'phone-home-noticed.png',t:'Know what\u2019s left each month',s:'Income left, this week\u2019s spending and helpful tips.'},
+  'phone-7': {w:1080,h:1920,kind:'phone',img:'phone-unlock.png',t:'Learn it, unlock more',s:'A short tour earns XP that unlocks budgets and more.'},
+  'phone-8': {w:1080,h:1920,kind:'phone',img:'phone-home-dark.png',t:'Easy on the eyes at night',s:'Light and dark mode that follows your phone.'},
+  // 7-inch tablet: 1440x2560 (9:16)
+  'tablet-1': {w:1440,h:2560,kind:'tablet',img:'tablet-home.png',t:'Every payment, logged for you',s:'Savvo reads your bank SMS and fills in your expenses.'},
+  'tablet-2': {w:1440,h:2560,kind:'tablet',img:'tablet-insights.png',t:'See where your money goes',s:'Spending by category for any week, month or year.'},
+  'tablet-3': {w:1440,h:2560,kind:'tablet',img:'tablet-activity.png',t:'Every payment in one place',s:'Search, filter, and see money in and out by day.'},
+  // Foldable: unfolded 1:1, unfolded 4:3, outer screen 10:16, plus one more 4:3
+  'fold-1': {w:1800,h:1800,kind:'foldSquare',img:'fold-unfolded-home.png',t:'Your month at a glance',s:'Every payment from your bank SMS, logged for you.'},
+  'fold-2': {w:2400,h:1800,kind:'foldLand',img:'fold-landscape-insights.png',t:'See where your money goes',s:'Spending by category on the big screen.'},
+  'fold-3': {w:1200,h:1920,kind:'foldOuter',img:'fold-outer-home.png',t:'Just as easy folded',s:'Check your spending on the outer screen.'},
+  'fold-4': {w:2400,h:1800,kind:'foldLand',img:'fold-landscape-activity.png',t:'Every payment in one place',s:'Search and filter, with money in and out by day.'},
+  // Feature graphic: 1024x500
+  'feature': {w:1024,h:500,kind:'feature',img:'phone-home.png'},
+};
+
+const id = new URLSearchParams(location.search).get('id') || 'phone-1';
+const S = SHOTS[id];
+const c = document.getElementById('c');
+c.style.width = S.w + 'px'; c.style.height = S.h + 'px';
+const el = (html) => { c.insertAdjacentHTML('beforeend', html); };
+
+// A device: dark bezel of `pad`, rounded `r`, screen image inside, placed at x,y with width w and screen aspect ar (w/h).
+function device(x, y, w, ar, img, r, pad) {
+  const h = (w - 2 * pad) / ar + 2 * pad;
+  el(`<div class="dev" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;padding:${pad}px"><div class="scr" style="border-radius:${r - pad}px"><img src="screens/${img}"></div></div>`);
+}
+function caption(x, y, w, t, s, tSize, sSize, gap) {
+  el(`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px"><h1 style="font-size:${tSize}px">${t}</h1><p class="sub" style="font-size:${sSize}px;margin-top:${gap}px">${s}</p></div>`);
+}
+
+if (S.kind === 'phone') {
+  caption(90, 140, 900, S.t, S.s, 84, 40, 28);
+  device(150, 560, 780, 1080 / 2400, S.img, 92, 20);
+} else if (S.kind === 'tablet') {
+  caption(130, 170, 1180, S.t, S.s, 108, 52, 34);
+  device(150, 640, 1140, 1200 / 1920, S.img, 72, 30);
+} else if (S.kind === 'foldSquare') {
+  caption(130, 0, 600, S.t, S.s, 100, 46, 32);
+  c.lastElementChild.style.top = '42%'; c.lastElementChild.style.transform = 'translateY(-50%)';
+  device(800, 220, 1000, 1768 / 2208, S.img, 64, 28);
+} else if (S.kind === 'foldLand') {
+  caption(150, 130, 2100, S.t, S.s, 100, 48, 26);
+  device(250, 470, 1900, 2208 / 1768, S.img, 64, 30);
+} else if (S.kind === 'foldOuter') {
+  caption(100, 140, 1000, S.t, S.s, 88, 42, 28);
+  device(300, 560, 600, 884 / 2208, S.img, 70, 18);
+} else if (S.kind === 'privacy') {
+  // An explainer, not a screen: the four facts people ask about a money app.
+  caption(90, 150, 900, 'Your money stays on your phone', 'Savvo reads your bank messages on the phone, and keeps everything there.', 84, 40, 28);
+  const pts = [
+    ['No account, no sign-up', 'Nothing to register. Open the app and start.'],
+    ['No internet permission', 'Savvo can\u2019t send your data anywhere.'],
+    ['Bank messages only', 'It never reads messages from people.'],
+    ['No ads, no trackers', 'Free and open source.'],
+  ];
+  el(`<div class="points abs" style="left:90px;top:640px;width:900px">${pts.map(([h, p]) => `<div class="pt"><span class="ck"><svg width="40" height="40"><use href="#check"/></svg></span><div><h3 style="font-size:44px">${h}</h3><p style="font-size:34px">${p}</p></div></div>`).join('')}</div>`);
+  el(`<div class="brand abs" style="left:90px;bottom:110px"><svg width="72" height="72"><use href="#mark"/></svg><b style="font-size:60px">savvo</b><i style="width:3px;height:50px"></i><span style="font-size:22px">UPI expense<br>tracker</span></div>`);
+} else if (S.kind === 'feature') {
+  el(`<div class="brand abs" style="left:64px;top:62px"><svg width="44" height="44"><use href="#mark"/></svg><b style="font-size:34px">savvo</b><i style="width:2px;height:28px"></i><span style="font-size:12.5px">UPI expense<br>tracker</span></div>`);
+  caption(64, 150, 560, 'Every payment, logged for you', 'Savvo reads your bank SMS and sorts every payment. Your data stays on your phone.', 56, 21, 18);
+  device(690, 52, 270, 1080 / 2400, S.img, 36, 9);
+}
+</script>
+</body>
+</html>
