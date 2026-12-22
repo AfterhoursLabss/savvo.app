@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 
@@ -137,9 +138,26 @@ class SettingsScreen extends StatelessWidget {
               CupertinoListSection.insetGrouped(
                 header: const Text('Data'),
                 footer: const Text(
-                  'Your payments stay on this phone unless you turn on backup.',
+                  'Your payments stay on this phone unless you turn on backup. '
+                  'Usage stats only say which screens and features are used, '
+                  'never your messages, payees or amounts.',
                 ),
                 children: [
+                  CupertinoListTile(
+                    leading: const Icon(CupertinoIcons.chart_bar),
+                    title: const Text('Share usage stats'),
+                    trailing: CupertinoSwitch(
+                      value: settings.usageStats,
+                      activeTrackColor: CupertinoDynamicColor.resolve(
+                        SavvoColors.deepMint,
+                        context,
+                      ),
+                      onChanged: (on) {
+                        HapticFeedback.selectionClick();
+                        settings.setUsageStats(on: on);
+                      },
+                    ),
+                  ),
                   CupertinoListTile(
                     leading: const Icon(CupertinoIcons.square_arrow_up),
                     title: const Text('Export to Excel or PDF'),

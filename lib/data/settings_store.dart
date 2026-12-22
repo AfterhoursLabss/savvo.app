@@ -1,3 +1,4 @@
+import '../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -79,6 +80,7 @@ class SettingsStore extends ChangeNotifier {
   static const tourReward = 140;
   static const _fontKey = 'font';
   static const _smsKey = 'sms_enabled';
+  static const _usageStatsKey = 'usage_stats';
   static const _balanceWatchKey = 'balance_watch_since_ms';
   static const _smsScanKey = 'sms_last_scan_ms';
   static const _dismissedGapsKey = 'dismissed_balance_gaps';
@@ -111,6 +113,17 @@ class SettingsStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Whether anonymous usage stats are sent ([Analytics]). On unless the
+  /// user turned it off in Settings.
+  bool get usageStats => _prefs.getBool(_usageStatsKey) ?? true;
+
+  /// Saves the usage stats choice and applies it straight away.
+  Future<void> setUsageStats({required bool on}) async {
+    await _prefs.setBool(_usageStatsKey, on);
+    await Analytics.setEnabled(on);
+    notifyListeners();
+  }
+
   /// Whether the user turned on reading bank SMS (Android).
   bool get smsEnabled => _prefs.getBool(_smsKey) ?? false;
 
@@ -118,7 +131,10 @@ class SettingsStore extends ChangeNotifier {
   /// the balance check ([balanceWatchSince]).
   Future<void> setSmsEnabled(bool on) async {
     await _prefs.setBool(_smsKey, on);
-    if (on) await startBalanceWatch();
+    if (on) {
+      await startBalanceWatch();
+      Analytics.log(AnalyticsEvent.smsOn);
+    }
     notifyListeners();
   }
 

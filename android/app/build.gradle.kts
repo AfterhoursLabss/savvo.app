@@ -7,6 +7,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase Analytics reads its project from google-services.json, which is git-ignored (it holds an API key).
+// Without the file the plugin is skipped: the app builds and runs, and analytics stays off.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 // Release signing: the Play upload key, described in android/key.properties
 // (git-ignored, like the keystore). Without that file, release builds fall
 // back to the debug key so `flutter run --release` still works locally.

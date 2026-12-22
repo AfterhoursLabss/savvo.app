@@ -1,3 +1,4 @@
+import '../../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
@@ -101,6 +102,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     HapticFeedback.mediumImpact();
     if (_incomeRupees > 0) await settings.setMonthlyIncome(_incomeRupees * 100);
     await settings.setOnboardingDone();
+    Analytics.log(AnalyticsEvent.onboardingDone);
   }
 
   @override

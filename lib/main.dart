@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/analytics.dart';
 import 'data/category_store.dart';
 import 'data/db/database.dart';
 import 'data/repositories/category_repository.dart';
@@ -41,6 +42,8 @@ Future<void> main() async {
   );
   final (settings, _) = await (SettingsStore.load(), store.load()).wait;
   await _repairOnUpgrade(store, settings);
+  // Anonymous usage stats, if the user hasn't turned them off.
+  unawaited(Analytics.init(enabled: settings.usageStats));
   if (settings.smsEnabled) await settings.startBalanceWatch();
   await settings.grandfatherUnlocks(
     hasCustomCategories: categories.custom.isNotEmpty,

@@ -1,3 +1,4 @@
+import '../../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
@@ -71,6 +72,7 @@ class _ExportScreenState extends State<ExportScreen> {
       final file = await writeExport(report, _format);
       if (!mounted) return;
       await shareExport(file, _format, origin: origin);
+      Analytics.log(AnalyticsEvent.exportDone, label: _format.name);
     } on Object catch (e) {
       if (mounted) {
         showToast(

@@ -1,3 +1,4 @@
+import '../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../core/theme/theme.dart';
@@ -163,6 +164,9 @@ class _AppShellState extends State<AppShell>
 
   void _select(int index) {
     if (index == 2) SettingsScope.read(context).setInsightsVisited();
+    if (index != _index) {
+      Analytics.tab(const ['home', 'activity', 'insights', 'settings'][index]);
+    }
     if (index == _index) {
       _navigatorKeys[index].currentState?.popUntil((r) => r.isFirst);
     } else {

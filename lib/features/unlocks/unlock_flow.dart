@@ -1,3 +1,4 @@
+import '../../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
@@ -22,6 +23,7 @@ Future<void> claimUnlock(BuildContext context, UnlockInfo info) async {
   HapticFeedback.mediumImpact();
   final nav = Navigator.of(context, rootNavigator: true);
   await SettingsScope.read(context).unlock(info.id);
+  Analytics.log(AnalyticsEvent.unlockClaimed, label: info.id);
   if (!nav.mounted) return;
   final tryIt = await showUnlockCelebration(nav.context, info);
   if (tryIt && nav.mounted) await openUnlocked(nav.context, info.unlock);

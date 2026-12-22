@@ -1,3 +1,4 @@
+import '../../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
@@ -224,6 +225,7 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
       app: widget.prefill?.app,
     );
     navigator.pop();
+    Analytics.log(AnalyticsEvent.quickAdd);
     HapticFeedback.mediumImpact();
     if (toastContext.mounted) {
       showToast(
