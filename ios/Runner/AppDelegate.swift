@@ -24,5 +24,22 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    registerAppInfo(engineBridge.pluginRegistry)
+  }
+
+  /// Channel `com.oxvishall.savvo/app_info`: `version` returns the bundle's
+  /// version and build number, for Settings > About.
+  private func registerAppInfo(_ registry: FlutterPluginRegistry) {
+    guard let registrar = registry.registrar(forPlugin: "SavvoAppInfo") else { return }
+    let channel = FlutterMethodChannel(
+      name: "com.oxvishall.savvo/app_info", binaryMessenger: registrar.messenger())
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "version" else { return result(FlutterMethodNotImplemented) }
+      let info = Bundle.main.infoDictionary ?? [:]
+      result([
+        "name": info["CFBundleShortVersionString"] as? String ?? "",
+        "build": info["CFBundleVersion"] as? String ?? "",
+      ])
+    }
   }
 }

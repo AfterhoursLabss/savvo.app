@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 
 import '../app_usage/usage_settings_section.dart';
+import '../../core/app_version.dart';
 import '../../core/format/currency.dart';
 import '../../core/strings.dart';
 import '../../core/theme/theme.dart';
@@ -173,17 +174,29 @@ class SettingsScreen extends StatelessWidget {
               const _BrandHeader(),
               CupertinoListSection.insetGrouped(
                 header: const Text('About'),
-                children: const [
-                  CupertinoListTile(
-                    title: Text('Version'),
-                    additionalInfo: Text('0.1.1'),
-                  ),
-                ],
+                children: const [_VersionTile()],
               ),
             ],
           ),
           const SliverBottomInset(),
         ],
+      ),
+    );
+  }
+}
+
+/// Settings > About > Version: the installed version from [AppVersion], so
+/// it always matches the build.
+class _VersionTile extends StatelessWidget {
+  const _VersionTile();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String?>(
+      future: AppVersion.load(),
+      builder: (context, snap) => CupertinoListTile(
+        title: const Text('Version'),
+        additionalInfo: Text(snap.data ?? ''),
       ),
     );
   }
