@@ -137,6 +137,7 @@ tagline): `src/rebrand.html` rendered by `render.sh` (reuses `promo/video/frame.
 | share_plus | System share sheet to save or send an export |
 | path_provider | Temporary folder for export files |
 | drift, drift_flutter (+ drift_dev, build_runner) | On-device SQLite database for payments |
+| firebase_core, firebase_analytics | Anonymous usage stats (tab views and a few feature events, no SMS or amounts), off in Settings; skipped when `android/app/google-services.json` is missing |
 | androidx.core (Android) | Permission helpers for the SMS bridge, Notification access check |
 
 No state-management package: `ChangeNotifier` + `InheritedNotifier` is enough at this size.

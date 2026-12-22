@@ -135,6 +135,14 @@ the user only taps if something is wrong.
 | (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional); the budget is an XP unlock (suggested at 70% of income when opened) | Page dots, one big button per screen |
 | (first run) | Product tour | Gamified spotlight tour over Home and the tab bar (+20 XP a step, "Sharp Eye" badge), then a "Getting started" quests card on Home (Level 2 / "Money Master" badge). Replay from Settings → Help | Dim overlay with spotlight, XP bar, confetti once |
 
+**Usage stats** *(added Dec 2026)*
+
+Firebase Analytics records which tabs are opened and five feature events (onboarding done, SMS turned on,
+Quick add, XP unlock claimed, export), so we can see what people use. Never SMS text, payees, amounts or
+anything typed; no advertising ID. On by default, with a "Share usage stats" switch in Settings > Data; debug
+builds never send. This needs the internet permission, so the app, store listing and website now say "your
+SMS and payments never leave your phone" rather than "no internet permission".
+
 **Where AI is used**
 
 | Feature | What it does | Runs where |

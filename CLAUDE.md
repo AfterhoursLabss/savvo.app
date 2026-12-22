@@ -116,7 +116,11 @@ flutter run
   Documents folder (savvo.sqlite) excluded from iCloud. Don't re-enable them; Savvo's own opt-in backup is
   the only allowed way data leaves the phone.
 - Nothing leaves the phone unless the user enabled backup or the feature
-  is listed under "Where AI is used" in the build plan.
+  is listed under "Where AI is used" in the build plan. The one exception is anonymous usage stats
+  (`Analytics`, lib/core/analytics.dart, Firebase): only tab names and the `AnalyticsEvent` names with short
+  labels, never SMS text, payees, amounts, account numbers or anything typed. Users can turn it off in
+  Settings. No advertising ID (`AD_ID` and ad-services permissions stay removed in the manifest).
+- `android/app/google-services.json` is git-ignored (it holds an API key); never commit it.
 - Before any text goes to an AI API, mask account/card numbers and strip anything not needed for the task.
 - Ask sends only totals and categories, never raw SMS.
 - Never log raw SMS or amounts to the console in release builds.
