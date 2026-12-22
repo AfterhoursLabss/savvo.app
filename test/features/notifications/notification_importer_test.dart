@@ -503,6 +503,74 @@ void main() {
     });
   });
 
+  group("a biller's receipt and the app's alert are one payment", () {
+    // Paid Vi with Google Pay: the bank didn't text, Vi and the app did.
+    const viReceipt =
+        'SUCCESS: Your payment via Vi Auto Pay for Rs.299.00 was successful. '
+        'Amount will be credited to your Vi account in 30 mins.';
+    SmsMessage vi({Duration after = Duration.zero}) => SmsMessage(
+      sender: 'VM-VIINFO',
+      body: viReceipt,
+      received: t0.add(after),
+    );
+
+    test('alert first, Vi receipt 10 minutes later', () async {
+      await notifications.import([note('₹299 paid to Vi')]);
+      final r = await sms.import([vi(after: const Duration(minutes: 10))]);
+      expect(r.added, isEmpty);
+      final t = store.transactions.single;
+      expect(t.amountPaise, 29900);
+      expect(t.rawSms, viReceipt);
+      expect(t.rawNotification, '₹299 paid to Vi');
+    });
+
+    test('Vi receipt first, the alert an hour later', () async {
+      await sms.import([vi()]);
+      final r = await notifications.import([
+        note('₹299 paid to Vi', after: const Duration(hours: 1)),
+      ]);
+      expect(r.added, isEmpty);
+      expect(store.transactions, hasLength(1));
+    });
+
+    test('then the bank texts too: still one', () async {
+      await notifications.import([note('₹299 paid to Vi')]);
+      await sms.import([vi(after: const Duration(minutes: 10))]);
+      await sms.import([
+        bankSms(
+          'Rs.299.00 debited from A/c XX1234 on 20-11-26 towards Vi. '
+          'UPI Ref 655501234567',
+          after: const Duration(hours: 2),
+        ),
+      ]);
+      expect(store.transactions, hasLength(1));
+      expect(store.transactions.single.amountPaise, 29900);
+    });
+
+    test('still two: different amounts, or days apart', () async {
+      await notifications.import([note('₹199 paid to Vi')]);
+      await sms.import([vi(after: const Duration(minutes: 10))]);
+      expect(store.transactions, hasLength(2));
+    });
+
+    test('saved twice before this fix: merged once on upgrade', () async {
+      await notifications.import([note('₹299 paid to Vi')]);
+      final receipt = Transaction(
+        id: 'vi-1',
+        amountPaise: 29900,
+        payee: 'Vi',
+        category: Category.bills,
+        date: t0.add(const Duration(minutes: 10)),
+        source: TransactionSource.sms,
+        rawSms: viReceipt,
+      );
+      await store.addAll([receipt]);
+      expect(store.transactions, hasLength(2));
+      expect(await mergeSavedSmsAlertTwins(store), 1);
+      expect(store.transactions.single.id, 'vi-1');
+    });
+  });
+
   group('near-duplicates that are two payments', () {
     test('same amount, more than 3 minutes apart', () async {
       await notifications.import([note('₹250 paid to Sharma Snacks')]);

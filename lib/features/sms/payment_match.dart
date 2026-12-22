@@ -57,6 +57,26 @@ bool sameCardBill(Transaction a, Transaction b) =>
     ((isCardBillPayment(a) && _mayBeCardBill(b)) ||
         (isCardBillPayment(b) && _mayBeCardBill(a)));
 
+/// How far apart a biller's own receipt (Vi, Airtel…) and another report of
+/// the same payment can arrive: AutoPay and app payments are often confirmed
+/// by the biller well after the app's alert.
+const billerReceiptWindow = Duration(days: 2);
+
+/// True when [t] came from a biller's receipt SMS, not a bank or an app.
+bool isBillerReceiptPayment(Transaction t) =>
+    t.rawSms != null && SmsParser.isBillerReceipt(t.rawSms!);
+
+/// True when one of [a] and [b] is a biller's receipt and the other another
+/// report of it (a payment app's alert): both money out, the same amount,
+/// within [billerReceiptWindow]. Paying Vi with Google Pay sends both, and
+/// the bank often doesn't text at all.
+bool sameBillerPayment(Transaction a, Transaction b) =>
+    a.isDebit &&
+    b.isDebit &&
+    a.amountPaise == b.amountPaise &&
+    a.date.difference(b.date).abs() <= billerReceiptWindow &&
+    isBillerReceiptPayment(a) != isBillerReceiptPayment(b);
+
 /// True when a payment app alert says the money moved between the user's
 /// own accounts: "Self transfer", "sent to self", "transferred to your own
 /// account", "between your accounts". Merely mentioning an account the
@@ -87,6 +107,8 @@ bool hasNoPayee(Transaction t) => SmsParser.fallbackPayees.contains(t.payee);
 /// - the same UPI reference and direction, or
 /// - one credit card bill payment reported twice, up to [cardBillWindow]
 ///   apart (see [sameCardBill]), or
+/// - a biller's receipt and the app's alert for it, up to
+///   [billerReceiptWindow] apart (see [sameBillerPayment]), or
 /// - the same amount and direction within [sameMomentWindow], with payees
 ///   that look alike or where one has no payee. With [anyPayee] the names
 ///   may differ: a bank SMS and a payment app name the other person
@@ -103,6 +125,7 @@ bool samePayment(Transaction a, Transaction b, {bool anyPayee = false}) {
     if (_upiRef.hasMatch(ra) && _upiRef.hasMatch(rb)) return false;
   }
   if (sameCardBill(a, b)) return true;
+  if (sameBillerPayment(a, b)) return true;
   return a.amountPaise == b.amountPaise &&
       a.date.difference(b.date).abs() <= sameMomentWindow &&
       (anyPayee || _payeesAlike(a, b));
