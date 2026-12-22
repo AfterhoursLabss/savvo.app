@@ -25,9 +25,9 @@ A short tour and quests earn XP that unlocks budgets, your own categories, payda
 
 YOUR MONEY STAYS ON YOUR PHONE
 • No account, no sign-up, no servers.
-• Savvo has no internet permission, so your data can't leave your phone.
+• Your SMS, payees and amounts never leave your phone. Savvo only sends anonymous usage stats (which screens are used), and you can turn that off in Settings.
 • Only messages from banks and billers are read, never your personal chats.
-• No ads, no trackers.
+• No ads, and no advertising ID.
 • Free and open source.
 
 WORKS WITH

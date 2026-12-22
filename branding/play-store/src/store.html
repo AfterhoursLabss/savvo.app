@@ -106,12 +106,12 @@ if (S.kind === 'phone') {
   device(300, 560, 600, 884 / 2208, S.img, 70, 18);
 } else if (S.kind === 'privacy') {
   // An explainer, not a screen: the four facts people ask about a money app.
-  caption(90, 150, 900, 'Your money stays on your phone', 'Savvo reads your bank messages on the phone, and keeps everything there.', 84, 40, 28);
+  caption(90, 150, 900, 'Your money stays on your phone', 'Savvo reads your bank messages on the phone, and keeps your payments there.', 84, 40, 28);
   const pts = [
     ['No account, no sign-up', 'Nothing to register. Open the app and start.'],
-    ['No internet permission', 'Savvo can\u2019t send your data anywhere.'],
+    ['Your SMS stay on the phone', 'Messages, payees and amounts are never sent.'],
     ['Bank messages only', 'It never reads messages from people.'],
-    ['No ads, no trackers', 'Free and open source.'],
+    ['No ads', 'Free and open source.'],
   ];
   el(`<div class="points abs" style="left:90px;top:640px;width:900px">${pts.map(([h, p]) => `<div class="pt"><span class="ck"><svg width="40" height="40"><use href="#check"/></svg></span><div><h3 style="font-size:44px">${h}</h3><p style="font-size:34px">${p}</p></div></div>`).join('')}</div>`);
   el(`<div class="brand abs" style="left:90px;bottom:110px"><svg width="72" height="72"><use href="#mark"/></svg><b style="font-size:60px">savvo</b><i style="width:3px;height:50px"></i><span style="font-size:22px">UPI expense<br>tracker</span></div>`);
