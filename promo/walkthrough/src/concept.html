@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:400;src:url(../../../assets/fonts/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(../../../assets/fonts/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(../../../assets/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(../../../assets/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(../../../assets/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;font-family:P}
+.f{position:relative;width:1920px;height:1080px;overflow:hidden}
+/* Light: paper with a mint panel behind the phone */
+.A{background:#F6F8F7;color:#0F3D2E}
+.A .panel{position:absolute;left:1080px;top:70px;width:740px;height:940px;border-radius:56px;background:#A8E6CF}
+.A .k{color:#17785A}.A p.b{color:#1F5A45}
+.A .card{background:#fff;box-shadow:0 1px 0 rgba(15,61,46,.06),0 12px 32px -12px rgba(15,61,46,.18)}
+.A .muted{color:#5d7a6e}
+.A .prog i{background:#cfe0d8}.A .prog i.on{background:#17785A}
+/* Dark: forest */
+.B{background:#0B2A20;color:#fff}
+.B .panel{position:absolute;left:1080px;top:70px;width:740px;height:940px;border-radius:56px;background:#0F3D2E;box-shadow:inset 0 0 0 1px rgba(168,230,207,.12)}
+.B .k{color:#A8E6CF}.B p.b{color:#c7ddd4}
+.B .card{background:#12382B;box-shadow:inset 0 0 0 1px rgba(168,230,207,.12)}
+.B .card .amt,.B .card .t{color:#fff}
+.B .muted{color:#8fb3a5}
+.B .prog i{background:#24493c}.B .prog i.on{background:#A8E6CF}
+.left{position:absolute;left:150px;top:200px;width:820px}
+.k{font-size:24px;font-weight:600;letter-spacing:.01em}
+h1{font-size:76px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin-top:22px}
+p.b{font-size:30px;line-height:1.45;margin-top:26px;max-width:720px}
+.ill{margin-top:56px;display:flex;align-items:center;gap:26px}
+.card{border-radius:22px;padding:22px 26px}
+.sms{width:360px}
+.sms .from{font-size:18px;font-weight:600}
+.sms .tx{font-size:19px;line-height:1.45;margin-top:8px}
+.arrow{width:46px;height:2px;background:currentColor;opacity:.35;position:relative}
+.arrow:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-left:10px solid currentColor}
+.pay{width:330px;display:flex;align-items:center;gap:16px}
+.pay .ic{width:52px;height:52px;border-radius:16px;background:#FFE3C7;display:grid;place-items:center;font-weight:700;color:#B4570B;font-size:22px}
+.pay .t{font-size:22px;font-weight:600;color:#0F3D2E}
+.pay .s{font-size:17px}
+.pay .amt{margin-left:auto;font-size:26px;font-weight:700;color:#0F3D2E}
+.prog{position:absolute;left:150px;bottom:92px;display:flex;gap:10px;align-items:center}
+.prog i{display:block;width:34px;height:5px;border-radius:3px}
+.prog span{font-size:18px;font-weight:500;margin-left:14px}
+.brand{position:absolute;left:150px;top:92px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-.01em}
+.brand img{width:44px;height:44px}
+.phone{position:absolute;left:1240px;top:110px;width:420px;height:860px;border-radius:62px;background:#0d1110;padding:14px}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50px;display:block}
+.B .phone{box-shadow:0 0 0 1px rgba(168,230,207,.18)}
+</style></head><body>
+<div class="f" id="frame"></div>
+<script>
+const v = new URLSearchParams(location.search).get('v') || 'A';
+document.getElementById('frame').className = 'f ' + v;
+document.getElementById('frame').innerHTML = `
+<div class="panel"></div>
+<div class="brand"><img src="../../../branding/logo/savvo-mark.svg">savvo</div>
+<div class="left">
+  <div class="k">02 &nbsp;·&nbsp; Logged for you</div>
+  <h1>Every payment,<br>logged by itself.</h1>
+  <p class="b">Your bank texts you. Savvo reads the message and logs the amount, payee and date. No typing.</p>
+  <div class="ill">
+    <div class="card sms"><div class="from muted">AX-HDFCBK</div><div class="tx muted">Rs.250.00 debited from a/c XX1234 to VPA swiggy@axis. UPI Ref 412345678901</div></div>
+    <div class="arrow muted"></div>
+    <div class="card pay"><div class="ic">S</div><div><div class="t">Swiggy</div><div class="s muted">Food · Today</div></div><div class="amt">₹250</div></div>
+  </div>
+</div>
+<div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="muted">How Savvo works</span></div>
+<div class="phone"><img src="../../../branding/play-store/src/screens/${v==='B'?'phone-home-dark':'phone-home'}.png"></div>`;
+</script></body></html>

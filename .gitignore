@@ -43,3 +43,5 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# walkthrough video build output (rebuilt by promo/walkthrough/build.py)
+promo/walkthrough/build/

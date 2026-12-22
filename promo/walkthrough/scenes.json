@@ -1,0 +1,19 @@
+{
+  "fps": 30,
+  "clipsDir": "clips",
+  "scenes": [
+    {"id": "intro",    "dur": 5.0},
+    {"id": "setup",    "dur": 11.0, "clip": "02-onboarding", "segs": [[3,7],[23.5,26],[29.5,32],[32.5,35],[45,47.5],[57,60.5]]},
+    {"id": "sms",      "dur": 9.0,  "clip": "03-sms",        "segs": [[0.5,7.5]]},
+    {"id": "missing",  "dur": 12.0, "clip": "04-missing",    "segs": [[0,7],[15.5,18],[23,28]]},
+    {"id": "category", "dur": 7.0,  "clip": "05-category",   "segs": [[19.5,23],[30.5,35]]},
+    {"id": "activity", "dur": 6.5,  "clip": "06-activity",   "segs": [[2.5,10],[11.5,13.5]]},
+    {"id": "insights", "dur": 6.5,  "clip": "07-insights",   "segs": [[2.5,4.3],[15,19.5]]},
+    {"id": "quickadd", "dur": 6.0,  "clip": "08-quickadd",   "segs": [[2.5,6.5],[9.5,14]]},
+    {"id": "unlock",   "dur": 7.5,  "clip": "09-unlock",     "segs": [[15.5,21.5],[39.5,42.3]]},
+    {"id": "export",   "dur": 6.5,  "clip": "10-export",     "segs": [[4,9],[13,17]]},
+    {"id": "theme",    "dur": 6.5,  "clip": "11-theme",      "segs": [[2.5,12]]},
+    {"id": "privacy",  "dur": 6.5,  "clip": "09-unlock",     "segs": [[41,42.3]]},
+    {"id": "outro",    "dur": 6.0}
+  ]
+}
