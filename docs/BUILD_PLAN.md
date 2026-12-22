@@ -106,7 +106,8 @@ the user only taps if something is wrong.
     the bank the UPI id, and a look-alike name only picks between two candidates); the bank's values win and the app's
     payee fills in a missing name. A "Self transfer" alert, and the bank credit it
     caused on the user's other account, are left out of totals. When a bank SMS balance drops more than the logged payments explain,
-    Home shows a "Missing amount" card: add as expense, it was cash, or ignore. Never added automatically.
+    Home asks "A ₹40 payment we missed?" and says why: add as expense, it was cash, or ignore. Never added
+    automatically, and only for gaps after bank SMS was turned on (the first import's older months are not checked).
     Money sent with Google Pay or PhonePe gets no alert at all: with Usage access (Android, optional), Savvo
     sees when an allowlisted payment app was open (times only, never the screen) and, when nothing was logged
     from 2 minutes before to 10 minutes after, Home asks "Did you pay with Google Pay?", one visit at a time with
