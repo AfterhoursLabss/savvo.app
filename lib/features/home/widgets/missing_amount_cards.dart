@@ -128,7 +128,7 @@ class _GapCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  CupertinoIcons.question,
+                  CupertinoIcons.search,
                   size: SavvoSize.badgeIcon,
                   color: SavvoColors.onTile,
                 ),
@@ -138,14 +138,18 @@ class _GapCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // A calm question that says where the number comes from,
+                    // never "unaccounted": people read that as money gone.
                     Text(
-                      '${formatRupees(gap.amountPaise)} unaccounted',
+                      'A ${formatRupees(gap.amountPaise)} payment we missed?',
                       style: SavvoText.title.resolve(context),
                     ),
                     const SizedBox(height: SavvoSpacing.xxs),
                     Text(
-                      'On ${gap.accountLabel} '
-                      '${sinceLabel(gap.since, now)}. Add it?',
+                      'Your ${gap.accountLabel} balance fell '
+                      '${formatRupees(gap.amountPaise)} more than the payments '
+                      'Savvo logged ${sinceLabel(gap.since, now)}. Often a small '
+                      "UPI payment your bank didn't text about.",
                       style: SavvoText.caption.resolve(context),
                     ),
                   ],

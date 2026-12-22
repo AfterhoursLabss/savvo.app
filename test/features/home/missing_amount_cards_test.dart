@@ -50,9 +50,13 @@ void main() {
     tester,
   ) async {
     final stores = await pumpHome(tester);
-    expect(find.text('₹120 unaccounted'), findsOneWidget);
+    expect(find.text('A ₹120 payment we missed?'), findsOneWidget);
     expect(
-      find.text('On HDFC Bank XX1234 since yesterday. Add it?'),
+      find.text(
+        'Your HDFC Bank XX1234 balance fell ₹120 more than the payments '
+        'Savvo logged since yesterday. Often a small UPI payment your bank '
+        "didn't text about.",
+      ),
       findsOneWidget,
     );
 
@@ -71,7 +75,7 @@ void main() {
     expect(added.amountPaise, 12000);
     expect(added.account, '1234');
     expect(added.date, today);
-    expect(find.text('₹120 unaccounted'), findsNothing);
+    expect(find.text('A ₹120 payment we missed?'), findsNothing);
   });
 
   testWidgets('"It was cash" logs a cash withdrawal', (tester) async {
@@ -83,21 +87,21 @@ void main() {
     );
     expect(cash.category, Category.cash);
     expect(cash.amountPaise, 12000);
-    expect(find.text('₹120 unaccounted'), findsNothing);
+    expect(find.text('A ₹120 payment we missed?'), findsNothing);
   });
 
   testWidgets('Ignore hides it, adding nothing, with Undo', (tester) async {
     final stores = await pumpHome(tester);
     await tester.tap(find.text('Ignore'));
     await tester.pumpAndSettle();
-    expect(find.text('₹120 unaccounted'), findsNothing);
+    expect(find.text('A ₹120 payment we missed?'), findsNothing);
     expect(stores.store.transactions, hasLength(2));
     expect(stores.settings.dismissedGaps, hasLength(1));
 
     // Undo brings it back.
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
-    expect(find.text('₹120 unaccounted'), findsOneWidget);
+    expect(find.text('A ₹120 payment we missed?'), findsOneWidget);
     expect(stores.settings.dismissedGaps, isEmpty);
   });
 
