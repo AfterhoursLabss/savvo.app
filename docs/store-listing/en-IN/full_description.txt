@@ -1,0 +1,38 @@
+Savvo is the expense tracker that fills itself in. It reads your bank SMS, logs every payment, sorts it into categories and tells you what it noticed. You just glance.
+
+HOW IT WORKS
+• Pay as you always do: UPI, card, net banking or bank transfer.
+• Your bank texts you, and Savvo logs the payment automatically.
+• It lands in a category. Correct it once and Savvo remembers that payee.
+
+CATCHES THE SMALL ONES TOO
+• Small UPI payments your bank doesn't text about are caught from Google Pay, PhonePe, Paytm and other payment app alerts (optional).
+• When an app sends no alert at all, Savvo asks "Did you pay with Google Pay?" (optional).
+• The same payment from your bank and your app is logged once, never twice.
+
+SEE WHERE YOUR MONEY GOES
+• This month's spending, money in and money out, at a glance.
+• Insights by category, with your own categories.
+• Months that start on your salary day.
+• A monthly budget with a gentle heads-up before you go over.
+• "Savvo noticed" tips about habits that quietly add up.
+• Paid in cash? Type "200 petrol" and it's logged.
+• Export to Excel or PDF.
+• Light and dark mode, and a home screen widget.
+
+LEARN IT IN A MINUTE
+A short tour and quests earn XP that unlocks budgets, your own categories, payday months and Insights history.
+
+YOUR MONEY STAYS ON YOUR PHONE
+• No account, no sign-up, no servers.
+• Savvo has no internet permission, so your data can't leave your phone.
+• Only messages from banks and billers are read, never your personal chats.
+• No ads, no trackers.
+• Free and open source.
+
+WORKS WITH
+Bank SMS from HDFC Bank, SBI, ICICI Bank, Axis Bank, SBI Card, Paytm and other banks. Alerts from Google Pay, PhonePe, Paytm, BHIM, Amazon Pay, CRED and more.
+
+Savvo is not affiliated with any bank or payment app.
+
+Privacy policy: <website>/privacy

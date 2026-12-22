@@ -1,0 +1,1 @@
+Logs your UPI, card and bank payments from SMS automatically. No typing needed.
