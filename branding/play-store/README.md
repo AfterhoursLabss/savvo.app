@@ -9,6 +9,7 @@ made-up sample data (`src/screens/`). Re-render everything with `./render.sh` (m
 | `feature-graphic/` | Feature graphic | 1 | 1024 × 500 |
 | `phone/` | Phone screenshots (2–8) | 8 | 1080 × 1920 (9:16) |
 | `tablet-7in/` | 7-inch tablet screenshots | 3 | 1440 × 2560 (9:16) |
+| `tablet-10in/` | 10-inch tablet screenshots | 3 | 1800 × 3200 (9:16) |
 | `foldable/` | Foldable screenshots (3–8) | 4 | 1:1 unfolded, 4:3 unfolded, 10:16 outer, 4:3 unfolded |
 
 Upload in file-name order; the first two phone shots matter most, since Play shows them before anyone scrolls.

@@ -57,6 +57,10 @@ const SHOTS = {
   'tablet-1': {w:1440,h:2560,kind:'tablet',img:'tablet-home.png',t:'Every payment, logged for you',s:'Savvo reads your bank SMS and fills in your expenses.'},
   'tablet-2': {w:1440,h:2560,kind:'tablet',img:'tablet-insights.png',t:'See where your money goes',s:'Spending by category for any week, month or year.'},
   'tablet-3': {w:1440,h:2560,kind:'tablet',img:'tablet-activity.png',t:'Every payment in one place',s:'Search, filter, and see money in and out by day.'},
+  // 10-inch tablet: 1800x3200 (9:16)
+  'tablet10-1': {w:1800,h:3200,kind:'tablet10',img:'tablet10-home.png',t:'Every payment, logged for you',s:'Savvo reads your bank SMS and fills in your expenses.'},
+  'tablet10-2': {w:1800,h:3200,kind:'tablet10',img:'tablet10-insights.png',t:'See where your money goes',s:'Spending by category for any week, month or year.'},
+  'tablet10-3': {w:1800,h:3200,kind:'tablet10',img:'tablet10-activity.png',t:'Every payment in one place',s:'Search, filter, and see money in and out by day.'},
   // Foldable: unfolded 1:1, unfolded 4:3, outer screen 10:16, plus one more 4:3
   'fold-1': {w:1800,h:1800,kind:'foldSquare',img:'fold-unfolded-home.png',t:'Your month at a glance',s:'Every payment from your bank SMS, logged for you.'},
   'fold-2': {w:2400,h:1800,kind:'foldLand',img:'fold-landscape-insights.png',t:'See where your money goes',s:'Spending by category on the big screen.'},
@@ -87,6 +91,9 @@ if (S.kind === 'phone') {
 } else if (S.kind === 'tablet') {
   caption(130, 170, 1180, S.t, S.s, 108, 52, 34);
   device(150, 640, 1140, 1200 / 1920, S.img, 72, 30);
+} else if (S.kind === 'tablet10') {
+  caption(160, 210, 1480, S.t, S.s, 135, 65, 42);
+  device(190, 800, 1420, 1600 / 2560, S.img, 90, 38);
 } else if (S.kind === 'foldSquare') {
   caption(130, 0, 600, S.t, S.s, 100, 46, 32);
   c.lastElementChild.style.top = '42%'; c.lastElementChild.style.transform = 'translateY(-50%)';

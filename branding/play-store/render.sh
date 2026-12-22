@@ -35,6 +35,11 @@ shot tablet-7in/01-payments-logged.png 1440 2560 tablet-1
 shot tablet-7in/02-insights.png        1440 2560 tablet-2
 shot tablet-7in/03-activity.png        1440 2560 tablet-3
 
+echo "10-inch tablet (9:16)"
+shot tablet-10in/01-payments-logged.png 1800 3200 tablet10-1
+shot tablet-10in/02-insights.png        1800 3200 tablet10-2
+shot tablet-10in/03-activity.png        1800 3200 tablet10-3
+
 echo "Foldable"
 shot foldable/01-unfolded-1x1.png      1800 1800 fold-1
 shot foldable/02-unfolded-4x3.png      2400 1800 fold-2
