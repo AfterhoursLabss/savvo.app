@@ -1,7 +1,7 @@
 name: savvo
 description: "Savvo: UPI Expense Tracker. Logs every UPI payment from bank SMS. Get savvy with your money."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.12.2

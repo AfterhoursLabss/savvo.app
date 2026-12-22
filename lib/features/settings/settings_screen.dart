@@ -176,7 +176,7 @@ class SettingsScreen extends StatelessWidget {
                 children: const [
                   CupertinoListTile(
                     title: Text('Version'),
-                    additionalInfo: Text('0.1.0'),
+                    additionalInfo: Text('0.1.1'),
                   ),
                 ],
               ),
