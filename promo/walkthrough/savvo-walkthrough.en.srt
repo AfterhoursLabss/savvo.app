@@ -1,0 +1,51 @@
+1
+00:00:00,600 --> 00:00:04,266
+Meet Savvo. The expense tracker that fills itself in.
+
+2
+00:00:05,600 --> 00:00:14,965
+Setting up takes a minute. Savvo reads only messages from banks and payment apps, never your personal chats. And there's no account to create.
+
+3
+00:00:16,600 --> 00:00:24,111
+When your bank texts you, Savvo logs the payment by itself. Amount, payee and category. No typing.
+
+4
+00:00:25,600 --> 00:00:36,255
+Banks often skip the text for small payments. Savvo notices when your balance doesn't add up, and asks. One tap, and that ₹40 auto ride is in.
+
+5
+00:00:37,600 --> 00:00:42,870
+Not sure what a payment was? Pick the right category once, and Savvo remembers it.
+
+6
+00:00:44,600 --> 00:00:49,138
+Every payment lives in one list. Filter by category, or by month.
+
+7
+00:00:51,100 --> 00:00:53,628
+Insights show where your money really goes.
+
+8
+00:00:57,600 --> 00:01:01,775
+Paid in cash? Type "200 petrol", and it's sorted.
+
+9
+00:01:03,600 --> 00:01:08,941
+Use Savvo, earn XP, and unlock budgets, your own categories and more.
+
+10
+00:01:11,100 --> 00:01:15,733
+Export any month to Excel or PDF, made right on your phone.
+
+11
+00:01:17,600 --> 00:01:20,871
+Light or dark. Easy on the eyes, any time.
+
+12
+00:01:24,100 --> 00:01:29,161
+No ads. No account. Your messages and payments never leave your phone.
+
+13
+00:01:30,600 --> 00:01:34,659
+Savvo. Get savvy with your money. Coming soon on Google Play.
