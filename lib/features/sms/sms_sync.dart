@@ -40,6 +40,7 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
   late final _importer = SmsImporter(store);
   StreamSubscription<SmsMessage>? _live;
   bool _busy = false;
+  bool _permitted = false;
   bool _waitingForSettings = false;
   SmsImportResult? _pendingReport;
 
@@ -55,6 +56,20 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
 
   /// True when the user turned SMS reading on.
   bool get isEnabled => settings.smsEnabled;
+
+  /// True when SMS is on and Android still allows it (it can be taken back
+  /// in system settings). Checked at launch, on resume and by
+  /// [refreshAccess].
+  bool get hasAccess => isEnabled && _permitted;
+
+  /// Re-checks the SMS permission.
+  Future<void> refreshAccess() async {
+    if (!isSupported) return;
+    final permitted = await source.hasPermission();
+    if (permitted == _permitted) return;
+    _permitted = permitted;
+    notifyListeners();
+  }
 
   /// True while an import is running.
   bool get isBusy => _busy;
@@ -78,6 +93,7 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> _finishEnableAfterSettings() async {
     _waitingForSettings = false;
     if (!await source.hasPermission()) return;
+    _permitted = true;
     await settings.setSmsEnabled(true);
     _listen();
     _pendingReport = await syncNow(full: true);
@@ -88,7 +104,8 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> start() async {
     WidgetsBinding.instance.addObserver(this);
     if (!isEnabled || !isSupported) return;
-    if (!await source.hasPermission()) return;
+    await refreshAccess();
+    if (!_permitted) return;
     _listen();
     await syncNow();
   }
@@ -98,6 +115,7 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
   Future<SmsImportResult?> enable() async {
     if (!isSupported) return null;
     if (!await source.requestPermission()) return null;
+    _permitted = true;
     await settings.setSmsEnabled(true);
     _listen();
     notifyListeners();
@@ -149,6 +167,7 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
     if (_waitingForSettings) {
       _finishEnableAfterSettings();
     } else if (isEnabled) {
+      refreshAccess();
       syncNow();
     }
   }

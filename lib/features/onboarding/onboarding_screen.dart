@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/strings.dart';
 import '../../core/theme/theme.dart';
+import '../../data/app_scope.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/savvo_button.dart';
@@ -68,6 +69,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     HapticFeedback.lightImpact();
     FocusScope.of(context).unfocus();
     if (_page == _steps - 1) {
+      // Every access was just explained: don't ask again right away.
+      // (Skip leaves this out, so the permissions sheet explains them.)
+      SettingsScope.read(
+        context,
+      ).setLastPermissionPrompt(AppScope.read(context).now);
       _finish();
       return;
     }

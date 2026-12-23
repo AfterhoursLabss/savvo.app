@@ -84,6 +84,7 @@ class SettingsStore extends ChangeNotifier {
   static const _balanceWatchKey = 'balance_watch_since_ms';
   static const _smsScanKey = 'sms_last_scan_ms';
   static const _dismissedGapsKey = 'dismissed_balance_gaps';
+  static const _permissionPromptKey = 'permission_prompt_ms';
   static const _dismissedVisitsKey = 'dismissed_app_visits';
 
   /// Budget used until the user sets one: ₹30,000.
@@ -302,6 +303,17 @@ class SettingsStore extends ChangeNotifier {
     ]);
     notifyListeners();
   }
+
+  /// When what's still off (SMS, alerts, usage access) was last explained,
+  /// by onboarding or the permissions sheet. Null if never.
+  DateTime? get lastPermissionPrompt {
+    final ms = _prefs.getInt(_permissionPromptKey);
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  /// Remembers that it was explained at [at].
+  Future<void> setLastPermissionPrompt(DateTime at) =>
+      _prefs.setInt(_permissionPromptKey, at.millisecondsSinceEpoch);
 
   /// Ids of "Did you pay?" cards the user answered No to.
   Set<String> get dismissedVisits =>

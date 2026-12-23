@@ -8,6 +8,7 @@ import '../features/insights/insights_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../core/format/currency.dart';
 import '../features/activity/transaction_detail_screen.dart';
+import '../features/permissions/permissions_sheet.dart';
 import '../features/quick_add/quick_add_launches.dart';
 import '../features/quick_add/quick_add_sheet.dart';
 import '../data/models/category.dart';
@@ -44,7 +45,7 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const _items = [
     GlassTabItem(
       icon: CupertinoIcons.house,
@@ -110,6 +111,30 @@ class _AppShellState extends State<AppShell>
     // Opened from the home screen widget: straight into Quick add.
     QuickAddLaunches.listen(_openFromWidget);
     ShellTabs.requests.addListener(_onTabRequest);
+    WidgetsBinding.instance
+      ..addObserver(this)
+      ..addPostFrameCallback((_) => _explainPermissions());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _explainPermissions();
+  }
+
+  bool _explaining = false;
+
+  /// Explains what's still off (at most once a day), but never over the
+  /// tour or anything the user has open.
+  Future<void> _explainPermissions() async {
+    if (!mounted || _explaining) return;
+    if (!SettingsScope.read(context).tourDone) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    _explaining = true;
+    try {
+      await maybeShowPermissionsSheet(context);
+    } finally {
+      _explaining = false;
+    }
   }
 
   @override
@@ -152,6 +177,7 @@ class _AppShellState extends State<AppShell>
   @override
   void dispose() {
     QuickAddLaunches.stop(_openFromWidget);
+    WidgetsBinding.instance.removeObserver(this);
     ShellTabs.requests.removeListener(_onTabRequest);
     _switch.dispose();
     super.dispose();
@@ -267,6 +293,7 @@ class _AppShellState extends State<AppShell>
                 final settings = SettingsScope.read(context);
                 if (completed) await settings.awardTour();
                 await settings.setTourDone();
+                await _explainPermissions();
               },
             ),
           ),

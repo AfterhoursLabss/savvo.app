@@ -16,7 +16,6 @@ class SmsSettingsSection extends StatelessWidget {
   const SmsSettingsSection({super.key});
 
   Future<void> _turnOn(BuildContext context) async {
-    final sync = SmsScope.read(context);
     final ok = await showCupertinoDialog<bool>(
       context: context,
       builder: (context) => CupertinoAlertDialog(
@@ -43,62 +42,7 @@ class SmsSettingsSection extends StatelessWidget {
       ),
     );
     if (ok != true || !context.mounted) return;
-    final result = await sync.enable();
-    if (!context.mounted) return;
-    if (result == null && !sync.isEnabled) {
-      await _explainBlocked(context, sync);
-      return;
-    }
-    HapticFeedback.mediumImpact();
-    _report(context, result);
-  }
-
-  /// Android didn't grant SMS. Either the user said no, or (common for apps
-  /// installed from a file) Android blocked the prompt as a "restricted
-  /// setting". Explain both and offer the App info page.
-  Future<void> _explainBlocked(BuildContext context, SmsSync sync) async {
-    final open = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('Allow SMS in Settings'),
-        content: const Padding(
-          padding: EdgeInsets.only(top: SavvoSpacing.xs),
-          child: Text(
-            'Android didn\'t give Savvo SMS access. If Savvo was installed '
-            'from a file, Android blocks it until you allow it:\n\n'
-            '1. Tap Open settings\n'
-            '2. Tap ⋮ (top right) → Allow restricted settings\n'
-            '3. Permissions → SMS → Allow\n\n'
-            'Then come back; Savvo finishes the rest.',
-            textAlign: TextAlign.left,
-          ),
-        ),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now'),
-          ),
-          CupertinoDialogAction(
-            isDefaultAction: true,
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Open settings'),
-          ),
-        ],
-      ),
-    );
-    if (open == true) await sync.openSettingsToGrant();
-  }
-
-  void _report(BuildContext context, SmsImportResult? r) {
-    if (r == null) return;
-    final banks = r.banks.length;
-    showToast(
-      context,
-      r.added.isEmpty
-          ? 'All caught up. No new payments found.'
-          : 'Added ${r.added.length} payment${r.added.length == 1 ? '' : 's'}'
-                '${banks > 0 ? ' from $banks bank${banks == 1 ? '' : 's'}' : ''}',
-    );
+    await turnOnBankSms(context);
   }
 
   @override
@@ -168,4 +112,66 @@ class SmsSettingsSection extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Asks Android for SMS access and imports the last 6 months, saying what
+/// was added. When Android refuses, explains how to allow it in Settings.
+Future<void> turnOnBankSms(BuildContext context) async {
+  final sync = SmsScope.read(context);
+  final result = await sync.enable();
+  if (!context.mounted) return;
+  if (result == null && !sync.hasAccess) {
+    await _explainBlocked(context, sync);
+    return;
+  }
+  HapticFeedback.mediumImpact();
+  _report(context, result);
+}
+
+/// Android didn't grant SMS. Either the user said no, or (common for apps
+/// installed from a file) Android blocked the prompt as a "restricted
+/// setting". Explain both and offer the App info page.
+Future<void> _explainBlocked(BuildContext context, SmsSync sync) async {
+  final open = await showCupertinoDialog<bool>(
+    context: context,
+    builder: (context) => CupertinoAlertDialog(
+      title: const Text('Allow SMS in Settings'),
+      content: const Padding(
+        padding: EdgeInsets.only(top: SavvoSpacing.xs),
+        child: Text(
+          'Android didn\'t give Savvo SMS access. If Savvo was installed '
+          'from a file, Android blocks it until you allow it:\n\n'
+          '1. Tap Open settings\n'
+          '2. Tap ⋮ (top right) → Allow restricted settings\n'
+          '3. Permissions → SMS → Allow\n\n'
+          'Then come back; Savvo finishes the rest.',
+          textAlign: TextAlign.left,
+        ),
+      ),
+      actions: [
+        CupertinoDialogAction(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Not now'),
+        ),
+        CupertinoDialogAction(
+          isDefaultAction: true,
+          onPressed: () => Navigator.pop(context, true),
+          child: const Text('Open settings'),
+        ),
+      ],
+    ),
+  );
+  if (open == true) await sync.openSettingsToGrant();
+}
+
+void _report(BuildContext context, SmsImportResult? r) {
+  if (r == null) return;
+  final banks = r.banks.length;
+  showToast(
+    context,
+    r.added.isEmpty
+        ? 'All caught up. No new payments found.'
+        : 'Added ${r.added.length} payment${r.added.length == 1 ? '' : 's'}'
+              '${banks > 0 ? ' from $banks bank${banks == 1 ? '' : 's'}' : ''}',
+  );
 }

@@ -186,6 +186,8 @@ Future<TestStores> makeStores({
     'quests_hidden': true,
     // Balances watched from the start of time, unless a test says otherwise.
     'balance_watch_since_ms': 0,
+    // What's still off was just explained, unless a test is about that.
+    'permission_prompt_ms': testNow.millisecondsSinceEpoch,
     // Features are unlocked too, unless a test is about locking them.
     'unlocks': [for (final u in Unlock.values) u.name],
     ...prefs,

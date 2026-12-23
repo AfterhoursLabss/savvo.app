@@ -39,6 +39,7 @@ lib/
     sms/                        Bank SMS: parser, importer (de-dup), SMS ↔ notification matching, sync service,
                                 Android source, Settings UI
     notifications/              Payment app alerts (Android): allowlist, parser, importer, sync, Settings UI
+    permissions/                Sheet explaining what's still off (SMS, alerts, usage access), at most once a day
     app_update/                 Google Play's full-screen update window and the "Update Savvo" gate behind it
     app_usage/                  When payment apps were open (Android usage access): sessions, watcher,
                                 Settings UI; feeds Home's "Did you pay with …?" card

@@ -136,6 +136,12 @@ the user only taps if something is wrong.
 | (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional); the budget is an XP unlock (suggested at 70% of income when opened) | Page dots, one big button per screen |
 | (first run) | Product tour | Gamified spotlight tour over Home and the tab bar (+20 XP a step, "Sharp Eye" badge), then a "Getting started" quests card on Home (Level 2 / "Money Master" badge). Replay from Settings → Help | Dim overlay with spotlight, XP bar, confetti once |
 
+**Permissions sheet** *(added Dec 2026)*
+
+When bank SMS, payment app alerts or usage access is off, opening Savvo shows a sheet with what each one does,
+how it improves tracking, and the privacy promise, with a Turn on button for each and "Not now". Only what's
+off is listed. At most once a day, never during the tour, and not on the day onboarding explained them.
+
 **Updates** *(added Dec 2026)*
 
 Everyone runs the newest version: at launch and on coming back, Savvo opens Google Play's full-screen update
