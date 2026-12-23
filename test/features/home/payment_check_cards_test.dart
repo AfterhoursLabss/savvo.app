@@ -76,6 +76,26 @@ void main() {
     expect(stores.store.transactions, isEmpty);
   });
 
+  testWidgets('Google Pay opened again after No is asked about again', (
+    tester,
+  ) async {
+    final stores = await pumpHome(tester);
+    await tester.tap(find.text('No'));
+    await tester.pumpAndSettle();
+    expect(find.text('Did you pay with Google Pay?'), findsNothing);
+
+    // Back in Google Pay a minute later, for another minute.
+    stores.usageSource.open(
+      gpay,
+      end.add(const Duration(minutes: 1)),
+      end.add(const Duration(minutes: 2)),
+    );
+    await stores.usage.refresh();
+    await tester.pumpAndSettle();
+    expect(find.text('Did you pay with Google Pay?'), findsOneWidget);
+    expect(find.text('11:33 AM'), findsOneWidget);
+  });
+
   testWidgets('several visits: one at a time, each named and timed', (
     tester,
   ) async {

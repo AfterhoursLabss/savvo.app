@@ -109,7 +109,9 @@ PaymentNotificationListener.kt (allowlisted payment apps only, only alerts with 
    before to 10 min after (returns within 3 min join one visit) is asked about on Home, one at a time,
    newest first: "Did you pay with Google Pay?", a time chip, "1 of 3". Add opens Quick add with the time and
    app; payments added this way (manual, `app` set) also explain balance gaps. No is remembered in
-   `SettingsStore.dismissedVisits`.
+   `SettingsStore.dismissedVisits` as the app and when the visit ended. An answer (No, or a payment added from
+   the card) covers the app only up to that moment (`answeredUntil`): opening it again is asked about, even
+   within the 3 minutes.
 
 Fallback: the Android home screen widget (`QuickAddWidget.kt` → `LaunchBridge.kt` → `QuickAddLaunches`)
 opens Quick add with a category picked. iPhone can't read other apps' alerts; it relies on balance gaps

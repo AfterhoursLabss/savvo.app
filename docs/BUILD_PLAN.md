@@ -112,7 +112,8 @@ the user only taps if something is wrong.
     sees when an allowlisted payment app was open (times only, never the screen) and, when nothing was logged
     from 2 minutes before to 10 minutes after, Home asks "Did you pay with Google Pay?", one visit at a time with
     its time and "1 of 3" when more wait (reopening within 3 minutes is one visit): Add (Quick add at that time,
-    the app recorded) or No. Checked when Savvo opens; nothing runs in the background.
+    the app recorded) or No. An answer covers only what came before it: opening the app again, even a minute
+    later, is asked about on its own. Checked when Savvo opens; nothing runs in the background.
 11. XP and badges are saved on the phone and never go down (tour, quests, badges); Home shows a ⚡ chip.
     XP opens features at milestones, claimed with a tap and a full-screen celebration (XP is never spent):
     Monthly budget 60, Your own categories 140, Payday month 200, Insights history (Week/Year, earlier
