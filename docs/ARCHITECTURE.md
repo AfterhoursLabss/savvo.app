@@ -127,8 +127,6 @@ can see what was parsed.
 
 `promo/video/` holds the launch video: `src/promo.html` (every frame is a function of `?t=`) rendered by
 `render.sh` with headless Chrome and ffmpeg into `savvo-promo-1080p.mp4`. `promo/images/` will hold stills.
-`promo/rebrand/` holds the 10-second "Nazar is now Savvo" video (old eye logo, then the tick, then the
-tagline): `src/rebrand.html` rendered by `render.sh` (reuses `promo/video/frame.sh`) into `savvo-rebrand-1080p.mp4`.
 
 ## Packages
 

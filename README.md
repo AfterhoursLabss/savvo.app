@@ -4,8 +4,6 @@
 
 *Get savvy with your money*
 
-> Formerly called Nazar.
-
 ![Savvo: get savvy with your money.](branding/export/cover-1200x630.png?v=savvo)
 
 Savvo is a smart, ad-free UPI expense tracker for Android. It logs every payment by itself from bank SMS and
