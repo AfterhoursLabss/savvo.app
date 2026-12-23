@@ -13,6 +13,7 @@ import 'data/repositories/drift_transaction_repository.dart';
 import 'data/repositories/sample_data.dart';
 import 'data/settings_store.dart';
 import 'data/transaction_store.dart';
+import 'features/app_update/app_update_source.dart';
 import 'features/app_usage/usage_source.dart';
 import 'features/app_usage/usage_watch.dart';
 import 'features/notifications/notification_source.dart';
@@ -78,6 +79,7 @@ Future<void> main() async {
       notifications: notifications,
       usage: usage,
       categories: categories,
+      updates: PlatformAppUpdateSource(),
     ),
   );
 }

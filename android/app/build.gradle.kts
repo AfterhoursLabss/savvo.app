@@ -76,4 +76,6 @@ flutter {
 dependencies {
     // ContextCompat / ActivityCompat for the SMS permission (SmsBridge.kt).
     implementation("androidx.core:core-ktx:1.13.1")
+    // Google Play's full-screen update window (AppUpdateBridge.kt).
+    implementation("com.google.android.play:app-update:2.1.0")
 }

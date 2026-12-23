@@ -39,6 +39,7 @@ lib/
     sms/                        Bank SMS: parser, importer (de-dup), SMS ↔ notification matching, sync service,
                                 Android source, Settings UI
     notifications/              Payment app alerts (Android): allowlist, parser, importer, sync, Settings UI
+    app_update/                 Google Play's full-screen update window and the "Update Savvo" gate behind it
     app_usage/                  When payment apps were open (Android usage access): sessions, watcher,
                                 Settings UI; feeds Home's "Did you pay with …?" card
     settings/                   Appearance, budget, about; money_editors.dart (budget and payday pickers)
@@ -139,6 +140,7 @@ tagline): `src/rebrand.html` rendered by `render.sh` (reuses `promo/video/frame.
 | share_plus | System share sheet to save or send an export |
 | path_provider | Temporary folder for export files |
 | drift, drift_flutter (+ drift_dev, build_runner) | On-device SQLite database for payments |
+| com.google.android.play:app-update (Android, Gradle) | Google Play's immediate update window (`AppUpdateBridge.kt`), no Flutter package needed |
 | firebase_core, firebase_analytics | Anonymous usage stats (tab views and a few feature events, no SMS or amounts), off in Settings; skipped when `android/app/google-services.json` is missing |
 | androidx.core (Android) | Permission helpers for the SMS bridge, Notification access check |
 

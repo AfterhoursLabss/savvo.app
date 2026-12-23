@@ -6,6 +6,8 @@ import 'data/app_scope.dart';
 import 'data/category_store.dart';
 import 'data/settings_store.dart';
 import 'data/transaction_store.dart';
+import 'features/app_update/app_update_source.dart';
+import 'features/app_update/update_gate.dart';
 import 'features/app_usage/usage_watch.dart';
 import 'features/intro/intro_overlay.dart';
 import 'features/notifications/notification_sync.dart';
@@ -30,6 +32,7 @@ class SavvoApp extends StatelessWidget {
     required this.notifications,
     required this.usage,
     required this.categories,
+    this.updates,
     this.showIntro = true,
   });
 
@@ -50,6 +53,9 @@ class SavvoApp extends StatelessWidget {
 
   /// Custom categories and learned rules.
   final CategoryStore categories;
+
+  /// Newer versions on Google Play, or null not to look for any.
+  final AppUpdateSource? updates;
 
   /// Whether to play the animated logo at launch.
   final bool showIntro;
@@ -82,7 +88,10 @@ class SavvoApp extends StatelessWidget {
                     builder: (context, child) => DefaultTextStyle(
                       style: CupertinoTheme.of(context).textTheme.textStyle,
                       child: ThemeReveal(
-                        child: IntroOverlay(enabled: showIntro, child: child!),
+                        child: IntroOverlay(
+                          enabled: showIntro,
+                          child: UpdateGate(source: updates, child: child!),
+                        ),
                       ),
                     ),
                     home: const _Root(),
