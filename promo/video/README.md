@@ -14,7 +14,7 @@ soundtrack and sound effects (H.264 + AAC stereo, about -16 LUFS).
 | 21.5–27 s | Savvo noticed | The Heads up, Nice and Tip tiles from the app. |
 | 27–31 s | Export | Excel and PDF reports. "For taxes, or splitting rent with roommates." |
 | 31–34 s | Teaser | "One more thing." A locked, blurred card. "Coming soon." |
-| 34–40 s | End card | Logo, tagline, github.com/oxvishall/savvo.app, "Star it on GitHub". |
+| 34–40 s | End card | Logo, tagline, github.com/AfterhoursLabss/savvo.app, "Star it on GitHub". |
 
 ## Sound
 
