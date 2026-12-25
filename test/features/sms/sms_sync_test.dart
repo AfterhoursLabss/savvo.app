@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/app.dart';
+import 'package:savvo/features/activity/activity_screen.dart';
 import 'package:savvo/features/settings/settings_screen.dart';
 import 'package:savvo/features/sms/sms_importer.dart';
 
@@ -115,5 +116,46 @@ void main() {
     expect(stores.settings.smsEnabled, isTrue);
     expect(stores.store.transactions.length, 1);
     expect(find.text('Added 1 payment from 1 bank'), findsOneWidget);
+  });
+
+  testWidgets('a deleted payment stays deleted on the next scan', (
+    tester,
+  ) async {
+    final stores = await makeStores(prefs: {'sms_enabled': true});
+    final arrived = DateTime.now().subtract(const Duration(hours: 1));
+    stores.smsSource.grantInSettings();
+    late BuildContext context;
+    await tester.pumpWidget(
+      wrapApp(
+        stores,
+        Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    // Logged live; the inbox copy has a slightly different time.
+    await SmsImporter(stores.store).import([hdfc(arrived)]);
+    stores.smsSource.inbox.add(hdfc(arrived.add(const Duration(seconds: 4))));
+
+    final t = stores.store.transactions.single;
+    deleteWithUndo(context, t);
+    await tester.pumpAndSettle();
+    await stores.sms.syncNow();
+    expect(stores.store.transactions, isEmpty);
+
+    // A new payment to the same shop is still logged.
+    stores.smsSource.inbox.add(hdfc(DateTime.now(), ref: '629100005555'));
+    await stores.sms.syncNow();
+    expect(stores.store.transactions, hasLength(1));
+
+    // Undo brings the first one back, for good.
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(stores.store.transactions, hasLength(2));
+    expect(stores.settings.deletedSms, isEmpty);
+    await tester.pumpAndSettle();
   });
 }

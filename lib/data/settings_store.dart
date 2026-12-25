@@ -86,6 +86,7 @@ class SettingsStore extends ChangeNotifier {
   static const _dismissedGapsKey = 'dismissed_balance_gaps';
   static const _permissionPromptKey = 'permission_prompt_ms';
   static const _dismissedVisitsKey = 'dismissed_app_visits';
+  static const _deletedSmsKey = 'deleted_sms';
 
   /// Budget used until the user sets one: ₹30,000.
   static const defaultBudgetPaise = 3000000;
@@ -342,6 +343,31 @@ class SettingsStore extends ChangeNotifier {
         if (!drop.contains(d)) d,
     ]);
     notifyListeners();
+  }
+
+  /// Bank SMS payments the user deleted, as keys from `deletedSmsKey` (a
+  /// hash and a time, never the text), so the next scan leaves them out.
+  Set<String> get deletedSms =>
+      (_prefs.getStringList(_deletedSmsKey) ?? const []).toSet();
+
+  /// Remembers a deleted bank SMS payment. Keeps the newest 200 keys, far
+  /// more than the day of overlap between scans needs.
+  Future<void> rememberDeletedSms(String key) async {
+    final list = [
+      ...?_prefs.getStringList(_deletedSmsKey),
+      if (!deletedSms.contains(key)) key,
+    ];
+    final kept = list.length > 200 ? list.sublist(list.length - 200) : list;
+    await _prefs.setStringList(_deletedSmsKey, kept);
+  }
+
+  /// Forgets a deleted payment that was put back (Undo).
+  Future<void> forgetDeletedSms(String key) async {
+    final list = _prefs.getStringList(_deletedSmsKey) ?? const [];
+    await _prefs.setStringList(_deletedSmsKey, [
+      for (final d in list)
+        if (d != key) d,
+    ]);
   }
 
   /// Day the user's money month starts (their salary day), 1–28. 1 means

@@ -8,8 +8,10 @@ import '../../data/app_scope.dart';
 import '../../data/category_store.dart';
 import '../../data/models/category.dart';
 import '../../data/models/transaction.dart';
+import '../../data/settings_store.dart';
 import '../../widgets/category_picker.dart';
 import '../categories/apply_category.dart';
+import '../sms/sms_importer.dart' show deletedSmsKey;
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/flow_arrow.dart';
 import '../../widgets/sliver_bottom_inset.dart';
@@ -201,9 +203,13 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 }
 
-/// Deletes [t] and shows a toast with Undo.
+/// Deletes [t] and shows a toast with Undo. A bank SMS payment is
+/// remembered as deleted, so the next SMS scan doesn't bring it back.
 void deleteWithUndo(BuildContext context, Transaction t) {
   final store = AppScope.read(context);
+  final settings = SettingsScope.read(context);
+  final smsKey = deletedSmsKey(t);
+  if (smsKey != null) settings.rememberDeletedSms(smsKey);
   HapticFeedback.mediumImpact();
   store.delete(t.id);
   showToast(
@@ -211,7 +217,10 @@ void deleteWithUndo(BuildContext context, Transaction t) {
     'Deleted ${formatRupees(t.amountPaise)} · ${t.payee}',
     icon: CupertinoIcons.trash_fill,
     actionLabel: 'Undo',
-    onAction: () => store.restore(t),
+    onAction: () {
+      if (smsKey != null) settings.forgetDeletedSms(smsKey);
+      store.restore(t);
+    },
   );
 }
 

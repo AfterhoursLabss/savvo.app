@@ -59,6 +59,7 @@ class SmsImportResult {
 ///
 /// A payment is skipped when:
 /// - this exact SMS was imported before (same [SmsMessage.stableId]);
+/// - the user deleted it before (see [isDeletedSms]);
 /// - the same text arrived again (banks and phones sometimes deliver one
 ///   SMS twice): within [duplicateWindow] when the text carries a reference,
 ///   balance or time (so it can't be a second payment), else 10 minutes;
@@ -78,11 +79,15 @@ class SmsImportResult {
 /// transfer, reversal) are both kept but left out of totals; see
 /// [findOwnTransfers].
 class SmsImporter {
-  /// Creates an importer that saves into [store].
-  SmsImporter(this.store);
+  /// Creates an importer that saves into [store], leaving out payments the
+  /// user deleted ([deleted] gives their [deletedSmsKey]s).
+  SmsImporter(this.store, {this.deleted});
 
   /// Where payments are saved.
   final TransactionStore store;
+
+  /// Keys of payments the user deleted, read on every import.
+  final Set<String> Function()? deleted;
 
   static const _window = Duration(minutes: 3);
 
@@ -109,6 +114,7 @@ class SmsImporter {
     final merged = <Transaction>[];
     final replacedNotifications = <String>{};
     final banks = <String, int>{};
+    final deletedKeys = deleted?.call() ?? const <String>{};
     var duplicates = 0;
     var ignored = 0;
 
@@ -164,7 +170,7 @@ class SmsImporter {
         account: parsed.account,
         balancePaise: parsed.balancePaise,
       );
-      if (knownIds.contains(t.id)) {
+      if (knownIds.contains(t.id) || isDeletedSms(t, deletedKeys)) {
         duplicates++;
         continue;
       }
@@ -278,6 +284,26 @@ Duration duplicateWindowFor(Transaction t) {
         r'\b(bal|balance)\b|\d{1,2}:\d{2}|\b(ref|rrn|utr|upi)\w*\W{0,3}\d{6,}',
       ).hasMatch(text);
   return unique ? SmsImporter.duplicateWindow : const Duration(minutes: 10);
+}
+
+/// What Savvo remembers about a bank SMS payment the user deleted: a hash of
+/// its text and when it was, or null when [t] didn't come from an SMS.
+String? deletedSmsKey(Transaction t) => t.rawSms == null
+    ? null
+    : '${fnv1aHex(smsTextKey(t.rawSms!))}|${t.date.millisecondsSinceEpoch}';
+
+/// True when [t] is a payment the user deleted before ([keys] from
+/// [deletedSmsKey]). Compared like a duplicate, not by id: the same SMS has a
+/// slightly different time when it arrives and when it's read from the inbox.
+bool isDeletedSms(Transaction t, Set<String> keys) {
+  if (keys.isEmpty || t.rawSms == null) return false;
+  final hash = fnv1aHex(smsTextKey(t.rawSms!));
+  return keys.any((key) {
+    final [text, millis] = key.split('|');
+    final date = DateTime.fromMillisecondsSinceEpoch(int.parse(millis));
+    return text == hash &&
+        date.difference(t.date).abs() <= duplicateWindowFor(t);
+  });
 }
 
 /// The SMS text with case and spacing evened out, for spotting the same

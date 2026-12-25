@@ -37,7 +37,7 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
   final SmsSource source;
 
   final DateTime Function() _clock;
-  late final _importer = SmsImporter(store);
+  late final _importer = SmsImporter(store, deleted: () => settings.deletedSms);
   StreamSubscription<SmsMessage>? _live;
   bool _busy = false;
   bool _permitted = false;
