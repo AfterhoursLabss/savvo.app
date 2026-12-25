@@ -133,7 +133,8 @@ the user only taps if something is wrong.
 | Activity | Transaction detail | Amount, payee with direction arrow, category, note, where it came from (bank SMS, app alert or both), original SMS and alert text | Inset grouped list, context menu |
 | Insights | Reports | Week / Month / Year spend by category, AI summary in two sentences | Segmented control, bar chart |
 | Insights | Ask | "How much on food in November?" with the answer and matching payments | Chat-style sheet, suggested questions |
-| Settings | Settings | Monthly income, month starts on (salary day), budgets, payment app alerts (Notification access), money you send (Usage access), categories, banks detected, iPhone Shortcut setup, export to Excel/PDF, privacy, backup | Inset grouped list, switches |
+| Settings | Settings | Monthly income, month starts on (salary day), budgets, permissions, categories, banks detected, scan bank SMS, notifications (saved payments, evening reminder), iPhone Shortcut setup, usage stats, export to Excel/PDF, backup | Inset grouped list, switches |
+| (from Settings) | Permissions | Every permission in one place (bank SMS, payment app alerts, money you send, notifications): what it's for, on or off, and where to change it. Settings shows only "3 of 4 on", so explanations stay off the main list | Inset grouped list, privacy note |
 | (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional); the budget is an XP unlock (suggested at 70% of income when opened) | Page dots, one big button per screen |
 | (first run) | Product tour | Gamified spotlight tour over Home and the tab bar (+20 XP a step, "Sharp Eye" badge), then a "Getting started" quests card on Home (Level 2 / "Money Master" badge). Replay from Settings → Help | Dim overlay with spotlight, XP bar, confetti once |
 
@@ -304,7 +305,7 @@ iCloud backup) are turned off for Savvo, so payments never leave the phone silen
 **Play Store note:** Google only allows SMS access for certain uses and asks apps to fill in a Permissions
 Declaration Form. Check the current rules for SMS-based money management before publishing, and keep a manual
 mode so the app still works if SMS access is declined. Notification access (payment app alerts) also needs a
-clear in-app explanation (the onboarding step and Settings dialog) that matches the core purpose, expense
+clear in-app explanation (the onboarding step and the dialog on the Permissions page) that matches the core purpose, expense
 tracking, and must be listed in the privacy policy: which apps are read (the full list above), that only payment alerts are kept,
 and that nothing leaves the phone. Usage access (`PACKAGE_USAGE_STATS`) needs the same: only when allowlisted
 payment apps were open is read, to ask about payments, never what was on screen, and nothing leaves the phone.

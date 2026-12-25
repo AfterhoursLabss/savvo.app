@@ -41,7 +41,8 @@ lib/
     notifications/              Payment app alerts (Android): allowlist, parser, importer, sync, Settings UI
     reminders/                  Savvo's own notifications: wording, evening rule, Reminders service, tap routing, Settings
                                 UI, Android notifier and the background task (background.dart)
-    permissions/                Sheet explaining what's still off (SMS, alerts, usage access), at most once a day
+    permissions/                Permissions page (opened from Settings) and the sheet explaining what's still off, at
+                                most once a day; both take their copy from TrackingAccess
     app_update/                 Google Play's full-screen update window and the "Update Savvo" gate behind it
     app_usage/                  When payment apps were open (Android usage access): sessions, watcher,
                                 Settings UI; feeds Home's "Did you pay with …?" card
