@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 import '../../core/theme/theme.dart';
 import '../../data/app_scope.dart';
+import '../../widgets/section_note.dart';
 
 /// Opens the list of banks payments were logged from.
 void openBanksScreen(BuildContext context) {
@@ -40,7 +41,7 @@ class BanksScreen extends StatelessWidget {
             : ListView(
                 children: [
                   CupertinoListSection.insetGrouped(
-                    footer: const Text(
+                    footer: const SectionNote(
                       'Banks are recognised from their SMS sender ID.',
                     ),
                     children: [

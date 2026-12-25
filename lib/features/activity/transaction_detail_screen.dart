@@ -12,6 +12,7 @@ import '../../widgets/flow_arrow.dart';
 import '../../widgets/transaction_row.dart' show categoryHeroTag;
 import 'activity_screen.dart' show deleteWithUndo;
 import '../../widgets/savvo_button.dart';
+import '../../widgets/section_note.dart';
 
 /// Opens the detail screen for the transaction with [id] on the current
 /// tab's navigation stack.
@@ -194,7 +195,7 @@ class TransactionDetailScreen extends StatelessWidget {
             if (t.rawSms != null)
               CupertinoListSection.insetGrouped(
                 header: const Text('Original SMS'),
-                footer: const Text('Stays on this phone.'),
+                footer: const SectionNote('Stays on this phone.'),
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(SavvoSpacing.md),
@@ -208,7 +209,7 @@ class TransactionDetailScreen extends StatelessWidget {
             if (t.rawNotification != null)
               CupertinoListSection.insetGrouped(
                 header: Text('${t.app ?? 'Payment app'} notification'),
-                footer: const Text('Stays on this phone.'),
+                footer: const SectionNote('Stays on this phone.'),
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(SavvoSpacing.md),

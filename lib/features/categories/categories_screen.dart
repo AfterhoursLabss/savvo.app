@@ -4,6 +4,7 @@ import '../../core/theme/theme.dart';
 import '../../data/category_store.dart';
 import '../../data/models/category.dart';
 import '../../widgets/category_tile.dart';
+import '../../widgets/section_note.dart';
 import 'category_editor.dart';
 import '../unlocks/unlock_flow.dart';
 import '../unlocks/unlocks.dart';
@@ -51,7 +52,7 @@ class CategoriesScreen extends StatelessWidget {
           children: [
             CupertinoListSection.insetGrouped(
               header: const Text('Your categories'),
-              footer: const Text(
+              footer: const SectionNote(
                 'Payments are filed here automatically when the payee matches '
                 'words in the description.',
               ),
