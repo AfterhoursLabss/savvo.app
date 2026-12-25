@@ -9,7 +9,7 @@ import '../../helpers.dart';
 void main() {
   testWidgets('Settings opens Export; ranges show live counts', (tester) async {
     tester.view
-      ..physicalSize = const Size(1170, 6000)
+      ..physicalSize = const Size(1170, 7500)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final stores = await makeStores(

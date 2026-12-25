@@ -41,6 +41,10 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
   int _waiting = 0;
   List<DateTime>? _evenings;
 
+  /// Which one the user was turning on when they left for system settings:
+  /// true for the evening reminder, false for the confirmation.
+  bool? _allowingEvenings;
+
   /// Whether this phone can show them.
   bool get isSupported => notifier.isSupported;
 
@@ -72,6 +76,11 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
     if (!isSupported) return;
     var allowed = false;
     await _quietly(() async => allowed = await notifier.isAllowed());
+    final wanted = _allowingEvenings;
+    if (allowed && wanted != null) {
+      _allowingEvenings = null;
+      await _keepOnly(evenings: wanted);
+    }
     if (allowed != _allowed) {
       _allowed = allowed;
       notifyListeners();
@@ -111,9 +120,21 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
   /// the other one stays off instead of switching on by itself.
   Future<bool> _allowOnly({required bool evenings}) async {
     if (!await askPermission()) return false;
+    await _keepOnly(evenings: evenings);
+    return true;
+  }
+
+  Future<void> _keepOnly({required bool evenings}) async {
     await settings.setConfirmSaved(on: !evenings);
     await settings.setEveningReminder(on: evenings);
-    return true;
+  }
+
+  /// Sends the user to Android's settings to allow notifications (needed once
+  /// Android stops showing the prompt). When they come back with it allowed,
+  /// the one they were turning on is on.
+  Future<void> openSettingsFor({required bool evenings}) async {
+    _allowingEvenings = evenings;
+    await _quietly(notifier.openSettings);
   }
 
   /// Payments were just saved from bank SMS while Savvo is running: confirm

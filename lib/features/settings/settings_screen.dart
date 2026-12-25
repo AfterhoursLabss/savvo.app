@@ -18,6 +18,7 @@ import '../../widgets/savvo_wordmark.dart';
 import '../categories/categories_screen.dart';
 import '../export/export_screen.dart';
 import '../notifications/notification_settings_section.dart';
+import '../reminders/reminder_settings_section.dart';
 import '../sms/sms_settings_section.dart';
 import '../../widgets/sliver_bottom_inset.dart';
 import '../unlocks/unlock_flow.dart';
@@ -104,6 +105,7 @@ class SettingsScreen extends StatelessWidget {
               const SmsSettingsSection(),
               const NotificationSettingsSection(),
               const UsageSettingsSection(),
+              const ReminderSettingsSection(),
               CupertinoListSection.insetGrouped(
                 header: const Text('Payments'),
                 children: [
