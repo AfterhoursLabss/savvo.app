@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -11,11 +13,14 @@ import '../features/activity/transaction_detail_screen.dart';
 import '../features/permissions/permissions_sheet.dart';
 import '../features/quick_add/quick_add_launches.dart';
 import '../features/quick_add/quick_add_sheet.dart';
+import '../features/reminders/reminder_taps.dart';
+import '../features/review/review_sheet.dart';
 import '../data/models/category.dart';
 import '../data/models/transaction.dart';
 import '../features/notifications/notification_sync.dart';
 import '../features/sms/sms_sync.dart';
 import '../widgets/toast.dart';
+import '../data/app_scope.dart';
 import '../data/settings_store.dart';
 import '../features/tour/progress.dart';
 import '../features/tour/tour_keys.dart';
@@ -110,6 +115,8 @@ class _AppShellState extends State<AppShell>
     );
     // Opened from the home screen widget: straight into Quick add.
     QuickAddLaunches.listen(_openFromWidget);
+    // Opened from one of Savvo's notifications: straight to what it's about.
+    ReminderTaps.listen(_openFromReminder);
     ShellTabs.requests.addListener(_onTabRequest);
     WidgetsBinding.instance
       ..addObserver(this)
@@ -127,6 +134,7 @@ class _AppShellState extends State<AppShell>
   /// tour or anything the user has open.
   Future<void> _explainPermissions() async {
     if (!mounted || _explaining) return;
+    if (_followingReminder) return;
     if (!SettingsScope.read(context).tourDone) return;
     if (ModalRoute.of(context)?.isCurrent != true) return;
     _explaining = true;
@@ -174,9 +182,50 @@ class _AppShellState extends State<AppShell>
       ..scheduleFrame();
   }
 
+  /// True while a tapped notification is being opened, so nothing else
+  /// opens over it.
+  bool _followingReminder = false;
+
+  void _openFromReminder(ReminderTap tap) {
+    _followingReminder = true;
+    // May come from initState (the tap that opened Savvo): after a frame.
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) async {
+        await _followReminder(tap);
+        _followingReminder = false;
+      })
+      ..scheduleFrame();
+  }
+
+  Future<void> _followReminder(ReminderTap tap) async {
+    if (!mounted) return;
+    final store = AppScope.read(context);
+    switch (tap) {
+      case OpenPaymentList():
+        _select(ShellTabs.activity);
+      case OpenPayment(:final id):
+        // The background task may have saved it while Savvo was in memory.
+        if (store.byId(id) == null) await store.load();
+        if (!mounted) return;
+        _select(ShellTabs.activity);
+        await WidgetsBinding.instance.endOfFrame; // the tab may be new
+        final nav = _navigatorKeys[ShellTabs.activity].currentState;
+        // Deleted since: the list is the best place to land.
+        if (nav == null || !nav.mounted || store.byId(id) == null) return;
+        openTransactionDetail(nav.context, id);
+      case AddSmallPayments():
+        unawaited(
+          store.needsReviewCount > 0
+              ? showReviewSheet(context)
+              : showQuickAddSheet(context),
+        );
+    }
+  }
+
   @override
   void dispose() {
     QuickAddLaunches.stop(_openFromWidget);
+    ReminderTaps.stop(_openFromReminder);
     WidgetsBinding.instance.removeObserver(this);
     ShellTabs.requests.removeListener(_onTabRequest);
     _switch.dispose();

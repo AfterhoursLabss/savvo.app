@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 /// Lets code outside the tab shell ask it to show a tab (e.g. an unlock's
 /// "Try it" opening Insights).
 abstract final class ShellTabs {
+  /// Index of the Activity tab.
+  static const activity = 1;
+
   /// Index of the Insights tab.
   static const insights = 2;
 

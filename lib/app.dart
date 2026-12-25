@@ -12,6 +12,7 @@ import 'features/app_usage/usage_watch.dart';
 import 'features/intro/intro_overlay.dart';
 import 'features/notifications/notification_sync.dart';
 import 'features/onboarding/onboarding_screen.dart';
+import 'features/reminders/reminders.dart';
 import 'features/sms/sms_sync.dart';
 import 'shell/app_shell.dart';
 import 'widgets/theme_reveal.dart';
@@ -31,6 +32,7 @@ class SavvoApp extends StatelessWidget {
     required this.sms,
     required this.notifications,
     required this.usage,
+    required this.reminders,
     required this.categories,
     this.updates,
     this.showIntro = true,
@@ -50,6 +52,9 @@ class SavvoApp extends StatelessWidget {
 
   /// When payment apps were open (Android).
   final UsageWatch usage;
+
+  /// Savvo's own notifications (Android).
+  final Reminders reminders;
 
   /// Custom categories and learned rules.
   final CategoryStore categories;
@@ -74,27 +79,30 @@ class SavvoApp extends StatelessWidget {
               sync: notifications,
               child: UsageScope(
                 watch: usage,
-                child: ListenableBuilder(
-                  listenable: settings,
-                  builder: (context, _) => CupertinoApp(
-                    title: AppStrings.appName,
-                    debugShowCheckedModeBanner: false,
-                    theme: buildSavvoTheme(
-                      brightness: settings.themeMode.brightness,
-                      fontFamily: settings.font.family,
-                    ),
-                    // DefaultTextStyle makes text outside pages (intro, toasts) use
-                    // the chosen font too.
-                    builder: (context, child) => DefaultTextStyle(
-                      style: CupertinoTheme.of(context).textTheme.textStyle,
-                      child: ThemeReveal(
-                        child: IntroOverlay(
-                          enabled: showIntro,
-                          child: UpdateGate(source: updates, child: child!),
+                child: ReminderScope(
+                  reminders: reminders,
+                  child: ListenableBuilder(
+                    listenable: settings,
+                    builder: (context, _) => CupertinoApp(
+                      title: AppStrings.appName,
+                      debugShowCheckedModeBanner: false,
+                      theme: buildSavvoTheme(
+                        brightness: settings.themeMode.brightness,
+                        fontFamily: settings.font.family,
+                      ),
+                      // DefaultTextStyle makes text outside pages (intro, toasts) use
+                      // the chosen font too.
+                      builder: (context, child) => DefaultTextStyle(
+                        style: CupertinoTheme.of(context).textTheme.textStyle,
+                        child: ThemeReveal(
+                          child: IntroOverlay(
+                            enabled: showIntro,
+                            child: UpdateGate(source: updates, child: child!),
+                          ),
                         ),
                       ),
+                      home: const _Root(),
                     ),
-                    home: const _Root(),
                   ),
                 ),
               ),

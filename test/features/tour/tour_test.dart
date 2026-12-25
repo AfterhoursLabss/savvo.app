@@ -38,6 +38,7 @@ void main() {
         sms: stores.sms,
         notifications: stores.notifications,
         usage: stores.usage,
+        reminders: stores.reminders,
         categories: stores.categories,
         showIntro: false,
       ),

@@ -42,7 +42,7 @@ void main() {
     ]);
     await tester.pumpWidget(wrapApp(stores, const SettingsScreen()));
 
-    await tester.tap(find.byType(CupertinoSwitch));
+    await tester.tap(find.byType(CupertinoSwitch).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Allow'));
     await tester.pumpAndSettle();
@@ -70,6 +70,7 @@ void main() {
         sms: stores.sms,
         notifications: stores.notifications,
         usage: stores.usage,
+        reminders: stores.reminders,
         categories: stores.categories,
         showIntro: false,
       ),
@@ -96,7 +97,7 @@ void main() {
     stores.smsSource.grant = false;
     await tester.pumpWidget(wrapApp(stores, const SettingsScreen()));
 
-    await tester.tap(find.byType(CupertinoSwitch));
+    await tester.tap(find.byType(CupertinoSwitch).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Allow'));
     await tester.pumpAndSettle();

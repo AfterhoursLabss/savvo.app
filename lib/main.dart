@@ -19,6 +19,8 @@ import 'features/app_usage/usage_watch.dart';
 import 'features/notifications/notification_source.dart';
 import 'features/quick_add/quick_add_launches.dart';
 import 'features/notifications/notification_sync.dart';
+import 'features/reminders/local_notifier.dart';
+import 'features/reminders/reminders.dart';
 import 'features/sms/payment_match.dart';
 import 'features/notifications/notification_repair.dart';
 import 'features/sms/sms_repair.dart';
@@ -68,6 +70,16 @@ Future<void> main() async {
   final usage = UsageWatch(source: PlatformUsageSource());
   unawaited(usage.start());
 
+  // Savvo's own notifications: quiet "saved" notes and an evening reminder.
+  final reminders = Reminders(
+    store: store,
+    settings: settings,
+    notifier: const NoNotifier(),
+    timer: const NoConfirmationTimer(),
+  );
+  sms.onSaved = reminders.paymentsSaved;
+  unawaited(reminders.start());
+
   // Home screen widget taps, kept until the tab shell can open Quick add.
   unawaited(QuickAddLaunches.start());
 
@@ -78,6 +90,7 @@ Future<void> main() async {
       sms: sms,
       notifications: notifications,
       usage: usage,
+      reminders: reminders,
       categories: categories,
       updates: PlatformAppUpdateSource(),
     ),
