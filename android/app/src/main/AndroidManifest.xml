@@ -70,6 +70,16 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+        <!-- Bank SMS while Savvo is closed: only starts the two-minute wait before the "saved" note. The message isn't
+             stored. Exported because the phone's SMS service sends it; BROADCAST_SMS means nothing else can. -->
+        <receiver
+            android:name=".BankSmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
         <!-- Evening reminder: shows it, and schedules it again after a restart or an update. -->
         <receiver
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"

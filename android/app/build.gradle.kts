@@ -82,4 +82,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     // Google Play's full-screen update window (AppUpdateBridge.kt).
     implementation("com.google.android.play:app-update:2.1.0")
+    // Starts the "saved" wait when an SMS comes in while Savvo is closed (BankSmsReceiver.kt). Keep the version
+    // the workmanager plugin uses.
+    implementation("androidx.work:work-runtime:2.11.2")
 }
