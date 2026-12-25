@@ -24,6 +24,7 @@ void main() {
         sms: stores.sms,
         notifications: stores.notifications,
         usage: stores.usage,
+        reminders: stores.reminders,
         categories: stores.categories,
         showIntro: false,
       ),
@@ -63,6 +64,15 @@ void main() {
       await tester.tap(find.text('Allow usage access'));
       await tester.pumpAndSettle();
       expect(stores.usageSource.settingsOpened, 1);
+
+      // Savvo's own notifications: explained first, then asked once.
+      expect(find.text('A quiet note, now and then'), findsOneWidget);
+      expect(stores.notifier.asked, 0);
+      await tester.tap(find.text('Allow notifications'));
+      await tester.pumpAndSettle();
+      expect(stores.notifier.asked, 1);
+      expect(stores.reminders.confirmsSaved, isTrue);
+      expect(stores.reminders.remindsEvenings, isTrue);
 
       expect(find.text('Skip for now'), findsOneWidget);
       await tester.enterText(find.byType(CupertinoTextField), '50000');

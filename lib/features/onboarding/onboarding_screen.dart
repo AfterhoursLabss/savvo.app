@@ -12,13 +12,15 @@ import '../../widgets/savvo_mark.dart';
 import '../../widgets/savvo_wordmark.dart';
 import '../app_usage/usage_watch.dart';
 import '../notifications/notification_sync.dart';
+import '../reminders/reminders.dart';
 import '../sms/sms_sync.dart';
 
 /// First-run welcome, short steps with one big button each:
 /// 1. what Savvo does; 2. privacy, and turning on bank SMS (Android);
 /// 3. (Android) payment app alerts, for small payments banks don't text
 /// about; 4. (Android) usage access, to ask about money sent with apps
-/// that send no alert for it; 5. monthly income (optional). A monthly
+/// that send no alert for it; 5. (Android) Savvo's own quiet notifications;
+/// 6. monthly income (optional). A monthly
 /// budget is an XP unlock (60 XP, reached during the tour), so it isn't
 /// asked here.
 ///
@@ -33,7 +35,7 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-enum _StepId { welcome, privacy, alerts, usage, income }
+enum _StepId { welcome, privacy, alerts, usage, reminders, income }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   late final _flow = [
@@ -41,6 +43,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _StepId.privacy,
     if (NotificationScope.read(context).isSupported) _StepId.alerts,
     if (UsageScope.read(context).isSupported) _StepId.usage,
+    if (ReminderScope.read(context).isSupported) _StepId.reminders,
     _StepId.income,
   ];
   int get _steps => _flow.length;
@@ -100,6 +103,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _allowUsage() async {
     // Access is picked up when the user comes back (UsageWatch).
     await UsageScope.read(context).openAccessSettings();
+    if (mounted) _next();
+  }
+
+  Future<void> _allowReminders() async {
+    await ReminderScope.read(context).askPermission();
     if (mounted) _next();
   }
 
@@ -198,6 +206,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ],
                 ),
+                _StepId.reminders => Column(
+                  children: [
+                    SavvoButton(
+                      label: 'Allow notifications',
+                      onPressed: _allowReminders,
+                    ),
+                    CupertinoButton(
+                      onPressed: _next,
+                      child: const Text('Not now'),
+                    ),
+                  ],
+                ),
                 _StepId.income => SavvoButton(
                   label: _incomeRupees > 0
                       ? 'Start using Savvo'
@@ -285,6 +305,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         (
           CupertinoIcons.slider_horizontal_3,
           'Turn Savvo on in the next screen, off any time',
+        ),
+      ],
+    ),
+    _StepId.reminders => const _Step(
+      hero: _IconHero(CupertinoIcons.moon_fill),
+      title: 'A quiet note, now and then',
+      body:
+          'Savvo can confirm what it saved, and ask once in the evening about '
+          'small payments.',
+      points: [
+        (
+          CupertinoIcons.checkmark_circle_fill,
+          'A couple of minutes after you pay, never the same second',
+        ),
+        (
+          CupertinoIcons.moon_fill,
+          "9 pm, only if you haven't added anything that day",
+        ),
+        (
+          CupertinoIcons.slider_horizontal_3,
+          'Change the time or turn either off in Settings',
         ),
       ],
     ),
