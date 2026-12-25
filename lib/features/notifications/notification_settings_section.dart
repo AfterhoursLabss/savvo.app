@@ -28,11 +28,9 @@ class NotificationSettingsSection extends StatelessWidget {
           padding: const EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
             'Banks skip SMS for small UPI payments. Savvo can log them from '
-            'UPI and bank app alerts (Google Pay, PhonePe, Paytm…) instead. '
-            'Only these apps are read, on this phone: '
-            '${paymentAppNames()}. Nothing is uploaded.\n\n'
-            'Turn Savvo on in the next screen. If Android says it\'s a '
-            'restricted setting, allow it from Savvo\'s App info (⋮ menu).',
+            "these apps' alerts instead: ${paymentAppNames()}.\n\n"
+            'No other app is read, and nothing is uploaded. Turn Savvo on in '
+            'the next screen.',
             textAlign: TextAlign.left,
           ),
         ),
