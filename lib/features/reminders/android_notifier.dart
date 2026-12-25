@@ -30,12 +30,16 @@ class AndroidNotifier implements LocalNotifier {
 
   // Channel ids are stored by Android with the user's choices: never change
   // one. Names and descriptions can change.
+  //
+  // Each kind is its own group: Android bundles an app's ungrouped notes, and
+  // tapping the bundle opens Home instead of the payment or Quick add.
   static const _saved = NotificationDetails(
     android: AndroidNotificationDetails(
       'saved_payments',
       'Saved payments',
       channelDescription:
           'A quiet note a couple of minutes after a payment is saved.',
+      groupKey: 'saved_payments',
       icon: _icon,
       color: SavvoColors.deepMint,
       importance: Importance.low, // no sound: it's only good to know
@@ -49,6 +53,7 @@ class AndroidNotifier implements LocalNotifier {
       'daily_reminder',
       'Daily reminder',
       channelDescription: 'One evening question about small payments.',
+      groupKey: 'daily_reminder',
       icon: _icon,
       color: SavvoColors.deepMint,
     ),
