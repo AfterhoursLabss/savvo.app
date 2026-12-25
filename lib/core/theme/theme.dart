@@ -22,10 +22,15 @@ CupertinoThemeData buildSavvoTheme({
   Brightness? brightness,
   String? fontFamily,
 }) {
-  const base = CupertinoTextThemeData(
+  final base = CupertinoTextThemeData(
     primaryColor: SavvoColors.deepMint,
     textStyle: SavvoText.body,
-    navLargeTitleTextStyle: SavvoText.largeTitle,
+    // Cupertino's own bar styles don't inherit, and the large title morphs
+    // into one of them (the back label) when a page opens.
+    navLargeTitleTextStyle: SavvoText.largeTitle.copyWith(
+      inherit: false,
+      decoration: TextDecoration.none,
+    ),
   );
   TextStyle f(TextStyle s) =>
       fontFamily == null ? s : s.copyWith(fontFamily: fontFamily);

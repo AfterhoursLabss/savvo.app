@@ -19,4 +19,15 @@ void main() {
     final t = buildSavvoTheme().textTheme;
     expect(t.textStyle.fontFamily, isNot('Poppins'));
   });
+
+  test('bar titles can morph into each other when a page opens', () {
+    for (final font in [null, savvoFontFamily]) {
+      final t = buildSavvoTheme(fontFamily: font).textTheme;
+      expect(
+        t.navLargeTitleTextStyle.inherit,
+        t.navActionTextStyle.inherit,
+        reason: '$font',
+      );
+    }
+  });
 }
