@@ -83,6 +83,9 @@ flutter run
   and core logging, privacy controls and accuracy features are never locked.
 - Tour targets are marked with `TourKeys` (lib/features/tour/tour_keys.dart). If you move or remove a
   spotlighted widget, keep its key on it or update `defaultTourSteps`.
+- Savvo's own notifications go through `Reminders` (lib/features/reminders): one channel per kind, never instant, never
+  retried, no exact alarms, no push service. Permission is asked only in onboarding or when the user turns one on.
+  Copy says "saved", never "detected", "tracked" or "we saw". Channel ids never change.
 - New Home nudges go in `NudgeEngine` with a test; rules must skip themselves when data is too thin to
   say something true, and the copy stays friendly (no scolding).
 
@@ -126,6 +129,8 @@ flutter run
 - Never log raw SMS or amounts to the console in release builds.
 - SMS: only business senders (IDs containing letters) may be read; never read or store personal SMS.
   New parser rules need a test with a made-up example of that bank's format first.
+- Bank SMS while Savvo is closed: `BankSmsReceiver.kt` only starts the two-minute wait. It never stores, logs or passes
+  on a message; the background task reads the inbox itself, with the same business-sender rule.
 - Notifications: only apps in `paymentApps` / `PAYMENT_APPS` (keep both lists in sync) are read, and only
   alerts mentioning an amount are queued; never add chat or social apps. Alerts that aren't payments are
   dropped, never stored. New formats need a made-up test in `notification_parser_test.dart` first.

@@ -39,6 +39,8 @@ lib/
     sms/                        Bank SMS: parser, importer (de-dup), SMS ↔ notification matching, sync service,
                                 Android source, Settings UI
     notifications/              Payment app alerts (Android): allowlist, parser, importer, sync, Settings UI
+    reminders/                  Savvo's own notifications: wording, evening rule, Reminders service, tap routing, Settings
+                                UI, Android notifier and the background task (background.dart)
     permissions/                Sheet explaining what's still off (SMS, alerts, usage access), at most once a day
     app_update/                 Google Play's full-screen update window and the "Update Savvo" gate behind it
     app_usage/                  When payment apps were open (Android usage access): sessions, watcher,
@@ -48,6 +50,7 @@ lib/
     unlocks/                    XP unlocks: catalogue + milestones, locked sheet, claim flow, celebration
   widgets/                      Shared widgets: rows, tiles, Pressable, AnimatedRupees, FadeSlideIn,
                                 toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal, confetti
+packages/savvo_sms/             Local Android plugin that reads the SMS inbox, so the background task can too
 branding/                       Logo SVGs, HTML sources and rendered cover/poster/store graphics
 tool/                           Scripts (make_icons.sh)
 test/                           Mirrors lib/
@@ -76,6 +79,17 @@ SmsBridge.kt (READ_SMS / RECEIVE_SMS, business senders only)
    → PlatformSmsSource → SmsSync (on enable: 6 months; on launch/resume: since last scan; live while open)
    → SmsImporter (SmsParser + de-dup + own-transfer pairing) → TransactionStore.addAll → SQLite
 ```
+
+The inbox is read by the `savvo_sms` plugin (`packages/`), so the background task can read it too.
+
+**The "saved" note.** `SmsSync.onSaved` (Savvo open) or `BankSmsReceiver.kt` (Savvo closed) starts one WorkManager
+task with a two-minute wait; another SMS replaces it. Then `savvoBackground` (`lib/features/reminders/background.dart`)
+opens its own database connection, scans new SMS, and shows one note for everything saved (`SavedConfirmation`).
+Android may run it a few minutes late. Payments it logged show up when Savvo is next opened
+(`SettingsStore.takeSavedInBackground`).
+
+**The evening reminder.** `Reminders` schedules the next 14 evenings and plans again when payments, settings or the
+permission change, leaving out days that need none (`eveningReminders`). Unopened for two weeks, it goes quiet.
 
 When parser rules improve, bump `_categorizerVersion` in `main.dart`: on upgrade `repairSmsPayments`
 (`lib/features/sms/sms_repair.dart`) re-reads stored SMS (direction, amount, cash names) and the inbox is
@@ -141,6 +155,10 @@ can see what was parsed.
 | drift, drift_flutter (+ drift_dev, build_runner) | On-device SQLite database for payments |
 | com.google.android.play:app-update (Android, Gradle) | Google Play's immediate update window (`AppUpdateBridge.kt`), no Flutter package needed |
 | firebase_core, firebase_analytics | Anonymous usage stats (tab views and a few feature events, no SMS or amounts), off in Settings; skipped when `android/app/google-services.json` is missing |
+| flutter_local_notifications | Shows the "saved" note and schedules the evening reminder, on the phone only |
+| workmanager | Runs the two-minute wait before the "saved" note, also while Savvo is closed |
+| timezone | The date type flutter_local_notifications schedules with; no time zone data is loaded |
+| savvo_sms (`packages/`) | Reads the SMS inbox. A plugin because the background task has its own Flutter engine, where the app's own channels don't exist |
 | androidx.core (Android) | Permission helpers for the SMS bridge, Notification access check |
 
 No state-management package: `ChangeNotifier` + `InheritedNotifier` is enough at this size.
@@ -178,7 +196,7 @@ Build order from the plan:
   - [x] Import with de-duplication (stable id, reference, 3-minute window)
   - [x] Android bridge (permission, inbox read, live receiver; business senders only)
   - [x] Settings: on/off, first import (6 months), scan now, banks detected; live toast
-  - [ ] Log while the app is closed + notification ("₹250 · Swiggy · Food")
+  - [x] Log while the app is closed + a quiet "₹250 saved" note two minutes later
   - [ ] Validate against more real SMS from testers
 - [ ] 3. AI layer
 - [ ] 4. Insights

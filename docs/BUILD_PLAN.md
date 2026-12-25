@@ -43,7 +43,7 @@ platform where the app can read SMS.
 | SMS (iPhone) | Shortcuts automation + an App Intent in the app | The only way to get SMS text into an iPhone app |
 | AI | A hosted LLM API (Claude or Gemini) + on-device speech-to-text | Parsing fallback, categories, quick add, questions |
 | Backup (optional) | Firebase Auth + Firestore, or iCloud / Google Drive | Only if the user turns it on |
-| Notifications | Local notifications | "₹250 · Swiggy · Food" after each payment |
+| Notifications | Local notifications | "₹250 saved" two minutes after a payment (one note for several), and an evening question about small payments. On the phone only: no push service, no server |
 
 **Cupertino components you will use most**
 
@@ -85,7 +85,8 @@ the user only taps if something is wrong.
 3. Quick rules pull out amount, payee, date and debit/credit. If the rules fail, the AI parser handles it
    (account numbers masked first).
 4. The app assigns a category from the payee name, using the user's past corrections.
-5. A quiet notification: "₹250 · Swiggy · Food. Tap to change."
+5. Two minutes later, a quiet notification: "₹250 saved", "Swiggy · Food. Tap to change." More payments in that time
+   restart the wait and share one note: "3 payments saved".
 6. Duplicates (same amount, payee and time) are merged automatically.
 7. Money in vs out: one rule (`countsAsSpend` / `countsAsIncome`) feeds every total on Home, Activity,
    Insights and Export. A debit and credit of the same money (own-account transfer, reversal) are both kept
@@ -113,7 +114,7 @@ the user only taps if something is wrong.
     from 2 minutes before to 10 minutes after, Home asks "Did you pay with Google Pay?", one visit at a time with
     its time and "1 of 3" when more wait (reopening within 3 minutes is one visit): Add (Quick add at that time,
     the app recorded) or No. An answer covers only what came before it: opening the app again, even a minute
-    later, is asked about on its own. Checked when Savvo opens; nothing runs in the background.
+    later, is asked about on its own. Checked when Savvo opens, never in the background.
 11. XP and badges are saved on the phone and never go down (tour, quests, badges); Home shows a ⚡ chip.
     XP opens features at milestones, claimed with a tap and a full-screen celebration (XP is never spent):
     Monthly budget 60, Your own categories 140, Payday month 200, Insights history (Week/Year, earlier
