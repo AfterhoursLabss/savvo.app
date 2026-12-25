@@ -696,6 +696,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.6.0"
+  savvo_sms:
+    dependency: "direct main"
+    description:
+      path: "packages/savvo_sms"
+      relative: true
+    source: path
+    version: "1.0.0"
   share_plus:
     dependency: "direct main"
     description:

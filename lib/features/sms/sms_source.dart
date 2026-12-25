@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
+import 'package:savvo_sms/savvo_sms.dart';
 
 import 'sms_importer.dart';
 
@@ -29,7 +30,9 @@ abstract interface class SmsSource {
   Stream<SmsMessage> get incoming;
 }
 
-/// Talks to `SmsBridge.kt` over platform channels.
+/// Reads the inbox through the `savvo_sms` plugin, which also works in the
+/// background task, and talks to `SmsBridge.kt` for what needs the app's
+/// screen (the permission prompt, live SMS).
 class PlatformSmsSource implements SmsSource {
   static const _methods = MethodChannel('com.oxvishall.savvo/sms');
   static const _events = EventChannel('com.oxvishall.savvo/sms_events');
@@ -39,8 +42,7 @@ class PlatformSmsSource implements SmsSource {
 
   @override
   Future<bool> hasPermission() async =>
-      isSupported &&
-      (await _methods.invokeMethod<bool>('hasPermission') ?? false);
+      isSupported && await SmsInbox.hasPermission();
 
   @override
   Future<bool> requestPermission() async =>
@@ -58,13 +60,11 @@ class PlatformSmsSource implements SmsSource {
     int limit = 5000,
   }) async {
     if (!isSupported) return const [];
-    final raw = await _methods.invokeListMethod<Map<Object?, Object?>>(
-      'readInbox',
-      {'sinceMillis': since.millisecondsSinceEpoch, 'limit': limit},
+    final raw = await SmsInbox.read(
+      sinceMillis: since.millisecondsSinceEpoch,
+      limit: limit,
     );
-    return [
-      for (final m in raw ?? const <Map<Object?, Object?>>[]) _toMessage(m),
-    ];
+    return [for (final m in raw) _toMessage(m)];
   }
 
   @override

@@ -11,18 +11,19 @@ import android.os.Build
 import android.provider.Telephony
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.oxvishall.savvo_sms.isBusinessSender
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * Reads bank SMS for the Dart side. Nothing here leaves the phone.
+ * The parts of bank SMS that need the app's screen: the permission prompt
+ * and live messages. The inbox is read by the `savvo_sms` plugin, which also
+ * works in the background. Nothing here leaves the phone.
  *
  * Method channel `com.oxvishall.savvo/sms`:
- *  - `hasPermission` → Boolean
  *  - `requestPermission` → Boolean (shows the system prompt)
- *  - `readInbox` {sinceMillis: Long, limit: Int} → List of {sender, body, received}
  *  - `openAppSettings` → opens Savvo's App info page (where the user can
  *    "Allow restricted settings" and grant SMS when Android blocked the prompt)
  *
@@ -40,10 +41,6 @@ class SmsBridge(
     companion object {
         const val PERMISSION_REQUEST = 4101
         private val PERMISSIONS = arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS)
-
-        /** True for business sender IDs (contain letters), false for phone numbers. */
-        fun isBusinessSender(address: String?): Boolean =
-            address != null && address.any { it.isLetter() }
     }
 
     private val methods = MethodChannel(messenger, "com.oxvishall.savvo/sms")
@@ -63,7 +60,6 @@ class SmsBridge(
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
-            "hasPermission" -> result.success(granted())
             "requestPermission" -> {
                 if (granted()) {
                     result.success(true)
@@ -73,23 +69,6 @@ class SmsBridge(
                     pendingPermission = result
                     ActivityCompat.requestPermissions(activity, PERMISSIONS, PERMISSION_REQUEST)
                 }
-            }
-            "readInbox" -> {
-                if (!granted()) {
-                    result.error("permission", "SMS permission not granted", null)
-                    return
-                }
-                val since = (call.argument<Number>("sinceMillis") ?: 0).toLong()
-                val limit = (call.argument<Number>("limit") ?: 5000).toInt()
-                // Content queries can be slow on big inboxes: run off the UI thread.
-                Thread {
-                    try {
-                        val list = readInbox(since, limit)
-                        activity.runOnUiThread { result.success(list) }
-                    } catch (e: Exception) {
-                        activity.runOnUiThread { result.error("read", e.message, null) }
-                    }
-                }.start()
             }
             "openAppSettings" -> {
                 val intent = Intent(
@@ -106,28 +85,6 @@ class SmsBridge(
     fun onPermissionResult(ok: Boolean) {
         pendingPermission?.success(ok)
         pendingPermission = null
-    }
-
-    private fun readInbox(sinceMillis: Long, limit: Int): List<Map<String, Any>> {
-        val out = ArrayList<Map<String, Any>>()
-        val cursor = activity.contentResolver.query(
-            Telephony.Sms.Inbox.CONTENT_URI,
-            arrayOf(Telephony.Sms.ADDRESS, Telephony.Sms.BODY, Telephony.Sms.DATE),
-            "${Telephony.Sms.DATE} > ?",
-            arrayOf(sinceMillis.toString()),
-            "${Telephony.Sms.DATE} DESC",
-        ) ?: return out
-        cursor.use {
-            val a = it.getColumnIndexOrThrow(Telephony.Sms.ADDRESS)
-            val b = it.getColumnIndexOrThrow(Telephony.Sms.BODY)
-            val d = it.getColumnIndexOrThrow(Telephony.Sms.DATE)
-            while (it.moveToNext() && out.size < limit) {
-                val address = it.getString(a)
-                if (!isBusinessSender(address)) continue
-                out.add(mapOf("sender" to address, "body" to (it.getString(b) ?: ""), "received" to it.getLong(d)))
-            }
-        }
-        return out
     }
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
