@@ -16,8 +16,8 @@ import 'sms_source.dart';
 /// - **While the app is open** new bank SMS are logged instantly and
 ///   reported through [onNewPayments] (the app shows a toast).
 ///
-/// Logging while the app is fully closed, with a notification, comes with
-/// the notifications step.
+/// With Savvo closed, a background task logs new SMS a little later when the
+/// "saved" notification is on (see `confirmSavedPayments`).
 class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
   /// Creates the sync service.
   SmsSync({
@@ -47,6 +47,10 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
   /// Called with payments logged from SMS that arrived while the app was
   /// open.
   void Function(List<Transaction> added)? onNewPayments;
+
+  /// Called with every payment a live SMS saved, also one merged with a
+  /// payment app's earlier alert (the "saved" notification).
+  void Function(List<Transaction> saved)? onSaved;
 
   /// How far back the first import reaches.
   static const firstImport = Duration(days: 183);
@@ -158,6 +162,7 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
     _live ??= source.incoming.listen((sms) async {
       final result = await _importer.import([sms]);
       if (result.added.isNotEmpty) onNewPayments?.call(result.added);
+      if (result.saved.isNotEmpty) onSaved?.call(result.saved);
     });
   }
 
@@ -167,9 +172,15 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
     if (_waitingForSettings) {
       _finishEnableAfterSettings();
     } else if (isEnabled) {
-      refreshAccess();
-      syncNow();
+      _catchUp();
     }
+  }
+
+  /// Reads payments the background task saved, then any SMS since.
+  Future<void> _catchUp() async {
+    if (await settings.takeSavedInBackground()) await store.load();
+    refreshAccess();
+    await syncNow();
   }
 
   @override

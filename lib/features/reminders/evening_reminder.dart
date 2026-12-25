@@ -51,5 +51,38 @@ DateTime nextEveningReminder({
   return today.isAfter(now) && !skip ? today : at(now.day + 1);
 }
 
+/// How many evenings are scheduled ahead. Opening Savvo renews them, so the
+/// reminder stops by itself once someone hasn't opened it for two weeks.
+const eveningsAhead = 14;
+
+/// The coming evening reminders, starting with [nextEveningReminder], one a
+/// day for [eveningsAhead] days.
+///
+/// Scheduled one by one because a daily repeat always starts today, which
+/// would ignore a skipped day.
+List<DateTime> eveningReminders({
+  required DateTime now,
+  required int minutes,
+  required Iterable<Transaction> payments,
+  DateTime? reviewedAllAt,
+}) {
+  final first = nextEveningReminder(
+    now: now,
+    minutes: minutes,
+    payments: payments,
+    reviewedAllAt: reviewedAllAt,
+  );
+  return [
+    for (var i = 0; i < eveningsAhead; i++)
+      DateTime(
+        first.year,
+        first.month,
+        first.day + i,
+        first.hour,
+        first.minute,
+      ),
+  ];
+}
+
 bool _sameDay(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;

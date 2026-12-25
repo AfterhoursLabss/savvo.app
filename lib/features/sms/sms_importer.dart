@@ -35,11 +35,16 @@ class SmsImportResult {
     required this.duplicates,
     required this.ignored,
     required this.banks,
+    this.saved = const [],
     this.merged = 0,
   });
 
   /// Payments newly saved.
   final List<Transaction> added;
+
+  /// Every payment this import wrote: [added], plus ones merged with the
+  /// payment app alert that came before the bank's SMS.
+  final List<Transaction> saved;
 
   /// SMS that turned out to be payments already logged from an app
   /// notification; the two were merged into one.
@@ -232,6 +237,7 @@ class SmsImporter {
       duplicates: duplicates,
       ignored: ignored,
       banks: banks,
+      saved: [...saved, ...mergedSaved],
       merged: merged.length,
     );
   }

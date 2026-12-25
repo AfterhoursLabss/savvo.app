@@ -14,6 +14,9 @@ import 'package:savvo/features/app_usage/usage_watch.dart';
 import 'package:savvo/features/notifications/notification_parser.dart';
 import 'package:savvo/features/notifications/notification_source.dart';
 import 'package:savvo/features/notifications/notification_sync.dart';
+import 'package:savvo/features/reminders/local_notifier.dart';
+import 'package:savvo/features/reminders/reminders.dart';
+import 'package:savvo/features/reminders/saved_confirmation.dart';
 import 'package:savvo/features/sms/sms_importer.dart';
 import 'package:savvo/features/sms/sms_source.dart';
 import 'package:savvo/features/sms/sms_sync.dart';
@@ -32,7 +35,13 @@ class TestStores {
         store: store,
         source: FakeNotificationSource(),
       ),
-      usage = UsageWatch(source: FakeUsageSource(), clock: () => testNow);
+      usage = UsageWatch(source: FakeUsageSource(), clock: () => testNow),
+      reminders = Reminders(
+        store: store,
+        settings: settings,
+        notifier: FakeNotifier(),
+        timer: FakeConfirmationTimer(),
+      );
 
   /// Custom categories and learned rules.
   CategoryStore get categories => store.categories!;
@@ -54,6 +63,16 @@ class TestStores {
 
   /// When payment apps were open, over a [FakeUsageSource].
   final UsageWatch usage;
+
+  /// Savvo's own notifications, over a [FakeNotifier].
+  final Reminders reminders;
+
+  /// The fake behind [reminders].
+  FakeNotifier get notifier => reminders.notifier as FakeNotifier;
+
+  /// The wait behind [reminders].
+  FakeConfirmationTimer get confirmationTimer =>
+      reminders.timer as FakeConfirmationTimer;
 
   /// The fake behind [usage].
   FakeUsageSource get usageSource => usage.source as FakeUsageSource;
@@ -100,6 +119,80 @@ class FakeNotificationSource implements NotificationSource {
 
   @override
   Stream<void> get changes => _changes.stream;
+}
+
+/// Stand-in for the phone's notifications.
+class FakeNotifier implements LocalNotifier {
+  /// Whether the system allows notifications.
+  bool allowed = false;
+
+  /// Whether the permission prompt is accepted.
+  bool grant = true;
+
+  /// Makes every call fail, like a phone with a broken alarm service.
+  bool broken = false;
+
+  /// Times the permission prompt showed.
+  int asked = 0;
+
+  /// Times the system's notification settings were opened.
+  int settingsOpened = 0;
+
+  /// Confirmations shown, with what a tap opens.
+  final shown = <(SavedConfirmation, String)>[];
+
+  /// The evenings scheduled now.
+  List<DateTime> evenings = const [];
+
+  /// Times the evenings were (re)scheduled.
+  int planned = 0;
+
+  void _check() {
+    if (broken) throw StateError('broken');
+  }
+
+  @override
+  bool get isSupported => true;
+
+  @override
+  Future<void> start(void Function(String payload) onTap) async => _check();
+
+  @override
+  Future<bool> isAllowed() async {
+    _check();
+    return allowed;
+  }
+
+  @override
+  Future<bool> requestPermission() async {
+    asked++;
+    return allowed = allowed || grant;
+  }
+
+  @override
+  Future<void> openSettings() async => settingsOpened++;
+
+  @override
+  Future<void> showSaved(SavedConfirmation confirmation, String payload) async {
+    _check();
+    shown.add((confirmation, payload));
+  }
+
+  @override
+  Future<void> scheduleEvenings(List<DateTime> times, String payload) async {
+    _check();
+    planned++;
+    evenings = times;
+  }
+}
+
+/// Counts how often the wait before a confirmation was (re)started.
+class FakeConfirmationTimer implements ConfirmationTimer {
+  /// Times it was started or started over.
+  int restarts = 0;
+
+  @override
+  Future<void> restart() async => restarts++;
 }
 
 /// In-memory stand-in for Android's record of when payment apps were open.
@@ -217,9 +310,12 @@ Widget wrapApp(TestStores stores, Widget home) {
             sync: stores.notifications,
             child: UsageScope(
               watch: stores.usage,
-              child: CupertinoApp(
-                builder: (context, child) => ThemeReveal(child: child!),
-                home: home,
+              child: ReminderScope(
+                reminders: stores.reminders,
+                child: CupertinoApp(
+                  builder: (context, child) => ThemeReveal(child: child!),
+                  home: home,
+                ),
               ),
             ),
           ),
