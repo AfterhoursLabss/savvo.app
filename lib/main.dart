@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -19,6 +20,8 @@ import 'features/app_usage/usage_watch.dart';
 import 'features/notifications/notification_source.dart';
 import 'features/quick_add/quick_add_launches.dart';
 import 'features/notifications/notification_sync.dart';
+import 'features/reminders/android_notifier.dart';
+import 'features/reminders/background.dart';
 import 'features/reminders/local_notifier.dart';
 import 'features/reminders/reminders.dart';
 import 'features/sms/payment_match.dart';
@@ -71,11 +74,15 @@ Future<void> main() async {
   unawaited(usage.start());
 
   // Savvo's own notifications: quiet "saved" notes and an evening reminder.
+  final android = Platform.isAndroid;
+  if (android) unawaited(BackgroundConfirmationTimer.register());
   final reminders = Reminders(
     store: store,
     settings: settings,
-    notifier: const NoNotifier(),
-    timer: const NoConfirmationTimer(),
+    notifier: android ? AndroidNotifier() : const NoNotifier(),
+    timer: android
+        ? const BackgroundConfirmationTimer()
+        : const NoConfirmationTimer(),
   );
   sms.onSaved = reminders.paymentsSaved;
   unawaited(reminders.start());

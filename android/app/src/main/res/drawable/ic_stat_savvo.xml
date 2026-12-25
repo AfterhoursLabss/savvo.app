@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon for Savvo's notifications: the mark from ic_launcher_monochrome.xml without the launcher's
+     wide padding. Android only uses the shape (alpha), so the top half stays faded. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="56" android:viewportHeight="56">
+    <group android:translateX="-4" android:translateY="-4">
+        <path android:pathData="M6.165,34.928L24.598,43.343L53.578,17.496A26,26 0,0 0,6.165 34.928Z"
+            android:fillColor="#FFFFFFFF" android:fillAlpha="0.4"/>
+        <path android:pathData="M7.409,40.443L25.402,48.657L55.804,21.542A26,26 0,1 1,7.409 40.443Z"
+            android:fillColor="#FFFFFFFF"/>
+    </group>
+</vector>

@@ -120,7 +120,18 @@ class PayeeRules extends Table {
 @DriftDatabase(tables: [Payments, CustomCategories, PayeeRules])
 class SavvoDatabase extends _$SavvoDatabase {
   /// Opens the database file on the device.
-  SavvoDatabase() : super(driftDatabase(name: 'savvo'));
+  ///
+  /// The background task opens the same file while the app may be running, so
+  /// each connection waits up to 5 seconds for the other to finish writing.
+  SavvoDatabase()
+    : super(
+        driftDatabase(
+          name: 'savvo',
+          native: DriftNativeOptions(
+            setup: (db) => db.execute('PRAGMA busy_timeout = 5000'),
+          ),
+        ),
+      );
 
   /// Opens a database over [executor] (e.g. in-memory for tests).
   SavvoDatabase.forTesting(super.executor);

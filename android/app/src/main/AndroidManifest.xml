@@ -13,6 +13,13 @@
     <!-- Anonymous usage stats (Firebase Analytics): app opens, screens and feature use, never SMS, payees or
          amounts. Users can turn it off in Settings. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Savvo's own notifications: the quiet "saved" note and the evening reminder. Asked for in onboarding or when
+         the user turns one on. Reminders are scheduled again after a restart; no exact alarms. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- WorkManager adds these for long jobs with a permanent notification; Savvo has none. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SHORT_SERVICE" tools:node="remove" />
     <!-- No advertising ID: Firebase would add this permission; Savvo shows no ads and never reads the ID. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
@@ -63,6 +70,20 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+        <!-- Evening reminder: shows it, and schedules it again after a restart or an update. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
         <!-- Home screen widget: one tap into Quick add with a category. -->
         <receiver
             android:name=".QuickAddWidget"
