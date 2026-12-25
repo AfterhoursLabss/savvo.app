@@ -4,13 +4,15 @@ import 'package:flutter/services.dart';
 import '../../core/theme/theme.dart';
 import '../../data/app_scope.dart';
 import '../../widgets/toast.dart';
+import '../../widgets/section_note.dart';
+import '../permissions/tracking_access.dart';
 import 'banks_screen.dart';
 import 'sms_importer.dart';
 import 'sms_sync.dart';
 import '../../widgets/dots_loader.dart';
 
-/// Settings section to turn bank SMS reading on/off, scan now, and see the
-/// banks detected. Hidden on iPhone (no SMS access there).
+/// Turns bank SMS reading on or off, on the Permissions page. Hidden on
+/// iPhone (no SMS access there).
 class SmsSettingsSection extends StatelessWidget {
   /// Creates the section.
   const SmsSettingsSection({super.key});
@@ -49,27 +51,16 @@ class SmsSettingsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final sync = SmsScope.of(context);
     if (!sync.isSupported) return const SizedBox.shrink();
-    // Came back from system settings with permission: show what was added.
-    final pending = sync.takePendingReport();
-    if (pending != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) _report(context, pending);
-      });
-    }
-    final banks = AppScope.of(context).smsBanks;
+    showPendingSmsReport(context);
 
     return CupertinoListSection.insetGrouped(
-      header: const Text('Bank SMS'),
-      footer: const Text(
-        'Only messages from banks are read, on this phone. Payments are logged '
-        'automatically; anything unclear goes to Needs review.',
-      ),
+      footer: SectionNote(TrackingAccess.sms.benefit),
       children: [
         CupertinoListTile(
           leading: const Icon(CupertinoIcons.chat_bubble_text),
-          title: const Text('Log payments from SMS'),
+          title: Text(TrackingAccess.sms.title),
           trailing: CupertinoSwitch(
-            value: sync.isEnabled,
+            value: sync.hasAccess,
             activeTrackColor: CupertinoDynamicColor.resolve(
               SavvoColors.deepMint,
               context,
@@ -80,38 +71,66 @@ class SmsSettingsSection extends StatelessWidget {
             },
           ),
         ),
-        if (sync.isEnabled) ...[
-          CupertinoListTile(
-            leading: const Icon(CupertinoIcons.arrow_2_circlepath),
-            title: const Text('Scan now'),
-            trailing: sync.isBusy
-                ? DotsLoader(
-                    color: CupertinoDynamicColor.resolve(
-                      SavvoColors.deepMint,
-                      context,
-                    ),
-                  )
-                : null,
-            onTap: sync.isBusy
-                ? null
-                : () async {
-                    final r = await sync.syncNow();
-                    if (context.mounted) _report(context, r);
-                  },
-          ),
-          CupertinoListTile(
-            leading: const Icon(CupertinoIcons.building_2_fill),
-            title: const Text('Banks detected'),
-            additionalInfo: Text(
-              banks.isEmpty ? 'None yet' : '${banks.length}',
-            ),
-            trailing: const CupertinoListTileChevron(),
-            onTap: () => openBanksScreen(context),
-          ),
-        ],
       ],
     );
   }
+}
+
+/// Reads the bank SMS inbox again and says what was added.
+class ScanSmsTile extends StatelessWidget {
+  /// Creates the row.
+  const ScanSmsTile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final sync = SmsScope.of(context);
+    return CupertinoListTile(
+      leading: const Icon(CupertinoIcons.arrow_2_circlepath),
+      title: const Text('Scan bank SMS now'),
+      trailing: sync.isBusy
+          ? DotsLoader(
+              color: CupertinoDynamicColor.resolve(
+                SavvoColors.deepMint,
+                context,
+              ),
+            )
+          : null,
+      onTap: sync.isBusy
+          ? null
+          : () async {
+              final r = await sync.syncNow();
+              if (context.mounted) _report(context, r);
+            },
+    );
+  }
+}
+
+/// How many banks payments were logged from; opens the list.
+class BanksTile extends StatelessWidget {
+  /// Creates the row.
+  const BanksTile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final banks = AppScope.of(context).smsBanks;
+    return CupertinoListTile(
+      leading: const Icon(CupertinoIcons.building_2_fill),
+      title: const Text('Banks detected'),
+      additionalInfo: Text(banks.isEmpty ? 'None yet' : '${banks.length}'),
+      trailing: const CupertinoListTileChevron(),
+      onTap: () => openBanksScreen(context),
+    );
+  }
+}
+
+/// Says what was added when the user came back from system settings with SMS
+/// allowed. Call from the build of whatever sent them there.
+void showPendingSmsReport(BuildContext context) {
+  final pending = SmsScope.of(context).takePendingReport();
+  if (pending == null) return;
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (context.mounted) _report(context, pending);
+  });
 }
 
 /// Asks Android for SMS access and imports the last 6 months, saying what

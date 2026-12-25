@@ -2,12 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme/theme.dart';
+import '../../widgets/section_note.dart';
+import '../permissions/tracking_access.dart';
 import 'notification_sync.dart';
 import 'payment_apps.dart';
 
-/// Settings section for reading payment app notifications (Android only):
-/// shows whether Notification access is on and opens the system screen to
-/// change it.
+/// Reading payment app notifications (Android only), on the Permissions
+/// page: shows whether Notification access is on and opens the system screen
+/// to change it.
 class NotificationSettingsSection extends StatelessWidget {
   /// Creates the section.
   const NotificationSettingsSection({super.key});
@@ -22,13 +24,13 @@ class NotificationSettingsSection extends StatelessWidget {
       context: context,
       builder: (context) => CupertinoAlertDialog(
         title: const Text('Catch payments without an SMS?'),
-        content: const Padding(
-          padding: EdgeInsets.only(top: SavvoSpacing.xs),
+        content: Padding(
+          padding: const EdgeInsets.only(top: SavvoSpacing.xs),
           child: Text(
             'Banks skip SMS for small UPI payments. Savvo can log them from '
             'UPI and bank app alerts (Google Pay, PhonePe, Paytm…) instead. '
-            'Only the apps listed in Settings are read, on this phone; '
-            'nothing is uploaded.\n\n'
+            'Only these apps are read, on this phone: '
+            '${paymentAppNames()}. Nothing is uploaded.\n\n'
             'Turn Savvo on in the next screen. If Android says it\'s a '
             'restricted setting, allow it from Savvo\'s App info (⋮ menu).',
             textAlign: TextAlign.left,
@@ -55,16 +57,11 @@ class NotificationSettingsSection extends StatelessWidget {
     final sync = NotificationScope.of(context);
     if (!sync.isSupported) return const SizedBox.shrink();
     return CupertinoListSection.insetGrouped(
-      header: const Text('Payment app alerts'),
-      footer: Text(
-        'For small UPI payments your bank sends no SMS about. Only these '
-        'apps are read, on this phone: ${paymentAppNames()}. A payment seen '
-        'in both an SMS and an alert is logged once.',
-      ),
+      footer: SectionNote(TrackingAccess.alerts.benefit),
       children: [
         CupertinoListTile(
           leading: const Icon(CupertinoIcons.bell),
-          title: const Text('Log payments from app alerts'),
+          title: Text(TrackingAccess.alerts.title),
           additionalInfo: Text(sync.hasAccess ? 'On' : 'Off'),
           trailing: const CupertinoListTileChevron(),
           onTap: () => _open(context, sync),

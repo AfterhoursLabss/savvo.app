@@ -10,61 +10,8 @@ import '../home/widgets/action_pill.dart';
 import '../notifications/notification_sync.dart';
 import '../sms/sms_settings_section.dart';
 import '../sms/sms_sync.dart';
-
-/// Something the user can allow so Savvo catches more payments.
-enum TrackingAccess {
-  /// Reading bank SMS.
-  sms(
-    icon: CupertinoIcons.chat_bubble_text_fill,
-    title: 'Bank SMS',
-    benefit:
-        'Logs UPI, card and bank payments for you as the bank texts. Reads '
-        'only messages from banks, never personal chats.',
-  ),
-
-  /// Notification access, for payment app alerts.
-  alerts(
-    icon: CupertinoIcons.bell_fill,
-    title: 'Payment app alerts',
-    benefit:
-        'Catches small payments banks don\'t text about, like a ₹20 chai. '
-        'Reads only UPI and bank apps.',
-  ),
-
-  /// Usage access, to ask about payments that leave no message.
-  usage(
-    icon: CupertinoIcons.arrow_up_right,
-    title: 'Money you send',
-    benefit:
-        'Asks if you paid after you use Google Pay or PhonePe and nothing '
-        'was logged. Sees only when the app was open, never the screen.',
-  );
-
-  const TrackingAccess({
-    required this.icon,
-    required this.title,
-    required this.benefit,
-  });
-
-  /// Badge icon.
-  final IconData icon;
-
-  /// What it is, in the user's words.
-  final String title;
-
-  /// What it does for them, and where it stops.
-  final String benefit;
-
-  /// Whether this phone has it and it's still off. Subscribes to changes.
-  bool isMissing(BuildContext context) => switch (this) {
-    sms => SmsScope.of(context).isSupported && !SmsScope.of(context).hasAccess,
-    alerts =>
-      NotificationScope.of(context).isSupported &&
-          !NotificationScope.of(context).hasAccess,
-    usage =>
-      UsageScope.of(context).isSupported && !UsageScope.of(context).hasAccess,
-  };
-}
+import 'privacy_note.dart';
+import 'tracking_access.dart';
 
 /// Shortest time between two showings of the sheet.
 const permissionPromptGap = Duration(days: 1);
@@ -120,6 +67,7 @@ class PermissionsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    showPendingSmsReport(context);
     final allOn = !items.any((a) => a.isMissing(context));
     return Container(
       constraints: BoxConstraints(
@@ -175,7 +123,7 @@ class PermissionsSheet extends StatelessWidget {
                             onTurnOn: () => _turnOn(context, a),
                           ),
                         ),
-                      const _PrivacyNote(),
+                      const PrivacyNote(),
                     ],
                   ),
                 ),
@@ -276,38 +224,4 @@ class _AccessRow extends StatelessWidget {
       ],
     );
   }
-}
-
-class _PrivacyNote extends StatelessWidget {
-  const _PrivacyNote();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(SavvoSpacing.md),
-    decoration: BoxDecoration(
-      color: CupertinoDynamicColor.resolve(SavvoColors.track, context),
-      borderRadius: BorderRadius.circular(SavvoRadius.card),
-    ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(
-          CupertinoIcons.lock_shield_fill,
-          size: 22,
-          color: CupertinoDynamicColor.resolve(SavvoColors.deepMint, context),
-        ),
-        const SizedBox(width: SavvoSpacing.sm),
-        Expanded(
-          child: Text(
-            'Privacy first: your messages and payments are read and kept on '
-            'this phone, never uploaded. Turn any of these off whenever you '
-            'like.',
-            style: SavvoText.caption
-                .copyWith(color: SavvoColors.ink)
-                .resolve(context),
-          ),
-        ),
-      ],
-    ),
-  );
 }

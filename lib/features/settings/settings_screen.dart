@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 
-import '../app_usage/usage_settings_section.dart';
 import '../../core/app_version.dart';
 import '../../core/format/currency.dart';
 import '../../core/strings.dart';
@@ -17,10 +16,12 @@ import '../../widgets/savvo_mark.dart';
 import '../../widgets/savvo_wordmark.dart';
 import '../categories/categories_screen.dart';
 import '../export/export_screen.dart';
-import '../notifications/notification_settings_section.dart';
+import '../permissions/permissions_screen.dart';
 import '../reminders/reminder_settings_section.dart';
 import '../sms/sms_settings_section.dart';
+import '../sms/sms_sync.dart';
 import '../../widgets/sliver_bottom_inset.dart';
+import '../../widgets/section_note.dart';
 import '../unlocks/unlock_flow.dart';
 import '../unlocks/unlocks.dart';
 import 'money_editors.dart';
@@ -28,7 +29,8 @@ import 'widgets/appearance_picker.dart';
 import 'widgets/font_picker.dart';
 
 /// Settings tab: appearance (System / Light / Dark), text style (Savvo or
-/// System), monthly income and budget, data and privacy, and about.
+/// System), monthly income and budget, permissions (on their own page),
+/// notifications, data and about.
 ///
 /// Rows marked "Soon" are placeholders for later build steps (bank SMS,
 /// iPhone Shortcut, export, backup) so the layout is settled early.
@@ -40,6 +42,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = SettingsScope.of(context);
     CategoryScope.of(context); // rebuild when categories change
+    final permissions = permissionCount(context);
 
     return CupertinoPageScaffold(
       child: CustomScrollView(
@@ -102,15 +105,23 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const SmsSettingsSection(),
-              const NotificationSettingsSection(),
-              const UsageSettingsSection(),
-              const ReminderSettingsSection(),
               CupertinoListSection.insetGrouped(
                 header: const Text('Payments'),
                 children: [
                   if (defaultTargetPlatform == TargetPlatform.iOS)
                     const _SoonTile(title: 'iPhone Shortcut setup'),
+                  if (permissions.total > 0)
+                    CupertinoListTile(
+                      leading: const Icon(CupertinoIcons.lock_shield),
+                      title: const Text('Permissions'),
+                      additionalInfo: Text(
+                        permissions.on == permissions.total
+                            ? 'All on'
+                            : '${permissions.on} of ${permissions.total} on',
+                      ),
+                      trailing: const CupertinoListTileChevron(),
+                      onTap: () => openPermissionsScreen(context),
+                    ),
                   CupertinoListTile(
                     leading: const Icon(CupertinoIcons.square_grid_2x2),
                     title: const Text('Categories'),
@@ -118,8 +129,13 @@ class SettingsScreen extends StatelessWidget {
                     trailing: const CupertinoListTileChevron(),
                     onTap: () => openCategoriesScreen(context),
                   ),
+                  if (SmsScope.of(context).hasAccess) ...const [
+                    BanksTile(),
+                    ScanSmsTile(),
+                  ],
                 ],
               ),
+              const ReminderSettingsSection(),
               CupertinoListSection.insetGrouped(
                 header: const Text('Help'),
                 children: [
@@ -140,10 +156,8 @@ class SettingsScreen extends StatelessWidget {
               ),
               CupertinoListSection.insetGrouped(
                 header: const Text('Data'),
-                footer: const Text(
-                  'Your payments stay on this phone unless you turn on backup. '
-                  'Usage stats only say which screens and features are used, '
-                  'never your messages, payees or amounts.',
+                footer: const SectionNote(
+                  'Usage stats never include your messages, payees or amounts.',
                 ),
                 children: [
                   CupertinoListTile(

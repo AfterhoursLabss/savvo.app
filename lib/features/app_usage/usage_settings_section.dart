@@ -2,10 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme/theme.dart';
+import '../../widgets/section_note.dart';
+import '../permissions/tracking_access.dart';
 import 'usage_watch.dart';
 
-/// Settings section for asking about money sent with payment apps
-/// (Android only): shows whether Usage access is on and opens the system
+/// Asking about money sent with payment apps (Android only), on the
+/// Permissions page: shows whether Usage access is on and opens the system
 /// screen to change it.
 class UsageSettingsSection extends StatelessWidget {
   /// Creates the section.
@@ -53,16 +55,11 @@ class UsageSettingsSection extends StatelessWidget {
     final watch = UsageScope.of(context);
     if (!watch.isSupported) return const SizedBox.shrink();
     return CupertinoListSection.insetGrouped(
-      header: const Text('Money you send'),
-      footer: const Text(
-        'Payment apps send no alert for money you send. Savvo asks on Home '
-        'when one was open and nothing was logged. Only when, never what '
-        'was on screen.',
-      ),
+      footer: SectionNote(TrackingAccess.usage.benefit),
       children: [
         CupertinoListTile(
           leading: const Icon(CupertinoIcons.arrow_up_right),
-          title: const Text('Ask after payment app use'),
+          title: Text(TrackingAccess.usage.title),
           additionalInfo: Text(watch.hasAccess ? 'On' : 'Off'),
           trailing: const CupertinoListTileChevron(),
           onTap: () => _open(context, watch),

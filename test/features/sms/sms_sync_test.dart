@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/app.dart';
 import 'package:savvo/features/activity/activity_screen.dart';
-import 'package:savvo/features/settings/settings_screen.dart';
+import 'package:savvo/features/permissions/permissions_screen.dart';
 import 'package:savvo/features/sms/sms_importer.dart';
 
 import '../../helpers.dart';
@@ -40,7 +40,7 @@ void main() {
         received: DateTime.now(),
       ),
     ]);
-    await tester.pumpWidget(wrapApp(stores, const SettingsScreen()));
+    await tester.pumpWidget(wrapApp(stores, const PermissionsScreen()));
 
     await tester.tap(find.byType(CupertinoSwitch).first);
     await tester.pumpAndSettle();
@@ -50,11 +50,6 @@ void main() {
     expect(stores.settings.smsEnabled, isTrue);
     expect(stores.store.transactions.length, 2);
     expect(find.text('Added 2 payments from 2 banks'), findsOneWidget);
-
-    await tester.tap(find.text('Banks detected'));
-    await tester.pumpAndSettle();
-    expect(find.text('HDFC Bank'), findsOneWidget);
-    expect(find.text('Axis Bank'), findsOneWidget);
   });
 
   testWidgets('a bank SMS arriving while open is logged with a toast', (
@@ -95,7 +90,7 @@ void main() {
     addTearDown(tester.view.reset);
     final stores = await makeStores();
     stores.smsSource.grant = false;
-    await tester.pumpWidget(wrapApp(stores, const SettingsScreen()));
+    await tester.pumpWidget(wrapApp(stores, const PermissionsScreen()));
 
     await tester.tap(find.byType(CupertinoSwitch).first);
     await tester.pumpAndSettle();

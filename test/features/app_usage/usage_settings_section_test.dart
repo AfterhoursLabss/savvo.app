@@ -28,7 +28,7 @@ void main() {
   testWidgets('off: explains, then opens Usage access', (tester) async {
     final stores = await pump(tester);
     expect(find.text('Off'), findsOneWidget);
-    await tester.tap(find.text('Ask after payment app use'));
+    await tester.tap(find.text('Money you send'));
     await tester.pumpAndSettle();
     expect(find.text('Ask about money you send?'), findsOneWidget);
     await tester.tap(find.text('Open settings'));
@@ -39,7 +39,7 @@ void main() {
   testWidgets('on: goes straight to Usage access', (tester) async {
     final stores = await pump(tester, access: true);
     expect(find.text('On'), findsOneWidget);
-    await tester.tap(find.text('Ask after payment app use'));
+    await tester.tap(find.text('Money you send'));
     await tester.pumpAndSettle();
     expect(stores.usageSource.settingsOpened, 1);
   });

@@ -129,6 +129,12 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
     await settings.setEveningReminder(on: evenings);
   }
 
+  /// Opens Android's notification settings for Savvo, to allow or stop them.
+  Future<void> openSettings() async {
+    _allowingEvenings = null;
+    await _quietly(notifier.openSettings);
+  }
+
   /// Sends the user to Android's settings to allow notifications (needed once
   /// Android stops showing the prompt). When they come back with it allowed,
   /// the one they were turning on is on.
