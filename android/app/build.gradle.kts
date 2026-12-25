@@ -24,10 +24,13 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.oxvishall.savvo"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications needs 37; go back to flutter.compileSdkVersion once that is 37 or higher.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Newer Java time classes on older phones, for scheduled notifications.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -74,6 +77,7 @@ flutter {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // ContextCompat / ActivityCompat for the SMS permission (SmsBridge.kt).
     implementation("androidx.core:core-ktx:1.13.1")
     // Google Play's full-screen update window (AppUpdateBridge.kt).
