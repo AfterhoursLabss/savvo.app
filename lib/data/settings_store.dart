@@ -87,6 +87,12 @@ class SettingsStore extends ChangeNotifier {
   static const _permissionPromptKey = 'permission_prompt_ms';
   static const _dismissedVisitsKey = 'dismissed_app_visits';
   static const _deletedSmsKey = 'deleted_sms';
+  static const _confirmSavedKey = 'confirm_saved_payments';
+  static const _eveningKey = 'evening_reminder';
+  static const _eveningTimeKey = 'evening_reminder_minutes';
+  static const _reviewedAllKey = 'reviewed_all_ms';
+  static const _toConfirmKey = 'payments_to_confirm';
+  static const _backgroundSaveKey = 'saved_in_background';
 
   /// Budget used until the user sets one: ₹30,000.
   static const defaultBudgetPaise = 3000000;
@@ -343,6 +349,78 @@ class SettingsStore extends ChangeNotifier {
         if (!drop.contains(d)) d,
     ]);
     notifyListeners();
+  }
+
+  /// Whether a quiet notification confirms payments saved from bank SMS. On
+  /// by default; nothing shows until Android allows notifications.
+  bool get confirmSaved => _prefs.getBool(_confirmSavedKey) ?? true;
+
+  /// Saves the "Confirm saved payments" choice.
+  Future<void> setConfirmSaved({required bool on}) async {
+    await _prefs.setBool(_confirmSavedKey, on);
+    notifyListeners();
+  }
+
+  /// Whether the evening reminder about small payments is on. On by default;
+  /// nothing shows until Android allows notifications.
+  bool get eveningReminder => _prefs.getBool(_eveningKey) ?? true;
+
+  /// Saves the "Evening reminder" choice.
+  Future<void> setEveningReminder({required bool on}) async {
+    await _prefs.setBool(_eveningKey, on);
+    notifyListeners();
+  }
+
+  /// When the evening reminder shows, in minutes after midnight. 9:00 pm
+  /// until the user picks a time.
+  int get eveningReminderMinutes => _prefs.getInt(_eveningTimeKey) ?? 21 * 60;
+
+  /// Saves the evening reminder's time (wrapped into one day).
+  Future<void> setEveningReminderMinutes(int minutes) async {
+    await _prefs.setInt(_eveningTimeKey, minutes % (24 * 60));
+    notifyListeners();
+  }
+
+  /// When the user last went through everything waiting for review, or null.
+  DateTime? get reviewedAllAt {
+    final ms = _prefs.getInt(_reviewedAllKey);
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  /// Records that nothing is waiting for review any more.
+  Future<void> setReviewedAllAt(DateTime at) async {
+    await _prefs.setInt(_reviewedAllKey, at.millisecondsSinceEpoch);
+    notifyListeners();
+  }
+
+  /// Adds payments (by id) to the next "saved" notification. Re-reads the
+  /// disk first: the background task empties this list on its own copy.
+  Future<void> addPaymentsToConfirm(Iterable<String> ids) async {
+    await _prefs.reload();
+    await _prefs.setStringList(_toConfirmKey, [
+      ...{...?_prefs.getStringList(_toConfirmKey), ...ids},
+    ]);
+  }
+
+  /// Returns the ids waiting to be confirmed and empties the list.
+  Future<List<String>> takePaymentsToConfirm() async {
+    await _prefs.reload();
+    final ids = _prefs.getStringList(_toConfirmKey) ?? const [];
+    if (ids.isNotEmpty) await _prefs.remove(_toConfirmKey);
+    return ids;
+  }
+
+  /// Notes that the background task saved payments, so an open app knows to
+  /// read them ([takeSavedInBackground]).
+  Future<void> markSavedInBackground() =>
+      _prefs.setBool(_backgroundSaveKey, true);
+
+  /// True once after the background task saved payments.
+  Future<bool> takeSavedInBackground() async {
+    await _prefs.reload();
+    if (!(_prefs.getBool(_backgroundSaveKey) ?? false)) return false;
+    await _prefs.remove(_backgroundSaveKey);
+    return true;
   }
 
   /// Bank SMS payments the user deleted, as keys from `deletedSmsKey` (a

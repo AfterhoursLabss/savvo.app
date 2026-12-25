@@ -55,4 +55,40 @@ void main() {
       ]);
     });
   });
+
+  group('notifications', () {
+    test('both on by default, at 9 pm, and choices are saved', () async {
+      SharedPreferences.setMockInitialValues({});
+      final s = await SettingsStore.load();
+      expect(s.confirmSaved, isTrue);
+      expect(s.eveningReminder, isTrue);
+      expect(s.eveningReminderMinutes, 21 * 60);
+
+      await s.setConfirmSaved(on: false);
+      await s.setEveningReminder(on: false);
+      await s.setEveningReminderMinutes(20 * 60 + 30);
+      final again = await SettingsStore.load();
+      expect(again.confirmSaved, isFalse);
+      expect(again.eveningReminder, isFalse);
+      expect(again.eveningReminderMinutes, 20 * 60 + 30);
+    });
+
+    test('payments to confirm add up once each, then are taken', () async {
+      SharedPreferences.setMockInitialValues({});
+      final s = await SettingsStore.load();
+      await s.addPaymentsToConfirm(['a']);
+      await s.addPaymentsToConfirm(['a', 'b']);
+      expect(await s.takePaymentsToConfirm(), ['a', 'b']);
+      expect(await s.takePaymentsToConfirm(), isEmpty);
+    });
+
+    test('a background save is noticed once', () async {
+      SharedPreferences.setMockInitialValues({});
+      final s = await SettingsStore.load();
+      expect(await s.takeSavedInBackground(), isFalse);
+      await s.markSavedInBackground();
+      expect(await s.takeSavedInBackground(), isTrue);
+      expect(await s.takeSavedInBackground(), isFalse);
+    });
+  });
 }
