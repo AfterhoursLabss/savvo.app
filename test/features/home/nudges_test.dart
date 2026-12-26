@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/data/models/category.dart';
 import 'package:savvo/data/models/transaction.dart';
 import 'package:savvo/data/month_cycle.dart';
+import 'package:savvo/features/home/nudge_picture.dart';
 import 'package:savvo/features/home/nudges.dart';
 
 void main() {
@@ -170,6 +171,68 @@ void main() {
     expect(up.title, 'Shopping is up 200% vs last cycle');
   });
 
+  group('pictures use the same figures as the words', () {
+    T pictureOf<T extends NudgePicture>(List<Nudge> list, String id) =>
+        list.firstWhere((x) => x.id == id).picture as T;
+
+    test('a category then and now', () {
+      final list = run([
+        pay(3000, DateTime(2026, 11, 4)),
+        pay(1000, DateTime(2026, 10, 4)),
+      ]);
+      final p = pictureOf<ShopsPicture>(list, 'cat-up-shopping');
+      expect((p.before, p.after), (100000, 300000));
+      expect(p.beforeLabel, 'By 20 Oct ₹1,000');
+      expect(p.afterLabel, 'Now ₹3,000');
+    });
+
+    test('budget: past it, heading past it, and what is left', () {
+      final over = pictureOf<LimitPicture>(
+        run([pay(33000, DateTime(2026, 11, 2))]),
+        'budget-over',
+      );
+      expect(
+        (over.value, over.limit, over.projected),
+        (3300000, 3000000, null),
+      );
+      final pace = pictureOf<LimitPicture>(
+        run([pay(24000, DateTime(2026, 11, 10))]),
+        'budget-pace',
+      );
+      expect(pace.projected, 3600000);
+      final ok = pictureOf<TankPicture>(
+        run([pay(6000, DateTime(2026, 11, 10))]),
+        'budget-ok',
+      );
+      expect(ok.share, closeTo(0.8, 0.001));
+      expect(ok.label, '80% left');
+    });
+
+    test('weekends by weekday, and a day without spending', () {
+      final list = run([
+        pay(2000, DateTime(2026, 11, 14)), // Saturday
+        pay(3000, DateTime(2026, 11, 15)), // Sunday
+        pay(500, DateTime(2026, 11, 18)), // Wednesday
+      ]);
+      final week = pictureOf<TowersPicture>(list, 'weekend');
+      expect(week.values, [0, 0, 50000, 0, 0, 200000, 300000]);
+      final quiet = pictureOf<TowersPicture>(list, 'no-spend');
+      expect(quiet.values, [200000, 300000, 0, 0, 50000, 0, 0]);
+      expect(quiet.labels.join(), 'SSMTWTF');
+    });
+
+    test('one thing per payment, and the biggest in the middle', () {
+      final list = run([
+        for (var d = 1; d <= 16; d++) pay(40 + d, DateTime(2026, 11, d, 9)),
+      ]);
+      final small = pictureOf<CountPicture>(list, 'small');
+      expect((small.count, small.label), (16, '16 small payments'));
+      final row = pictureOf<TowersPicture>(list, 'biggest');
+      expect(row.values, [5300, 5500, 5600, 5400, 5200]);
+      expect(row.labels[2], '₹56');
+    });
+  });
+
   test('on the 31st, last month never runs on into this one', () {
     final list = NudgeEngine.build(
       transactions: [
@@ -182,5 +245,6 @@ void main() {
     );
     final up = list.firstWhere((x) => x.id == 'cat-up-shopping');
     expect(up.body, startsWith('₹3,000 more'));
+    expect((up.picture as ShopsPicture).beforeLabel, 'By 30 Nov ₹1,000');
   });
 }

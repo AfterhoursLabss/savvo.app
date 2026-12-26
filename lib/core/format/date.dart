@@ -27,6 +27,9 @@ String formatTime(DateTime t) {
   return '$hour:$minute ${t.hour < 12 ? 'AM' : 'PM'}';
 }
 
+/// Day and short month, e.g. "26 Nov".
+String formatShortDate(DateTime d) => '${d.day} ${_months[d.month - 1]}';
+
 /// Full month name, e.g. "November".
 String formatMonth(DateTime month) => _monthsLong[month.month - 1];
 

@@ -24,4 +24,8 @@ void main() {
       '17 Nov 2026, 1:05 PM',
     );
   });
+
+  test('formatShortDate', () {
+    expect(formatShortDate(DateTime(2026, 11, 6)), '6 Nov');
+  });
 }

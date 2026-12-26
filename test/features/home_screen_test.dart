@@ -156,7 +156,7 @@ void main() {
       find.bySemanticsLabel(RegExp('^Over your income\\n₹2,000')),
       findsOneWidget,
     );
-    expect(find.textContaining('Savvo noticed'), findsOneWidget);
+    expect(find.text('Savvo noticed'), findsOneWidget);
     expect(find.text('Spending is ahead of your income'), findsOneWidget);
   });
 

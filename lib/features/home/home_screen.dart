@@ -211,14 +211,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const UnlockReadyCard(),
                     const QuestsSlot(),
-                    if (nudges.isNotEmpty) ...[
-                      const Rule(),
-                      const SizedBox(height: SavvoSpacing.sm),
-                      Noticed(key: TourKeys.nudges, nudges: nudges),
-                      const SizedBox(height: SavvoSpacing.sm),
-                    ],
                   ],
                 ),
+              ),
+              SliverToBoxAdapter(
+                child: Noticed(key: TourKeys.nudges, nudges: nudges),
               ),
               SliverToBoxAdapter(
                 child: latest.isEmpty

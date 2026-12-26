@@ -4,6 +4,7 @@ import '../../data/categorize.dart';
 import '../../data/month_cycle.dart';
 import '../../data/models/category.dart';
 import '../../data/models/transaction.dart';
+import 'nudge_picture.dart';
 
 /// What kind of message a [Nudge] is; decides its label and colour.
 enum NudgeKind {
@@ -34,7 +35,7 @@ class Nudge {
     required this.title,
     required this.body,
     required this.priority,
-    this.category,
+    required this.picture,
   });
 
   /// Stable id for the rule that made it (for keys and tests).
@@ -52,8 +53,8 @@ class Nudge {
   /// Higher shows first.
   final int priority;
 
-  /// Category the nudge is about, for its tile; null for general ones.
-  final Category? category;
+  /// The figures its drawing is made from.
+  final NudgePicture picture;
 }
 
 /// Writes Home's nudges from the payments, budget and income, fully on the
@@ -111,6 +112,12 @@ abstract final class NudgeEngine {
           id: 'budget-over',
           kind: NudgeKind.headsUp,
           priority: 100,
+          picture: LimitPicture(
+            value: spent,
+            limit: budget,
+            limitLabel: 'Budget ${_r(budget)}',
+            valueLabel: 'Spent ${_r(spent)}',
+          ),
           title: "You're ${_r(spent - budget)} past your budget",
           body: want == null
               ? 'A quieter few days until the 1st will help most.'
@@ -128,6 +135,13 @@ abstract final class NudgeEngine {
           id: 'budget-pace',
           kind: NudgeKind.headsUp,
           priority: 90,
+          picture: LimitPicture(
+            value: spent,
+            limit: budget,
+            projected: projected,
+            limitLabel: 'Budget ${_r(budget)}',
+            valueLabel: 'Spent ${_r(spent)} by today',
+          ),
           title: 'On pace for ${_r(projected)} this month',
           body:
               "That's ${_r(projected - budget)} over budget. About "
@@ -141,6 +155,10 @@ abstract final class NudgeEngine {
         id: 'budget-ok',
         kind: NudgeKind.win,
         priority: 62,
+        picture: TankPicture(
+          share: (budget - spent) / budget,
+          label: '${(budget - spent) * 100 ~/ budget}% left',
+        ),
         title: 'Right on track',
         body: daysLeft == 1
             ? 'Last day of the ${c.cycle.noun} and ${_r(budget - spent)} '
@@ -161,6 +179,12 @@ abstract final class NudgeEngine {
           id: 'income-over',
           kind: NudgeKind.headsUp,
           priority: 98,
+          picture: LimitPicture(
+            value: c.spent,
+            limit: income,
+            limitLabel: 'Income ${_r(income)}',
+            valueLabel: 'Spent ${_r(c.spent)}',
+          ),
           title: 'Spending is ahead of your income',
           body:
               '${_r(-kept)} more than you earn this month.'
@@ -175,6 +199,7 @@ abstract final class NudgeEngine {
           id: 'income-saved',
           kind: NudgeKind.win,
           priority: 64,
+          picture: TankPicture(share: kept / income, label: '$rate%'),
           title: '$rate% of your income is still yours',
           body:
               'Moving part of the ${_r(kept)} into savings or an SIP '
@@ -187,6 +212,7 @@ abstract final class NudgeEngine {
         id: 'income-low',
         kind: NudgeKind.tip,
         priority: 80,
+        picture: TankPicture(share: kept / income, label: '$rate%'),
         title: 'Only $rate% of your income is left',
         body:
             '${_r(kept)} to last ${c.daysInMonth - c.day + 1} '
@@ -217,13 +243,20 @@ abstract final class NudgeEngine {
       }
     }
     final last = c.lastName;
+    ShopsPicture shops(Category cat, int a, int b) => ShopsPicture(
+      category: cat,
+      before: b,
+      after: a,
+      beforeLabel: 'By ${formatShortDate(c.lastCut)} ${_r(b)}',
+      afterLabel: 'Now ${_r(a)}',
+    );
     return [
       if (up case (final cat, final a, final b))
         Nudge(
           id: 'cat-up-${cat.id}',
           kind: NudgeKind.headsUp,
           priority: 85,
-          category: cat,
+          picture: shops(cat, a, b),
           title: b == 0
               ? '${cat.label} is new this month'
               : '${cat.label} is up ${(a - b) * 100 ~/ b}% vs $last',
@@ -236,7 +269,7 @@ abstract final class NudgeEngine {
           id: 'cat-down-${cat.id}',
           kind: NudgeKind.win,
           priority: 66,
-          category: cat,
+          picture: shops(cat, a, b),
           title: '${cat.label} is down ${(b - a) * 100 ~/ b}%',
           body:
               '${_r(b - a)} less than by this time ${c.cycle.isCalendar ? 'in ' : ''}$last. '
@@ -257,7 +290,11 @@ abstract final class NudgeEngine {
         id: 'top-${top.key.id}',
         kind: NudgeKind.fun,
         priority: 45,
-        category: top.key,
+        picture: WindowsPicture(
+          share: share,
+          category: top.key,
+          label: '${top.key.label}, $share%',
+        ),
         title: '${top.key.label} is your favourite this month',
         body:
             '${_r(top.value)} across $count '
@@ -295,7 +332,11 @@ abstract final class NudgeEngine {
         id: 'delivery',
         kind: NudgeKind.fun,
         priority: 58,
-        category: Category.food,
+        picture: CountPicture(
+          CountScene.parcels,
+          count: orders.length,
+          label: '${orders.length} orders',
+        ),
         title: '$who you by name',
         body:
             '${orders.length} orders this month, ${_r(total)}. '
@@ -319,7 +360,11 @@ abstract final class NudgeEngine {
         id: 'quick',
         kind: NudgeKind.tip,
         priority: 55,
-        category: Category.groceries,
+        picture: CountPicture(
+          CountScene.parcels,
+          count: orders.length,
+          label: '${orders.length} deliveries',
+        ),
         title: '10-minute deliveries, ${orders.length} times',
         body:
             '${_r(_sum(orders))} this month. One planned weekly '
@@ -342,7 +387,11 @@ abstract final class NudgeEngine {
         id: 'late',
         kind: NudgeKind.fun,
         priority: 50,
-        category: Category.food,
+        picture: CountPicture(
+          CountScene.lateWindows,
+          count: late.length,
+          label: '${late.length} orders after 10 PM',
+        ),
         title: 'Midnight cravings',
         body:
             '${late.length} food orders after 10 PM this month, '
@@ -359,6 +408,11 @@ abstract final class NudgeEngine {
         id: 'small',
         kind: NudgeKind.tip,
         priority: 52,
+        picture: CountPicture(
+          CountScene.bricks,
+          count: small.length,
+          label: '${small.length} small payments',
+        ),
         title: 'Small things add up',
         body:
             '${small.length} payments under ₹200 came to '
@@ -371,8 +425,10 @@ abstract final class NudgeEngine {
   static List<Nudge>? _weekends(_Context c) {
     final from = DateTime(c.now.year, c.now.month, c.now.day - 28);
     var weekend = 0, weekday = 0;
+    final byDay = List.filled(7, 0);
     for (final t in c.spends) {
       if (t.date.isBefore(from)) continue;
+      byDay[t.date.weekday - 1] += t.amountPaise;
       if (t.date.weekday >= DateTime.saturday) {
         weekend += t.amountPaise;
       } else {
@@ -389,6 +445,11 @@ abstract final class NudgeEngine {
         id: 'weekend',
         kind: NudgeKind.fun,
         priority: 48,
+        picture: TowersPicture(
+          values: byDay,
+          labels: const ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+          lit: const {5, 6},
+        ),
         title: 'Weekends cost you ${ratio.toStringAsFixed(1)}× more',
         body:
             '${_r(perWeekend)} a weekend day vs '
@@ -423,7 +484,7 @@ abstract final class NudgeEngine {
         id: 'subs',
         kind: NudgeKind.tip,
         priority: 60,
-        category: Category.bills,
+        picture: HoardingsPicture([for (final t in subs) t.payee]),
         title: '${subs.length} repeat payments ≈ ${_r(_sum(subs))} a month',
         body: '$names${subs.length > 3 ? '…' : ''}. Still using all of them?',
       ),
@@ -445,6 +506,7 @@ abstract final class NudgeEngine {
         id: 'wants',
         kind: NudgeKind.tip,
         priority: 57,
+        picture: WindowsPicture(share: share, label: 'Wants, $share%'),
         title: 'Wants are $share% of your spending',
         body:
             'The 50/30/20 rule keeps wants near 30%. '
@@ -463,7 +525,11 @@ abstract final class NudgeEngine {
         id: 'cash',
         kind: NudgeKind.tip,
         priority: 54,
-        category: Category.cash,
+        picture: CountPicture(
+          CountScene.notes,
+          count: cash.length,
+          label: '${cash.length} withdrawal${cash.length == 1 ? '' : 's'}',
+        ),
         title: '${_r(total)} taken out as cash',
         body:
             'Cash is easy to lose track of. Add what you spend it on with + '
@@ -473,16 +539,19 @@ abstract final class NudgeEngine {
   }
 
   static List<Nudge>? _charges(_Context c) {
-    final total = _sum(
-      c.thisMonth.where((t) => t.category == Category.charges),
-    );
+    final charges = c.thisMonth.where((t) => t.category == Category.charges);
+    final total = _sum(charges);
     if (total < 10000) return null;
     return [
       Nudge(
         id: 'charges',
         kind: NudgeKind.headsUp,
         priority: 70,
-        category: Category.charges,
+        picture: CountPicture(
+          CountScene.coins,
+          count: charges.length,
+          label: '${charges.length} charge${charges.length == 1 ? '' : 's'}',
+        ),
         title: '${_r(total)} in bank charges',
         body:
             'Minimum-balance and SMS fees are often avoidable. Worth a call '
@@ -492,16 +561,19 @@ abstract final class NudgeEngine {
   }
 
   static List<Nudge>? _invested(_Context c) {
-    final total = _sum(
-      c.thisMonth.where((t) => t.category == Category.investment),
-    );
+    final made = c.thisMonth.where((t) => t.category == Category.investment);
+    final total = _sum(made);
     if (total <= 0) return null;
     return [
       Nudge(
         id: 'invested',
         kind: NudgeKind.win,
         priority: 63,
-        category: Category.investment,
+        picture: CountPicture(
+          CountScene.trees,
+          count: made.length,
+          label: '${made.length} investment${made.length == 1 ? '' : 's'}',
+        ),
         title: '${_r(total)} invested this month',
         body: 'Future you says thanks. Keep it going.',
       ),
@@ -517,11 +589,30 @@ abstract final class NudgeEngine {
           t.date.day == c.now.day,
     );
     if (today) return null;
+    final week = [
+      for (var back = 6; back >= 0; back--)
+        DateTime(c.now.year, c.now.month, c.now.day - back),
+    ];
     return [
-      const Nudge(
+      Nudge(
         id: 'no-spend',
         kind: NudgeKind.win,
         priority: 61,
+        picture: TowersPicture(
+          values: [
+            for (final d in week)
+              _sum(
+                c.spends.where(
+                  (t) =>
+                      t.date.year == d.year &&
+                      t.date.month == d.month &&
+                      t.date.day == d.day,
+                ),
+              ),
+          ],
+          labels: [for (final d in week) 'MTWTFSS'[d.weekday - 1]],
+          lit: const {6},
+        ),
         title: 'No spending today so far',
         body: 'A quiet day for your wallet. Those add up too.',
       ),
@@ -530,15 +621,23 @@ abstract final class NudgeEngine {
 
   static List<Nudge>? _biggest(_Context c) {
     if (c.thisMonth.length < 5) return null;
-    final t = c.thisMonth.reduce(
-      (a, b) => a.amountPaise >= b.amountPaise ? a : b,
-    );
+    final most = [...c.thisMonth]
+      ..sort((a, b) => b.amountPaise.compareTo(a.amountPaise));
+    final t = most.first;
+    // The five largest, tallest in the middle.
+    final row = [
+      for (final i in const [3, 1, 0, 2, 4]) most[i].amountPaise,
+    ];
     return [
       Nudge(
         id: 'biggest',
         kind: NudgeKind.fun,
         priority: 35,
-        category: t.category,
+        picture: TowersPicture(
+          values: row,
+          labels: [for (final p in row) _r(p)],
+          lit: const {2},
+        ),
         title: 'Biggest payment: ${_r(t.amountPaise)}',
         body: 'To ${t.payee} on ${t.date.day} ${formatMonth(t.date)}.',
       ),
@@ -596,7 +695,7 @@ class _Context {
     // The same point in the previous cycle, for fair comparisons.
     final cut = lastMonthStart.add(now.difference(start));
     // Last month may be shorter: never run on into this one.
-    final lastCut = cut.isBefore(start)
+    lastCut = cut.isBefore(start)
         ? cut
         : start.subtract(const Duration(minutes: 1));
     thisMonth = [
@@ -627,6 +726,9 @@ class _Context {
   late final List<Transaction> thisMonth;
   late final List<Transaction> lastMonthSoFar;
   late final DateTime lastMonthStart;
+
+  /// Where last month is cut off to compare with now.
+  late final DateTime lastCut;
   late final int spent;
   late final int daysInMonth;
 
