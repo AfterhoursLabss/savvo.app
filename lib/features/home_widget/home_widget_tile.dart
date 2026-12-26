@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
+import '../../widgets/savvo_sheet.dart';
 import '../../widgets/toast.dart';
 import 'home_widget_source.dart';
 
@@ -84,23 +85,16 @@ class _HomeWidgetTileState extends State<HomeWidgetTile>
     await _explain();
   }
 
-  Future<void> _explain() => showCupertinoDialog<void>(
-    context: context,
-    barrierDismissible: true,
-    builder: (context) => CupertinoAlertDialog(
-      title: const Text('Add it from your home screen'),
-      content: const Text(
-        'Press and hold an empty spot on your home screen, tap Widgets, then '
-        'find Savvo.',
-      ),
-      actions: [
-        CupertinoDialogAction(
-          isDefaultAction: true,
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('OK'),
-        ),
-      ],
-    ),
+  Future<void> _explain() => askSheet(
+    context,
+    title: 'Add it from your home screen',
+    points: const [
+      SheetPoint.step('Press and hold an empty spot on your home screen'),
+      SheetPoint.step('Tap Widgets'),
+      SheetPoint.step('Find Savvo and drag it out'),
+    ],
+    yes: 'OK',
+    no: null,
   );
 
   @override

@@ -11,6 +11,7 @@ import '../../widgets/category_tile.dart';
 import '../../widgets/flow_arrow.dart';
 import '../../widgets/transaction_row.dart' show categoryHeroTag;
 import 'activity_screen.dart' show deleteWithUndo;
+import 'note_sheet.dart';
 import '../../widgets/savvo_button.dart';
 import '../../widgets/section_note.dart';
 import '../../widgets/ruled_section.dart';
@@ -47,34 +48,7 @@ class TransactionDetailScreen extends StatelessWidget {
 
   Future<void> _editNote(BuildContext context, Transaction t) async {
     final store = AppScope.read(context);
-    final controller = TextEditingController(text: t.note);
-    final note = await showCupertinoDialog<String>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('Note'),
-        content: Padding(
-          padding: const EdgeInsets.only(top: SavvoSpacing.sm),
-          child: CupertinoTextField(
-            controller: controller,
-            decoration: savvoFieldDecoration,
-            autofocus: true,
-            placeholder: 'Add a note',
-          ),
-        ),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          CupertinoDialogAction(
-            isDefaultAction: true,
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-    controller.dispose();
+    final note = await showNoteSheet(context, t.note ?? '');
     if (note != null) await store.update(t.copyWith(note: note));
   }
 

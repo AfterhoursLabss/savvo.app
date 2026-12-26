@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/theme/theme.dart';
 import '../../widgets/section_note.dart';
 import '../permissions/tracking_access.dart';
 import 'usage_watch.dart';
 import '../../widgets/ruled_section.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Asking about money sent with payment apps (Android only), on the
 /// Permissions page: shows whether Usage access is on and opens the system
@@ -20,35 +20,31 @@ class UsageSettingsSection extends StatelessWidget {
       await watch.openAccessSettings();
       return;
     }
-    final ok = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('Ask about money you send?'),
-        content: const Padding(
-          padding: EdgeInsets.only(top: SavvoSpacing.xs),
-          child: Text(
-            "Google Pay and PhonePe don't alert you about money you send. "
-            'With Usage access, Savvo sees when a payment app was open and, '
-            'if nothing was logged, asks on Home whether you paid. It never '
-            'sees the screen, and nothing is uploaded.\n\n'
-            'Turn Savvo on in the next screen.',
-            textAlign: TextAlign.left,
-          ),
+    final ok = await askSheet(
+      context,
+      title: 'Ask about money you send?',
+      message:
+          'Google Pay and PhonePe don\'t alert you about money you send. With '
+          'Usage access, Savvo can ask you.',
+      points: const [
+        SheetPoint(
+          'Sees when a payment app was open and, if nothing was logged, asks '
+          'on Home whether you paid',
+          icon: CupertinoIcons.arrow_up_right,
         ),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now'),
-          ),
-          CupertinoDialogAction(
-            isDefaultAction: true,
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Open settings'),
-          ),
-        ],
-      ),
+        SheetPoint(
+          'Never sees what was on the screen',
+          icon: CupertinoIcons.eye_slash,
+        ),
+        SheetPoint(
+          'Stays on this phone. Nothing is uploaded',
+          icon: CupertinoIcons.lock_shield,
+        ),
+      ],
+      note: 'Turn Savvo on in the next screen.',
+      yes: 'Open settings',
     );
-    if (ok == true) await watch.openAccessSettings();
+    if (ok) await watch.openAccessSettings();
   }
 
   @override

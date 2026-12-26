@@ -13,6 +13,7 @@ import 'export_report.dart';
 import 'export_service.dart';
 import '../../widgets/savvo_button.dart';
 import '../../widgets/ruled_section.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Opens the export screen on the current tab's stack.
 void openExportScreen(BuildContext context) {
@@ -423,65 +424,42 @@ Future<(DateTime, DateTime)?> showDateRangeSheet(
 }) {
   var from = initial.$1;
   var to = initial.$2.isAfter(max) ? max : initial.$2;
-  return showCupertinoModalPopup<(DateTime, DateTime)>(
-    context: context,
-    builder: (context) {
-      Widget wheel(DateTime value, ValueChanged<DateTime> onChanged) =>
-          SizedBox(
-            height: 150,
-            child: CupertinoDatePicker(
-              mode: CupertinoDatePickerMode.date,
-              initialDateTime: value,
-              maximumDate: max,
-              minimumDate: DateTime(max.year - 5),
-              onDateTimeChanged: onChanged,
-            ),
-          );
-      return Container(
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  CupertinoButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
-                  ),
-                  const Spacer(),
-                  CupertinoButton(
-                    onPressed: () => Navigator.pop(context, (from, to)),
-                    child: const Text('Done'),
-                  ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SavvoSpacing.lg,
-                ),
-                child: Text(
-                  'From',
-                  style: SavvoText.sectionHeader.resolve(context),
-                ),
-              ),
-              wheel(from, (d) => from = d),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SavvoSpacing.lg,
-                ),
-                child: Text(
-                  'To',
-                  style: SavvoText.sectionHeader.resolve(context),
-                ),
-              ),
-              wheel(to, (d) => to = d),
-            ],
-          ),
+  Widget wheel(
+    BuildContext context,
+    String label,
+    DateTime value,
+    ValueChanged<DateTime> onChanged,
+  ) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.sm),
+        child: Text(label, style: SavvoText.sectionHeader.resolve(context)),
+      ),
+      SizedBox(
+        height: 140,
+        child: CupertinoDatePicker(
+          mode: CupertinoDatePickerMode.date,
+          selectionOverlayBuilder: WheelRules.column,
+          initialDateTime: value,
+          maximumDate: max,
+          minimumDate: DateTime(max.year - 5),
+          onDateTimeChanged: onChanged,
         ),
-      );
-    },
+      ),
+    ],
+  );
+
+  return showWheelSheet<(DateTime, DateTime)>(
+    context,
+    title: 'Pick dates',
+    initial: (from, to),
+    wheel: (context, onChanged) => Column(
+      children: [
+        wheel(context, 'From', from, (d) => onChanged((from = d, to))),
+        const SizedBox(height: SavvoSpacing.xs),
+        wheel(context, 'To', to, (d) => onChanged((from, to = d))),
+      ],
+    ),
   );
 }

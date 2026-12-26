@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/theme/theme.dart';
 import '../../widgets/section_note.dart';
 import '../permissions/tracking_access.dart';
 import 'notification_sync.dart';
 import 'payment_apps.dart';
 import '../../widgets/ruled_section.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Reading payment app notifications (Android only), on the Permissions
 /// page: shows whether Notification access is on and opens the system screen
@@ -21,34 +21,28 @@ class NotificationSettingsSection extends StatelessWidget {
       await sync.openAccessSettings();
       return;
     }
-    final ok = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('Catch payments without an SMS?'),
-        content: Padding(
-          padding: const EdgeInsets.only(top: SavvoSpacing.xs),
-          child: Text(
-            'Banks skip SMS for small UPI payments. Savvo can log them from '
-            "these apps' alerts instead: ${paymentAppNames()}.\n\n"
-            'No other app is read, and nothing is uploaded. Turn Savvo on in '
-            'the next screen.',
-            textAlign: TextAlign.left,
-          ),
+    final ok = await askSheet(
+      context,
+      title: 'Catch payments without an SMS?',
+      points: [
+        const SheetPoint(
+          'Logs the small UPI payments banks don\'t text about, from payment '
+          'app alerts',
+          icon: CupertinoIcons.bell,
         ),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now'),
-          ),
-          CupertinoDialogAction(
-            isDefaultAction: true,
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Open settings'),
-          ),
-        ],
-      ),
+        SheetPoint(
+          'Reads only ${paymentAppNames()}',
+          icon: CupertinoIcons.app_badge,
+        ),
+        const SheetPoint(
+          'Stays on this phone. Nothing is uploaded',
+          icon: CupertinoIcons.lock_shield,
+        ),
+      ],
+      note: 'Turn Savvo on in the next screen.',
+      yes: 'Open settings',
     );
-    if (ok == true) await sync.openAccessSettings();
+    if (ok) await sync.openAccessSettings();
   }
 
   @override

@@ -8,7 +8,7 @@ import '../sms/sms_sync.dart';
 enum TrackingAccess {
   /// Reading bank SMS.
   sms(
-    icon: CupertinoIcons.chat_bubble_text_fill,
+    icon: CupertinoIcons.chat_bubble_text,
     title: 'Bank SMS',
     benefit:
         'Logs UPI, card and bank payments for you as the bank texts. Reads '
@@ -17,7 +17,7 @@ enum TrackingAccess {
 
   /// Notification access, for payment app alerts.
   alerts(
-    icon: CupertinoIcons.bell_fill,
+    icon: CupertinoIcons.bell,
     title: 'Payment app alerts',
     benefit:
         'Catches small payments banks don\'t text about, like a ₹20 chai. '
@@ -39,7 +39,7 @@ enum TrackingAccess {
     required this.benefit,
   });
 
-  /// Badge icon.
+  /// Its icon, outlined like the ones in Settings.
   final IconData icon;
 
   /// What it is, in the user's words.

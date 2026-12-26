@@ -8,6 +8,7 @@ import '../../widgets/section_note.dart';
 import '../sms/sms_sync.dart';
 import 'reminders.dart';
 import '../../widgets/ruled_section.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Settings section for Savvo's own notifications: the "saved" confirmation,
 /// the evening reminder with its time, and new recaps.
@@ -34,25 +35,23 @@ class ReminderSettingsSection extends StatelessWidget {
   Future<void> _pickTime(BuildContext context) async {
     HapticFeedback.lightImpact();
     final settings = SettingsScope.read(context);
-    final before = settings.eveningReminderMinutes;
-    var minutes = before;
-    await showCupertinoModalPopup<void>(
-      context: context,
-      builder: (context) => Container(
-        height: 280,
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        child: SafeArea(
-          top: false,
-          child: CupertinoDatePicker(
-            mode: CupertinoDatePickerMode.time,
-            initialDateTime: _at(before),
-            onDateTimeChanged: (t) => minutes = t.hour * 60 + t.minute,
-          ),
+    final picked = await showWheelSheet<int>(
+      context,
+      title: 'Reminder time',
+      message: 'Android may show it a little later.',
+      initial: settings.eveningReminderMinutes,
+      action: 'Save',
+      wheel: (context, onChanged) => SizedBox(
+        height: sheetWheelHeight,
+        child: CupertinoDatePicker(
+          mode: CupertinoDatePickerMode.time,
+          selectionOverlayBuilder: WheelRules.column,
+          initialDateTime: _at(settings.eveningReminderMinutes),
+          onDateTimeChanged: (t) => onChanged(t.hour * 60 + t.minute),
         ),
       ),
     );
-    // Saved once, when the picker closes, so scrolling doesn't reschedule.
-    if (minutes != before) await settings.setEveningReminderMinutes(minutes);
+    if (picked != null) await settings.setEveningReminderMinutes(picked);
   }
 
   static DateTime _at(int minutes) =>
@@ -151,30 +150,11 @@ class ReminderAccessSection extends StatelessWidget {
 
 /// Android won't show Savvo's prompt any more: says where to allow
 /// notifications. True when the user wants to go there now.
-Future<bool> explainBlockedNotifications(BuildContext context) async {
-  final open = await showCupertinoDialog<bool>(
-    context: context,
-    builder: (context) => CupertinoAlertDialog(
-      title: const Text('Allow notifications in Settings'),
-      content: const Padding(
-        padding: EdgeInsets.only(top: SavvoSpacing.xs),
-        child: Text(
-          'Android has notifications turned off for Savvo. Turn them on in '
-          'the next screen, then come back.',
-        ),
-      ),
-      actions: [
-        CupertinoDialogAction(
-          onPressed: () => Navigator.pop(context, false),
-          child: const Text('Not now'),
-        ),
-        CupertinoDialogAction(
-          isDefaultAction: true,
-          onPressed: () => Navigator.pop(context, true),
-          child: const Text('Open settings'),
-        ),
-      ],
-    ),
-  );
-  return open ?? false;
-}
+Future<bool> explainBlockedNotifications(BuildContext context) => askSheet(
+  context,
+  title: 'Allow notifications in Settings',
+  message:
+      'Android has notifications turned off for Savvo. Turn them on in the '
+      'next screen, then come back.',
+  yes: 'Open settings',
+);

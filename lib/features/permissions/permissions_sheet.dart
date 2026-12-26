@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import '../../core/theme/theme.dart';
 import '../../data/app_scope.dart';
 import '../../data/settings_store.dart';
+import '../../widgets/ruled_section.dart';
 import '../../widgets/savvo_button.dart';
+import '../../widgets/savvo_sheet.dart';
 import '../app_usage/usage_watch.dart';
 import '../home/widgets/action_pill.dart';
 import '../notifications/notification_sync.dart';
@@ -69,76 +71,33 @@ class PermissionsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     showPendingSmsReport(context);
     final allOn = !items.any((a) => a.isMissing(context));
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.9,
-      ),
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(SavvoRadius.sheet),
+    return SavvoSheet(
+      title: allOn ? 'You\'re all set' : 'Help Savvo catch every payment',
+      message: allOn
+          ? 'Savvo will take it from here.'
+          : 'Some payments may be missed until these are on.',
+      actions: [
+        SavvoButton(
+          label: allOn ? 'Done' : 'Not now',
+          style: allOn ? SavvoButtonStyle.primary : SavvoButtonStyle.tinted,
+          onPressed: () => Navigator.of(context).pop(),
         ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            SavvoSpacing.lg,
-            SavvoSpacing.xl,
-            SavvoSpacing.lg,
-            SavvoSpacing.md,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Scrolls on small phones and with large text; the button
-              // below stays in reach.
-              Flexible(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        allOn
-                            ? 'You\'re all set'
-                            : 'Help Savvo catch every payment',
-                        style: SavvoText.title.resolve(context),
-                      ),
-                      const SizedBox(height: SavvoSpacing.xxs),
-                      Text(
-                        allOn
-                            ? 'Savvo will take it from here.'
-                            : 'Some payments may be missed until these are on.',
-                        style: SavvoText.secondary.resolve(context),
-                      ),
-                      const SizedBox(height: SavvoSpacing.lg),
-                      for (final a in items)
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            bottom: SavvoSpacing.lg,
-                          ),
-                          child: _AccessRow(
-                            access: a,
-                            on: !a.isMissing(context),
-                            onTurnOn: () => _turnOn(context, a),
-                          ),
-                        ),
-                      const PrivacyNote(),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: SavvoSpacing.md),
-              SavvoButton(
-                label: allOn ? 'Done' : 'Not now',
-                style: allOn
-                    ? SavvoButtonStyle.primary
-                    : SavvoButtonStyle.tinted,
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
-          ),
-        ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final a in items) ...[
+            const Rule(),
+            _AccessRow(
+              access: a,
+              on: !a.isMissing(context),
+              onTurnOn: () => _turnOn(context, a),
+            ),
+          ],
+          const Rule(),
+          const SizedBox(height: SavvoSpacing.md),
+          const PrivacyNote(),
+        ],
       ),
     );
   }
@@ -158,70 +117,78 @@ class _AccessRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: SavvoSize.badge,
-          height: SavvoSize.badge,
-          decoration: const BoxDecoration(
-            color: SavvoColors.mint,
-            shape: BoxShape.circle,
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: SavvoSpacing.xs,
+        bottom: SavvoSpacing.sm,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: SavvoSpacing.minTapTarget,
+            child: Icon(access.icon, size: 22, color: accent),
           ),
-          child: Icon(
-            access.icon,
-            size: SavvoSize.badgeIcon,
-            color: SavvoColors.onTile,
-          ),
-        ),
-        const SizedBox(width: SavvoSpacing.sm),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                access.title,
-                style: SavvoText.body
-                    .copyWith(fontWeight: FontWeight.w600)
-                    .resolve(context),
-              ),
-              const SizedBox(height: SavvoSpacing.xxs),
-              Text(access.benefit, style: SavvoText.caption.resolve(context)),
-              const SizedBox(height: SavvoSpacing.xs),
-              if (on)
-                Row(
-                  children: [
-                    Icon(
-                      CupertinoIcons.checkmark_circle_fill,
-                      size: SavvoSize.badgeIcon,
-                      color: accent,
-                    ),
-                    const SizedBox(width: SavvoSpacing.xxs),
-                    Text(
-                      'On',
-                      style: SavvoText.caption
-                          .copyWith(color: accent, fontWeight: FontWeight.w600)
-                          .resolve(context),
-                    ),
-                  ],
-                )
-              else
-                Semantics(
-                  label: 'Turn on ${access.title}',
-                  child: ActionPill(
-                    label: 'Turn on',
-                    fill: accent,
-                    ink: CupertinoDynamicColor.resolve(
-                      SavvoColors.onAccent,
-                      context,
-                    ),
-                    onTap: onTurnOn,
+          const SizedBox(width: SavvoSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: SavvoSpacing.minTapTarget,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          access.title,
+                          style: SavvoText.bodyStrong.resolve(context),
+                        ),
+                      ),
+                      const SizedBox(width: SavvoSpacing.xs),
+                      if (on) ...[
+                        Icon(
+                          CupertinoIcons.checkmark_alt,
+                          size: SavvoSize.badgeIcon,
+                          color: accent,
+                        ),
+                        const SizedBox(width: SavvoSpacing.xxs),
+                        Text(
+                          'On',
+                          style: SavvoText.caption
+                              .copyWith(
+                                color: SavvoColors.deepMint,
+                                fontWeight: FontWeight.w600,
+                              )
+                              .resolve(context),
+                        ),
+                      ] else
+                        Semantics(
+                          label: 'Turn on ${access.title}',
+                          child: ActionPill(
+                            label: 'Turn on',
+                            fill: accent,
+                            ink: CupertinoDynamicColor.resolve(
+                              SavvoColors.onAccent,
+                              context,
+                            ),
+                            onTap: onTurnOn,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-            ],
+                const SizedBox(height: SavvoSpacing.xxs),
+                Text(
+                  access.benefit,
+                  style: SavvoText.secondary.resolve(context),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

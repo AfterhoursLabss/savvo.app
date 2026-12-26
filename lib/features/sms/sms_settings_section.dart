@@ -11,6 +11,7 @@ import 'sms_importer.dart';
 import 'sms_sync.dart';
 import '../../widgets/dots_loader.dart';
 import '../../widgets/ruled_section.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Turns bank SMS reading on or off, on the Permissions page. Hidden on
 /// iPhone (no SMS access there).
@@ -19,32 +20,26 @@ class SmsSettingsSection extends StatelessWidget {
   const SmsSettingsSection({super.key});
 
   Future<void> _turnOn(BuildContext context) async {
-    final ok = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('Log payments from bank SMS?'),
-        content: const Padding(
-          padding: EdgeInsets.only(top: SavvoSpacing.xs),
-          child: Text(
-            'Savvo reads only messages from banks (never personal chats), '
-            'right here on your phone. Nothing is uploaded. It will add your '
-            'last 6 months of payments now.',
-          ),
+    final ok = await askSheet(
+      context,
+      title: 'Log payments from bank SMS?',
+      points: const [
+        SheetPoint(
+          'Reads only messages from banks, never personal chats',
+          icon: CupertinoIcons.chat_bubble_text,
         ),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now'),
-          ),
-          CupertinoDialogAction(
-            isDefaultAction: true,
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Allow'),
-          ),
-        ],
-      ),
+        SheetPoint(
+          'Stays on this phone. Nothing is uploaded',
+          icon: CupertinoIcons.lock_shield,
+        ),
+        SheetPoint(
+          'Adds your last 6 months of payments now',
+          icon: CupertinoIcons.clock,
+        ),
+      ],
+      yes: 'Allow',
     );
-    if (ok != true || !context.mounted) return;
+    if (!ok || !context.mounted) return;
     await turnOnBankSms(context);
   }
 
@@ -152,36 +147,21 @@ Future<void> turnOnBankSms(BuildContext context) async {
 /// installed from a file) Android blocked the prompt as a "restricted
 /// setting". Explain both and offer the App info page.
 Future<void> _explainBlocked(BuildContext context, SmsSync sync) async {
-  final open = await showCupertinoDialog<bool>(
-    context: context,
-    builder: (context) => CupertinoAlertDialog(
-      title: const Text('Allow SMS in Settings'),
-      content: const Padding(
-        padding: EdgeInsets.only(top: SavvoSpacing.xs),
-        child: Text(
-          'Android didn\'t give Savvo SMS access. If Savvo was installed '
-          'from a file, Android blocks it until you allow it:\n\n'
-          '1. Tap Open settings\n'
-          '2. Tap ⋮ (top right) → Allow restricted settings\n'
-          '3. Permissions → SMS → Allow\n\n'
-          'Then come back; Savvo finishes the rest.',
-          textAlign: TextAlign.left,
-        ),
-      ),
-      actions: [
-        CupertinoDialogAction(
-          onPressed: () => Navigator.pop(context, false),
-          child: const Text('Not now'),
-        ),
-        CupertinoDialogAction(
-          isDefaultAction: true,
-          onPressed: () => Navigator.pop(context, true),
-          child: const Text('Open settings'),
-        ),
-      ],
-    ),
+  final open = await askSheet(
+    context,
+    title: 'Allow SMS in Settings',
+    message:
+        'Android didn\'t give Savvo SMS access. If Savvo was installed from a '
+        'file, Android blocks it until you allow it.',
+    points: const [
+      SheetPoint.step('Tap Open settings'),
+      SheetPoint.step('Tap ⋮ at the top right, then Allow restricted settings'),
+      SheetPoint.step('Permissions → SMS → Allow'),
+    ],
+    note: 'Then come back. Savvo finishes the rest.',
+    yes: 'Open settings',
   );
-  if (open == true) await sync.openSettingsToGrant();
+  if (open) await sync.openSettingsToGrant();
 }
 
 void _report(BuildContext context, SmsImportResult? r) {
