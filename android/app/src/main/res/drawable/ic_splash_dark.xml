@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dark-mode splash mark: dark green top, mint bottom on Ink. -->
+<!-- Dark-mode splash mark: dark green top, mint bottom on the night sky. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
     <group android:translateX="22" android:translateY="22">
         <path android:pathData="M6.165,34.928L24.598,43.343L53.578,17.496A26,26 0,0 0,6.165 34.928Z"
-            android:fillColor="#1F5A45" android:fillAlpha="1"/>
+            android:fillColor="#2F8E6D" android:fillAlpha="1"/>
         <path android:pathData="M7.409,40.443L25.402,48.657L55.804,21.542A26,26 0,1 1,7.409 40.443Z"
             android:fillColor="#A8E6CF"/>
     </group>

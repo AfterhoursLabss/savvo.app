@@ -5,15 +5,12 @@ import 'package:flutter/foundation.dart'
 
 import '../../core/app_version.dart';
 import '../../core/format/currency.dart';
-import '../../core/strings.dart';
 import '../../core/theme/theme.dart';
 import '../../data/category_store.dart';
 import '../../data/models/category.dart';
 import '../../data/month_cycle.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/amount_dialog.dart';
-import '../../widgets/savvo_mark.dart';
-import '../../widgets/savvo_wordmark.dart';
 import '../categories/categories_screen.dart';
 import '../export/export_screen.dart';
 import '../permissions/permissions_screen.dart';
@@ -26,6 +23,7 @@ import '../unlocks/unlock_flow.dart';
 import '../unlocks/unlocks.dart';
 import 'money_editors.dart';
 import 'widgets/appearance_picker.dart';
+import 'widgets/brand_footer.dart';
 import 'widgets/font_picker.dart';
 import '../../widgets/ruled_section.dart';
 
@@ -188,14 +186,14 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const _BrandHeader(),
               const RuledSection(
                 header: Text('About'),
                 children: [_VersionTile()],
               ),
+              const BrandFooter(),
             ],
           ),
-          const SliverBottomInset(),
+          const SliverBottomInset(color: SavvoColors.street),
         ],
       ),
     );
@@ -232,31 +230,6 @@ class _SoonTile extends StatelessWidget {
       leading: leading,
       title: Text(title),
       additionalInfo: const Text('Soon'),
-    );
-  }
-}
-
-/// Logo, wordmark (with what Savvo is) and tagline above the About section. Tap the logo and
-/// its tick dips and rises.
-class _BrandHeader extends StatelessWidget {
-  const _BrandHeader();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: SavvoSpacing.xl),
-      child: Column(
-        children: [
-          const SavvoLogo(size: 88),
-          const SizedBox(height: SavvoSpacing.sm),
-          const SavvoWordmark(),
-          const SizedBox(height: SavvoSpacing.xs),
-          Text(
-            AppStrings.appTagline,
-            style: SavvoText.caption.resolve(context),
-          ),
-        ],
-      ),
     );
   }
 }

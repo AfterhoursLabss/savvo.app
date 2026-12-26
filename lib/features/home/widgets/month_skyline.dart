@@ -9,6 +9,8 @@ import '../../../core/theme/theme.dart';
 import '../../../data/transaction_store.dart';
 import '../../../widgets/animated_rupees.dart';
 import '../../../widgets/savvo_mark.dart';
+import '../../../widgets/skyline.dart';
+import '../../intro/launch_keys.dart';
 import '../../tour/progress_sheet.dart';
 import '../../tour/tour_keys.dart';
 
@@ -86,7 +88,7 @@ class _MonthSkylineState extends State<MonthSkyline>
   );
 
   late List<double> _fromHeights = List.filled(widget.days.length, 0);
-  late List<double> _toHeights = _heights(widget.days);
+  late List<double> _toHeights = SkylineData.heightsOf(widget.days);
   late double _sunFrom = _today.toDouble();
 
   int get _today {
@@ -103,13 +105,6 @@ class _MonthSkylineState extends State<MonthSkyline>
       _sunFrom +
       (_selected - _sunFrom) * Curves.easeOutCubic.transform(_glide.value);
 
-  /// Each day's height, 0 to 1. Softened, so one rent payment doesn't
-  /// flatten every other day; the exact amount is a tap away.
-  static List<double> _heights(List<DaySpend> days) {
-    final most = days.fold(1, (m, d) => math.max(m, d.paise));
-    return [for (final d in days) math.pow(d.paise / most, 0.62).toDouble()];
-  }
-
   @override
   void initState() {
     super.initState();
@@ -119,7 +114,7 @@ class _MonthSkylineState extends State<MonthSkyline>
   @override
   void didUpdateWidget(MonthSkyline old) {
     super.didUpdateWidget(old);
-    final next = _heights(widget.days);
+    final next = SkylineData.heightsOf(widget.days);
     if (old.days.length != next.length ||
         old.days.first.day != widget.days.first.day) {
       // A new month: start over.
@@ -146,9 +141,7 @@ class _MonthSkylineState extends State<MonthSkyline>
 
   /// Height of day [i] at [t] of the rise; later days start a little later.
   double _heightAt(int i, double t) {
-    final start = i / _toHeights.length * 0.45;
-    final local = ((t - start) / 0.55).clamp(0.0, 1.0);
-    final eased = Curves.easeOutCubic.transform(local);
+    final eased = SkylinePainter.risen(i, _toHeights.length, t);
     return _fromHeights[i] + (_toHeights[i] - _fromHeights[i]) * eased;
   }
 
@@ -209,7 +202,10 @@ class _MonthSkylineState extends State<MonthSkyline>
                       ),
                       if (widget.showXp) const XpChip(),
                       const SizedBox(width: SavvoSpacing.sm),
-                      SavvoLogo(size: 32, onMint: !dark),
+                      KeyedSubtree(
+                        key: LaunchKeys.logo,
+                        child: const SavvoLogo(size: 32, onSky: true),
+                      ),
                     ],
                   ),
                   const SizedBox(height: SavvoSpacing.lg),
@@ -276,22 +272,25 @@ class _MonthSkylineState extends State<MonthSkyline>
                     animation: Listenable.merge([_rise, _glide]),
                     builder: (context, _) => CustomPaint(
                       size: Size(box.maxWidth, MonthSkyline.skylineHeight),
-                      painter: _SkylinePainter(
+                      painter: _SunPainter(
+                        at: _sun,
+                        days: widget.days.length,
+                        up: Curves.easeOutCubic.transform(_rise.value),
+                        moon: dark,
+                        color: c(SavvoColors.sunMoon),
+                      ),
+                      foregroundPainter: SkylinePainter(
                         heights: [
                           for (var i = 0; i < widget.days.length; i++)
                             _heightAt(i, _rise.value),
                         ],
                         payments: [for (final d in widget.days) d.payments],
                         today: _today,
-                        selected: _selected,
-                        sun: _sun,
-                        sunUp: Curves.easeOutCubic.transform(_rise.value),
-                        moon: dark,
+                        lit: {_selected},
                         building: c(SavvoColors.building),
-                        lit: c(SavvoColors.buildingLit),
+                        buildingLit: c(SavvoColors.buildingLit),
                         window: c(SavvoColors.sky),
                         windowLit: c(SavvoColors.windowLit),
-                        sunColor: c(SavvoColors.sunMoon),
                       ),
                     ),
                   ),
@@ -305,107 +304,36 @@ class _MonthSkylineState extends State<MonthSkyline>
   }
 }
 
-/// Draws the sun or moon, then a building per day in front of it.
-class _SkylinePainter extends CustomPainter {
-  _SkylinePainter({
-    required this.heights,
-    required this.payments,
-    required this.today,
-    required this.selected,
-    required this.sun,
-    required this.sunUp,
+/// Draws the sun, or the moon, over the day being looked at.
+class _SunPainter extends CustomPainter {
+  _SunPainter({
+    required this.at,
+    required this.days,
+    required this.up,
     required this.moon,
-    required this.building,
-    required this.lit,
-    required this.window,
-    required this.windowLit,
-    required this.sunColor,
+    required this.color,
   });
 
-  final List<double> heights;
-  final List<int> payments;
-  final int today;
-  final int selected;
-  final double sun;
-  final double sunUp;
+  /// The day it stands over, between two while it glides.
+  final double at;
+  final int days;
+
+  /// How far it has risen, 0 to 1.
+  final double up;
   final bool moon;
-  final Color building;
-  final Color lit;
-  final Color window;
-  final Color windowLit;
-  final Color sunColor;
+  final Color color;
 
-  /// An empty lot: a day with no spending, or one still to come.
-  static const _lot = 5.0;
-
-  /// The smallest building, tall enough for a window.
-  static const _smallest = 26.0;
-
-  /// Room left above the tallest building for the sun.
-  static const _headroom = 40.0;
-
-  static const _sunRadius = 22.0;
+  static const _radius = 22.0;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final slot = size.width / heights.length;
-    final paint = Paint()..isAntiAlias = true;
-    _paintSun(canvas, size, slot, paint);
-
-    final tallest = size.height - _headroom - _smallest;
-    final k = (slot / 12.6).clamp(0.8, 2.0);
-    for (final (i, h) in heights.indexed) {
-      final x = i * slot;
-      final height = h == 0
-          ? _lot
-          : _smallest * math.min(1, h * 8) + h * tallest;
-      final isLit = i == selected;
-      paint.color = isLit
-          ? lit
-          : i > today
-          ? building.withValues(alpha: 0.55)
-          : building;
-      final top = size.height - math.max(_lot, height);
-      canvas.drawRect(
-        Rect.fromLTRB(x, top, x + slot - (i > today ? 0 : 1.2), size.height),
-        paint,
-      );
-      if (h == 0) continue;
-      paint.color = isLit ? windowLit : window.withValues(alpha: 0.75);
-      _paintWindows(canvas, x, top, size.height, slot, k, payments[i], paint);
-    }
-  }
-
-  /// A window per payment, two to a floor, as many as fit.
-  void _paintWindows(
-    Canvas canvas,
-    double x,
-    double top,
-    double bottom,
-    double slot,
-    double k,
-    int count,
-    Paint paint,
-  ) {
-    final w = 2.8 * k, h = 5.0 * k, gap = 1.4 * k, floor = 9.0 * k;
-    final left = x + (slot - 1.2 - 2 * w - gap) / 2;
-    for (var n = 0; n < count; n++) {
-      final y = top + 7 * k + (n ~/ 2) * floor;
-      if (y + h > bottom - 3) return;
-      canvas.drawRect(
-        Rect.fromLTWH(left + (n % 2) * (w + gap), y, w, h),
-        paint,
-      );
-    }
-  }
-
-  void _paintSun(Canvas canvas, Size size, double slot, Paint paint) {
-    final t = (sun + 0.5) / heights.length;
-    const r = _sunRadius;
-    final x = ((sun + 0.5) * slot + 30).clamp(r + 14, size.width - r - 14);
+    final slot = size.width / days;
+    final t = (at + 0.5) / days;
+    const r = _radius;
+    final x = ((at + 0.5) * slot + 30).clamp(r + 14, size.width - r - 14);
     // Low at both ends of the month, high in the middle; rises once.
-    final y = r + 10 + (1 - math.sin(math.pi * t)) * 34 + (1 - sunUp) * 80;
-    paint.color = sunColor.withValues(alpha: sunUp);
+    final y = r + 10 + (1 - math.sin(math.pi * t)) * 34 + (1 - up) * 80;
+    final paint = Paint()..color = color.withValues(alpha: up);
     final disc = Path()
       ..addOval(Rect.fromCircle(center: Offset(x.toDouble(), y), radius: r));
     canvas.drawPath(
@@ -426,5 +354,10 @@ class _SkylinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SkylinePainter old) => true;
+  bool shouldRepaint(_SunPainter old) =>
+      old.at != at ||
+      old.days != days ||
+      old.up != up ||
+      old.moon != moon ||
+      old.color != color;
 }

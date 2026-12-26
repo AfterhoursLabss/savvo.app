@@ -16,6 +16,7 @@ class SavvoLogo extends StatefulWidget {
     this.size = 64,
     this.interactive = true,
     this.onMint = false,
+    this.onSky = false,
   });
 
   /// Width (the mark is drawn in a square box).
@@ -27,6 +28,9 @@ class SavvoLogo extends StatefulWidget {
   /// Set when the logo sits on a mint surface (badges, mint tiles): the top
   /// half turns white, otherwise it would vanish into the mint.
   final bool onMint;
+
+  /// Set when the logo stands in Home's sky or one like it.
+  final bool onSky;
 
   @override
   State<SavvoLogo> createState() => _SavvoLogoState();
@@ -54,6 +58,7 @@ class _SavvoLogoState extends State<SavvoLogo>
         size: widget.size,
         drop: savvoMarkDrop(_c.value),
         onMint: widget.onMint,
+        onSky: widget.onSky,
       ),
     );
     if (!widget.interactive) return ExcludeSemantics(child: mark);
@@ -92,6 +97,7 @@ class SavvoMark extends StatelessWidget {
     this.size = 64,
     this.drop = 0,
     this.onMint = false,
+    this.onSky = false,
   });
 
   /// Width of the square box (the coin spans 52/64 of it).
@@ -103,6 +109,9 @@ class SavvoMark extends StatelessWidget {
   /// Use the white-topped variant for mint backgrounds.
   final bool onMint;
 
+  /// Use the variant for [SavvoColors.sky], which follows light and dark.
+  final bool onSky;
+
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
@@ -111,7 +120,10 @@ class SavvoMark extends StatelessWidget {
         drop: drop,
         top: onMint
             ? SavvoColors.logoTopOnMint
-            : CupertinoDynamicColor.resolve(SavvoColors.logoTop, context),
+            : CupertinoDynamicColor.resolve(
+                onSky ? SavvoColors.logoTopOnSky : SavvoColors.logoTop,
+                context,
+              ),
         // On mint the light-mode Deep Mint stays, even in dark mode.
         bottom: onMint
             ? SavvoColors.deepMint.color

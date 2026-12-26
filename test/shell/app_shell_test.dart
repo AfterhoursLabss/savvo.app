@@ -24,7 +24,7 @@ void main() {
     );
     // The launch logo plays first, then reveals the app.
     expect(find.text(AppStrings.appTagline), findsOneWidget);
-    expect(find.text('UPI expense\ntracker'), findsOneWidget);
+    expect(find.text('UPI expense tracker'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.appTagline), findsNothing);
 

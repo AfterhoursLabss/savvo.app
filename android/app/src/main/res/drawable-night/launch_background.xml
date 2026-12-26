@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/savvo_ink" />
+    <item android:drawable="@color/savvo_forest" />
     <item android:drawable="@drawable/ic_splash_dark" android:gravity="center"
         android:width="216dp" android:height="216dp" />
 </layer-list>

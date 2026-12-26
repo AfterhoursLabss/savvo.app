@@ -8,13 +8,20 @@ import '../core/theme/theme.dart';
 /// Put it last in every tab screen's `slivers`.
 class SliverBottomInset extends StatelessWidget {
   /// Creates the inset.
-  const SliverBottomInset({super.key});
+  const SliverBottomInset({super.key, this.color});
+
+  /// Colour behind the tab bar, when the page ends in a picture. Defaults to
+  /// the page's.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
-      child: SizedBox(
+      child: Container(
         height: MediaQuery.paddingOf(context).bottom + SavvoSpacing.md,
+        color: color == null
+            ? null
+            : CupertinoDynamicColor.resolve(color!, context),
       ),
     );
   }

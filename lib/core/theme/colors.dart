@@ -39,6 +39,12 @@ abstract final class SavvoColors {
   /// Upper half of the logo on mint backgrounds (app icon, launch intro).
   static const logoTopOnMint = Color(0xFFFFFFFF);
 
+  /// Top half of the logo on the [sky], where it stands for the sun.
+  static const logoTopOnSky = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFFFFFFF),
+    darkColor: Color(0xFF2F8E6D),
+  );
+
   // ---- Ink (text) ----------------------------------------------------------
 
   /// Primary text.
@@ -188,6 +194,15 @@ abstract final class SavvoColors {
     color: butter,
     darkColor: Color(0xFFFFE9A0),
   );
+
+  /// The street a city scene stands on.
+  static const street = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFF0B3226),
+    darkColor: Color(0xFF07211A),
+  );
+
+  /// Words on the [street].
+  static const onStreet = Color(0xFFF0FBF6);
 
   /// Track behind progress rings and bars.
   static const track = CupertinoDynamicColor.withBrightness(
