@@ -62,11 +62,13 @@ platform where the app can read SMS.
 | Accent colour | Mint #A8E6CF for the brand, icon and highlights; Deep Mint #17785A for text and buttons (pastel text on white is too faint to read) |
 | Category colours | The icon's own colour in lists; pastel tiles where you pick one: Peach #FFD6BA food, Lavender #CDB4F6 shopping, Sky #BFE3FF travel, Butter #FFF1B8 bills |
 | Ink | #1C1C1E for text and the dark app icon; #6C6C70 for secondary text |
-| Logo and app icon | Rising tick: mint (white on the icon) over Deep Mint, on a mint iOS squircle; dark variant dark green over mint on Ink. Wordmark "savvo" in lowercase, extra bold, with "UPI expense tracker" beside it after a thin rule (`SavvoWordmark`) |
+| Logo and app icon | Rising tick: mint (white on the icon) over Deep Mint, on a mint iOS squircle; dark variant dark green over mint on Ink. Wordmark "savvo" in lowercase Tenor Sans, with "UPI expense tracker" beside it after a thin rule (`SavvoWordmark`) |
 | Voice | Calm, friendly, short. Never scolds: "You're ₹800 over on food", not "You overspent!" |
 | Meaning colours | Red = overspent. Orange = close to budget. Green = on track. |
 | Backgrounds | One page colour everywhere: white, or deep forest #0B1A14 in dark mode. Rules and space separate things, not cards *(changed Dec 2026)* |
 | Illustration | One flat city. Home's skyline: a building per day, a window per payment, sun or moon. "Savvo noticed": shops, a water tank, scaffolding, bricks, all to scale from real figures; peach = heads up, mint = good news, butter = tip, lavender = fun fact |
+| Shared cards | 1080 × 1920, flat colour, one object each (bill, ticket, plate, postcard, film poster), Savvo's logo, Play link and code along the bottom |
+| Loading screen | The logo rises like the sun over the user's own month, then settles into Home. Settings ends with the same scene |
 | Text sizes | Large title 34, title 22, body 17, secondary 15, caption 13 |
 | Spacing | 8-point grid: 8, 16, 24, 32. Side margin 16 or 20. |
 | Tap targets | At least 44 × 44 points |
@@ -128,12 +130,14 @@ the user only taps if something is wrong.
 
 | Tab | Screen | What it shows | Key iOS elements |
 | --- | --- | --- | --- |
-| Home | Dashboard | This month's total over a skyline with a building per day (drag across to look at any day), what's left of the budget and of the monthly income (can go below zero), payments that need a category, money in, then "Savvo noticed" cards to swipe through, each with a small city scene drawn from its own figures (rule-based on device), 5 latest payments by day | Drag with haptics, swipe, list tiles |
+| Home | Dashboard | This month's total over a skyline with a building per day (drag across to look at any day), what's left of the budget and of the monthly income (can go below zero), payments that need a category, money in, then "Savvo noticed" cards to swipe through, each with a small city scene drawn from its own figures (rule-based on device) and a share button, 5 latest payments by day | Drag with haptics, swipe, list tiles |
 | Home | Quick add (+ button) | One field: type or speak "200 petrol"; Paid / Received switch; Today / Yesterday / pick a date; AI fills amount and category | Bottom sheet, mic button, date wheel, haptic on save |
 | Activity | Transactions | Payments grouped by day (out and in per day), search, filter by category and by money out / money in | Search field, segmented control, swipe left = change category, swipe right = delete |
 | Activity | Transaction detail | Amount, payee with direction arrow, category, note, where it came from (bank SMS, app alert or both), original SMS and alert text | Ruled list, context menu |
 | Insights | Reports | Week / Month / Year spend by category, AI summary in two sentences | Segmented control, bar chart |
 | Insights | Ask | "How much on food in November?" with the answer and matching payments | Chat-style sheet, suggested questions |
+| Insights | Recaps | Every past week, month and year as a picture made from the user's own payments. Weeks take turns between eight objects (bill, scorecard, train ticket, newspaper, cinema ticket, plate, mixtape, weather) and seven palettes, so none repeats for 56 weeks; twelve postcards; a yearly film poster from 15 Dec. Home mentions a new one until it's opened *(added Dec 2026)* | Grid, segmented control |
+| Anywhere | Share | A recap or a "Savvo noticed" card as others will see it. Amounts off unless switched on. Straight to WhatsApp, Instagram, X or Facebook, any other app, or saved as an image; carries the Play link and a code that opens it | Switch, share sheet |
 | Settings | Settings | Monthly income, month starts on (salary day), budgets, permissions, categories, banks detected, scan bank SMS, notifications (saved payments, evening reminder), iPhone Shortcut setup, usage stats, export to Excel/PDF, backup | Ruled list, switches |
 | (from Settings) | Permissions | Every permission in one place (bank SMS, payment app alerts, money you send, notifications): what it's for, on or off, and where to change it. Settings shows only "3 of 4 on", so explanations stay off the main list | Ruled list, privacy note |
 | (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional); the budget is an XP unlock (suggested at 70% of income when opened) | Page dots, one big button per screen |

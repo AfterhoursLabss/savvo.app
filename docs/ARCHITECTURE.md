@@ -28,14 +28,18 @@ lib/
     savvo_tab_bar.dart          Flat tab bar with centre + for Quick add (same on Android and iOS)
   features/
     home/                       Dashboard: month total over its skyline (MonthSkyline), what's left (LeftToSpend),
-                                nudges (Noticed; figures in nudge_picture.dart, drawn by NudgeScenePainter),
+                                nudges (Noticed; figures in nudge_picture.dart, drawn by NudgeScenePainter; NoticedCard
+                                to share one),
                                 "Missing amount" questions (balance_gaps.dart), latest by day
     activity/                   Transactions list (filters, swipe, context menu) + transaction detail
     insights/                   Reports (Week / Month / Year by category, vs previous period)
     quick_add/                  Quick add sheet + rule-based phrase parser + home screen widget launches
     review/                     Card-by-card review of payments that need a category check
     export/                     Export report model + Excel/PDF builders + share (Settings → Export)
-    intro/                      Animated logo played once at launch
+    intro/                      Loading screen: sunrise over the user's month, settling into Home's skyline
+    recap/                      Recaps of a week, month and year: figures (Recap), which are out (RecapShelf), eight
+                                weekly designs, twelve postcards, the yearly poster; list (Insights) and Home's line
+    share/                      ShareCard (drawing → PNG), its footer with the Play link, share screen, ShareBridge
     categories/                 Categories screen, editor (custom categories), applyCategory (learn + toast)
     sms/                        Bank SMS: parser, importer (de-dup), SMS ↔ notification matching, sync service,
                                 Android source, Settings UI
@@ -50,7 +54,7 @@ lib/
     settings/                   Appearance, budget, about; money_editors.dart (budget and payday pickers)
     tour/                       Product tour, getting-started quests, XP, levels and badges
     unlocks/                    XP unlocks: catalogue + milestones, locked sheet, claim flow, celebration
-  widgets/                      Shared widgets: rows, RuledSection, tiles, Pressable, RupeeFigure, FadeSlideIn,
+  widgets/                      Shared widgets: FlatPen and Skyline (drawing), rows, RuledSection, tiles, Pressable, RupeeFigure, FadeSlideIn,
                                 toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal, confetti
 packages/savvo_sms/             Local Android plugin that reads the SMS inbox, so the background task can too
 branding/                       Logo SVGs, HTML sources and rendered cover/poster/store graphics
@@ -97,6 +101,18 @@ When parser rules improve, bump `_categorizerVersion` in `main.dart`: on upgrade
 (`lib/features/sms/sms_repair.dart`) re-reads stored SMS (direction, amount, cash names) and the inbox is
 scanned once more. Totals always go through `Transaction.countsAsSpend` / `countsAsIncome`, which leave out
 payments marked `excluded` (schema 4).
+
+## Sharing a card (Android)
+
+```
+RecapCard / NoticedCard (ShareCard.toPng, 1080 × 1920) → ShareScreen → ShareBridge
+   → ShareBridge.kt: WhatsApp, Instagram, X or Facebook directly (CardFileProvider, that one picture, cache only)
+                     or MediaStore, Pictures/Savvo (Android 10+, no permission needed)
+   → share_plus: any other app, and everything on iOS
+```
+
+The apps are looked up by package name (`<queries>` in the manifest); add one there and in `ShareBridge.APPS`.
+Instagram and Facebook ignore text sent with a picture, so it's copied to the clipboard for them.
 
 ## Payment app alerts and missing money
 

@@ -50,6 +50,10 @@ flutter run
   the "Savvo noticed" scenes (`NudgeScenePainter`, colours from `SavvoScene`, one palette per kind). The picture is
   the number: everything is drawn to scale from real figures, never decoration that suggests a number that isn't
   there. No gradients, patterns, coloured side borders or emoji.
+- Recaps and shared cards are `ShareCard`s: drawn with `FlatPen` on 360 × 640 in fixed colours, the same whatever the
+  theme or text size, above the footer (`ShareCard.floor`) that carries the logo, `AppStrings.playUrl` and its code.
+  A new weekly design goes in `WeeklyDesigns.all`; keep the number of designs and palettes without a common factor, so
+  weeks don't repeat (a test checks it). Every figure on a card is real; look at it with few, many and huge payments.
 - Mint `#A8E6CF` is for fills/highlights only. Text and buttons on light backgrounds use Deep Mint `#17785A`.
 - Red only for overspending and the money-out arrow. Orange = close to budget. Green = on track.
 - Money direction: in a list, money out is the plain amount and money in is green with `FlowArrow` ↙ and a +.
@@ -119,7 +123,7 @@ flutter run
   screen; SavvoText styles inherit it, so both the Savvo (Figtree) and System choices keep working.
 - Big numbers and headings (`amountHero`, `largeTitle`, `statement`, `title`) are Tenor Sans: one weight, so never
   add a `fontWeight` to them, and always `.resolve(context)`, which swaps in the phone's font for System. Tenor Sans
-  has no ₹: set big amounts with `RupeeFigure`. Poppins is bundled only for the logo's wordmark.
+  has no ₹: set big amounts with `RupeeFigure`. The wordmark is Tenor Sans too.
 - Pages pushed inside a tab (detail screens) automatically hide the tab bar; don't add their own
   bottom bars, and use `SafeArea` for the bottom edge.
 
@@ -135,6 +139,9 @@ flutter run
   labels, never SMS text, payees, amounts, account numbers or anything typed. Users can turn it off in
   Settings. No advertising ID (`AD_ID` and ad-services permissions stay removed in the manifest).
 - `android/app/google-services.json` is git-ignored (it holds an API key); never commit it.
+- Shared cards leave the phone only when the user taps an app, Share or Save. Amounts are off every time and turned on
+  per card; never payees (food delivery apps by name are the one exception), notes or accounts. `Nudge.share` never has
+  an amount. Usage stats learn only the kind of card.
 - Before any text goes to an AI API, mask account/card numbers and strip anything not needed for the task.
 - Ask sends only totals and categories, never raw SMS.
 - Never log raw SMS or amounts to the console in release builds.
