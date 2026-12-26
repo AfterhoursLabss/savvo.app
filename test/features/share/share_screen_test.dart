@@ -12,6 +12,8 @@ import 'package:savvo/features/share/share_bridge.dart';
 import 'package:savvo/features/share/share_card.dart';
 import 'package:savvo/features/share/share_screen.dart';
 import 'package:savvo/widgets/flat_pen.dart';
+import 'package:savvo/widgets/pressable.dart';
+import 'package:savvo/widgets/savvo_button.dart';
 
 import '../../helpers.dart';
 
@@ -119,12 +121,31 @@ void main() {
     await tester.tap(find.text('Show amounts'));
     await tester.pumpAndSettle();
     expect(shown().amounts, isTrue);
-    await tester.tap(find.text('Save image'));
+    await tester.tap(find.bySemanticsLabel('Save image'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(_Card.made, [true]);
     expect(bridge.saved, ['savvo-test']);
     expect(find.text('Saved to your pictures'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('the card is centred, and saving sits next to Share', (
+    tester,
+  ) async {
+    await pump(tester, ['whatsapp']);
+    final card = tester.getRect(find.byType(ShareCardView));
+    expect(card.center.dx, 195);
+    expect(card.width / card.height, closeTo(9 / 16, 0.001));
+    final share = tester.getRect(find.byType(SavvoButton));
+    final save = tester.getRect(
+      find.ancestor(
+        of: find.byIcon(CupertinoIcons.arrow_down_to_line),
+        matching: find.byType(Pressable),
+      ),
+    );
+    expect(save.size, const Size.square(SavvoButton.height));
+    expect(save.center.dy, share.center.dy);
+    expect(save.left, greaterThan(share.right));
   });
 
   testWidgets('copies the text for apps that drop it', (tester) async {
@@ -139,7 +160,7 @@ void main() {
       },
     );
     final bridge = await pump(tester, ['instagram', 'facebook']);
-    expect(find.textContaining('instagram and facebook leave'), findsOneWidget);
+    expect(find.textContaining('For instagram and facebook'), findsOneWidget);
     await tester.tap(find.text('instagram'));
     await tester.pumpAndSettle();
     expect(bridge.sent.single.$1, 'instagram');

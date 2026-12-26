@@ -36,6 +36,9 @@ class SavvoButton extends StatefulWidget {
     this.expand = true,
   });
 
+  /// Height of the full-size button, for something that sits next to one.
+  static const double height = 52;
+
   /// Text on the button.
   final String label;
 
@@ -128,7 +131,7 @@ class _SavvoButtonState extends State<SavvoButton> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
-            height: widget.compact ? 40 : 52,
+            height: widget.compact ? 40 : SavvoButton.height,
             padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.lg),
             alignment: widget.expand ? Alignment.center : null,
             decoration: BoxDecoration(

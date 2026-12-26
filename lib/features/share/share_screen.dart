@@ -135,10 +135,14 @@ class _ShareScreenState extends State<ShareScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final copied = [
-      for (final t in _targets)
-        if (t.dropsText) t.label,
-    ];
+    final card = AnimatedSwitcher(
+      duration: const Duration(milliseconds: 260),
+      child: ShareCardView(
+        widget.card,
+        key: ValueKey(_amounts),
+        amounts: _amounts,
+      ),
+    );
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(middle: Text(widget.title)),
       child: SafeArea(
@@ -146,105 +150,62 @@ class _ShareScreenState extends State<ShareScreen> {
           children: [
             Expanded(
               child: LayoutBuilder(
-                builder: (context, box) => ListView(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: SavvoSpacing.md,
-                  ),
-                  children: [
-                    Center(
-                      child: SizedBox(
-                        height: (box.maxHeight * 0.66).clamp(280, 640),
-                        child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 260),
-                          child: ShareCardView(
-                            widget.card,
-                            key: ValueKey(_amounts),
-                            amounts: _amounts,
+                builder: (context, box) {
+                  final options = _options(context);
+                  // On its side a phone is too low to show it all at once.
+                  if (box.maxHeight < 380) {
+                    return ListView(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(SavvoSpacing.md),
+                          child: Center(
+                            child: SizedBox(height: 280, child: card),
                           ),
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: SavvoSpacing.md),
-                    if (widget.card.hasAmounts) ...[
-                      const Rule(indent: SavvoSpacing.lg),
-                      MergeSemantics(
-                        child: CupertinoListTile(
-                          title: const Text('Show amounts'),
-                          trailing: CupertinoSwitch(
-                            value: _amounts,
-                            activeTrackColor: SavvoColors.deepMint,
-                            onChanged: (on) => setState(() => _amounts = on),
+                        ...options,
+                      ],
+                    );
+                  }
+                  return Column(
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: SavvoSpacing.lg,
+                            vertical: SavvoSpacing.md,
                           ),
-                          onTap: () => setState(() => _amounts = !_amounts),
+                          child: Center(child: card),
                         ),
                       ),
+                      ...options,
                     ],
-                    if (_targets.isNotEmpty || _canSave) ...[
-                      const Rule(indent: SavvoSpacing.lg),
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.fromLTRB(
-                          SavvoSpacing.sm,
-                          SavvoSpacing.sm,
-                          SavvoSpacing.sm,
-                          0,
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            for (final t in _targets)
-                              _Destination(
-                                label: t.label,
-                                onTap: () => _send(t),
-                                child: Image.memory(
-                                  t.icon,
-                                  width: _Destination.icon,
-                                  height: _Destination.icon,
-                                  gaplessPlayback: true,
-                                ),
-                              ),
-                            if (_canSave)
-                              _Destination(
-                                label: 'Save image',
-                                onTap: _save,
-                                child: const _SaveIcon(),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                    if (copied.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          SavvoSpacing.lg,
-                          SavvoSpacing.xs,
-                          SavvoSpacing.lg,
-                          0,
-                        ),
-                        child: Text(
-                          '${copied.join(' and ')} '
-                          '${copied.length == 1 ? 'leaves' : 'leave'} the text '
-                          'out, so it’s copied for you to paste.',
-                          style: SavvoText.caption.resolve(context),
-                        ),
-                      ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 SavvoSpacing.lg,
-                SavvoSpacing.xs,
+                SavvoSpacing.sm,
                 SavvoSpacing.lg,
                 SavvoSpacing.sm,
               ),
-              child: SavvoButton(
-                key: _button,
-                label: 'Share',
-                icon: CupertinoIcons.share,
-                loading: _busy,
-                onPressed: () => _withPicture(_sheet),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: SavvoButton(
+                      key: _button,
+                      label: 'Share',
+                      icon: CupertinoIcons.share,
+                      loading: _busy,
+                      onPressed: () => _withPicture(_sheet),
+                    ),
+                  ),
+                  if (_canSave) ...[
+                    const SizedBox(width: SavvoSpacing.sm),
+                    _SaveButton(onTap: _save),
+                  ],
+                ],
               ),
             ),
           ],
@@ -252,21 +213,73 @@ class _ShareScreenState extends State<ShareScreen> {
       ),
     );
   }
+
+  /// What can be chosen under the card: amounts, and the apps on this phone.
+  List<Widget> _options(BuildContext context) {
+    final copied = [
+      for (final t in _targets)
+        if (t.dropsText) t.label,
+    ];
+    return [
+      if (widget.card.hasAmounts) ...[
+        const Rule(indent: SavvoSpacing.lg),
+        MergeSemantics(
+          child: CupertinoListTile(
+            title: const Text('Show amounts'),
+            trailing: CupertinoSwitch(
+              value: _amounts,
+              activeTrackColor: SavvoColors.deepMint,
+              onChanged: (on) => setState(() => _amounts = on),
+            ),
+            onTap: () => setState(() => _amounts = !_amounts),
+          ),
+        ),
+      ],
+      if (_targets.isNotEmpty) ...[
+        const Rule(indent: SavvoSpacing.lg),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(
+            SavvoSpacing.sm,
+            SavvoSpacing.sm,
+            SavvoSpacing.sm,
+            0,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final t in _targets)
+                _Destination(target: t, onTap: () => _send(t)),
+            ],
+          ),
+        ),
+      ],
+      if (copied.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            SavvoSpacing.lg,
+            SavvoSpacing.xs,
+            SavvoSpacing.lg,
+            0,
+          ),
+          child: Text(
+            'For ${copied.join(' and ')}, paste the copied text.',
+            textAlign: TextAlign.center,
+            style: SavvoText.caption.resolve(context),
+          ),
+        ),
+    ];
+  }
 }
 
-/// An app, or the phone's pictures, to send the card to.
+/// An app to send the card to.
 class _Destination extends StatelessWidget {
-  const _Destination({
-    required this.label,
-    required this.onTap,
-    required this.child,
-  });
+  const _Destination({required this.target, required this.onTap});
 
-  final String label;
+  final ShareTarget target;
   final VoidCallback onTap;
-  final Widget child;
 
-  static const double icon = 48;
+  static const double _icon = 48;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -277,10 +290,15 @@ class _Destination extends StatelessWidget {
         width: math.max(76, MediaQuery.textScalerOf(context).scale(76)),
         child: Column(
           children: [
-            child,
+            Image.memory(
+              target.icon,
+              width: _icon,
+              height: _icon,
+              gaplessPlayback: true,
+            ),
             const SizedBox(height: SavvoSpacing.xxs + 2),
             Text(
-              label,
+              target.label,
               textAlign: TextAlign.center,
               maxLines: 2,
               style: SavvoText.caption
@@ -294,21 +312,32 @@ class _Destination extends StatelessWidget {
   );
 }
 
-class _SaveIcon extends StatelessWidget {
-  const _SaveIcon();
+/// Saves the card to the phone's pictures; as tall as the Share button it
+/// sits next to.
+class _SaveButton extends StatelessWidget {
+  const _SaveButton({required this.onTap});
+
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: _Destination.icon,
-    height: _Destination.icon,
-    decoration: BoxDecoration(
-      color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
-      shape: BoxShape.circle,
-    ),
-    child: Icon(
-      CupertinoIcons.arrow_down_to_line,
-      size: 22,
-      color: CupertinoDynamicColor.resolve(SavvoColors.deepMint, context),
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'Save image',
+    child: Pressable(
+      onTap: onTap,
+      child: Container(
+        width: SavvoButton.height,
+        height: SavvoButton.height,
+        decoration: BoxDecoration(
+          color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          CupertinoIcons.arrow_down_to_line,
+          size: 22,
+          color: CupertinoDynamicColor.resolve(SavvoColors.deepMint, context),
+        ),
+      ),
     ),
   );
 }
