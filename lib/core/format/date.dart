@@ -36,3 +36,16 @@ String formatMonth(DateTime month) => _monthsLong[month.month - 1];
 /// Full date and time for detail screens: "17 Nov 2026, 1:05 PM".
 String formatDateTime(DateTime t) =>
     '${t.day} ${_months[t.month - 1]} ${t.year}, ${formatTime(t)}';
+
+/// Full weekday name, e.g. "Saturday".
+String formatWeekday(DateTime d) => const [
+  'Monday', 'Tuesday', 'Wednesday', 'Thursday', //
+  'Friday', 'Saturday', 'Sunday',
+][d.weekday - 1];
+
+/// First and last day of a stretch, as short as it can be: "14 – 20
+/// December", "28 Dec – 3 Jan".
+String formatDateRange(DateTime first, DateTime last) =>
+    first.month == last.month && first.year == last.year
+    ? '${first.day} – ${last.day} ${formatMonth(last)}'
+    : '${formatShortDate(first)} – ${formatShortDate(last)}';

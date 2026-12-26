@@ -10,4 +10,8 @@ abstract final class AppStrings {
   /// Tagline, shown under the name on the launch screen, onboarding and
   /// Settings.
   static const appTagline = 'Get savvy with your money';
+
+  /// Where to get the app: on every shared card, and in what's sent with it.
+  static const playUrl =
+      'https://play.google.com/store/apps/details?id=com.oxvishall.savvo';
 }

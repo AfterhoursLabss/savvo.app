@@ -116,7 +116,7 @@ class SavvoMark extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       size: Size.square(size),
-      painter: _MarkPainter(
+      painter: SavvoMarkPainter(
         drop: drop,
         top: onMint
             ? SavvoColors.logoTopOnMint
@@ -135,11 +135,21 @@ class SavvoMark extends StatelessWidget {
 
 /// Paints the mark in a 64×64 design space scaled to the canvas. Same
 /// geometry as `branding/logo/savvo-mark.svg`.
-class _MarkPainter extends CustomPainter {
-  _MarkPainter({required this.drop, required this.top, required this.bottom});
+class SavvoMarkPainter extends CustomPainter {
+  /// Creates the painter with colours already resolved.
+  const SavvoMarkPainter({
+    this.drop = 0,
+    required this.top,
+    required this.bottom,
+  });
 
+  /// Offset of the lower half, in design units.
   final double drop;
+
+  /// Colour of the half above the tick line.
   final Color top;
+
+  /// Colour of the half below it.
   final Color bottom;
 
   static const _center = Offset(32, 32);
@@ -189,6 +199,6 @@ class _MarkPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MarkPainter old) =>
+  bool shouldRepaint(SavvoMarkPainter old) =>
       old.drop != drop || old.top != top || old.bottom != bottom;
 }
