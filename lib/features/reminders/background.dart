@@ -9,6 +9,7 @@ import '../../data/repositories/category_repository.dart';
 import '../../data/repositories/drift_transaction_repository.dart';
 import '../../data/settings_store.dart';
 import '../../data/transaction_store.dart';
+import '../home_widget/widget_snapshot.dart';
 import '../sms/sms_source.dart';
 import '../sms/sms_sync.dart';
 import 'android_notifier.dart';
@@ -77,6 +78,7 @@ Future<void> _confirmSaved() async {
       ),
       notifier: AndroidNotifier(),
     );
+    await settings.saveWidgetSnapshot(widgetSnapshot(store, settings.cycle));
   } finally {
     await db.close();
   }

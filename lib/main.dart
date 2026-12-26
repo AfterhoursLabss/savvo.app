@@ -18,6 +18,7 @@ import 'features/app_update/app_update_source.dart';
 import 'features/app_usage/usage_source.dart';
 import 'features/app_usage/usage_watch.dart';
 import 'features/notifications/notification_source.dart';
+import 'features/home_widget/home_widget_sync.dart';
 import 'features/quick_add/quick_add_launches.dart';
 import 'features/notifications/notification_sync.dart';
 import 'features/reminders/android_notifier.dart';
@@ -88,6 +89,8 @@ Future<void> main() async {
   sms.onSaved = reminders.paymentsSaved;
   unawaited(reminders.start());
 
+  // What the home screen widget draws while Savvo is closed.
+  if (android) HomeWidgetSync(store: store, settings: settings).start();
   // Home screen widget taps, kept until the tab shell can open Quick add.
   unawaited(QuickAddLaunches.start());
 

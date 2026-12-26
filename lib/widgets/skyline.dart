@@ -40,8 +40,11 @@ class SkylineData {
   /// flatten every other day; the exact amount is a tap away.
   static List<double> heightsOf(List<DaySpend> days) {
     final most = days.fold(1, (m, d) => math.max(m, d.paise));
-    return [for (final d in days) math.pow(d.paise / most, 0.62).toDouble()];
+    return [for (final d in days) soften(d.paise / most)];
   }
+
+  /// How heights grow with spending: slower than the amount itself.
+  static double soften(double amount) => math.pow(amount, 0.62).toDouble();
 
   /// A city with nobody's figures in it, for before there are any.
   static const plain = SkylineData(

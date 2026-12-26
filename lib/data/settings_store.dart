@@ -109,6 +109,7 @@ class SettingsStore extends ChangeNotifier {
   static const _reviewedAllKey = 'reviewed_all_ms';
   static const _toConfirmKey = 'payments_to_confirm';
   static const _backgroundSaveKey = 'saved_in_background';
+  static const _widgetKey = 'widget_snapshot';
 
   /// Budget used until the user sets one: ₹30,000.
   static const defaultBudgetPaise = 3000000;
@@ -473,6 +474,15 @@ class SettingsStore extends ChangeNotifier {
     final ids = _prefs.getStringList(_toConfirmKey) ?? const [];
     if (ids.isNotEmpty) await _prefs.remove(_toConfirmKey);
     return ids;
+  }
+
+  /// Saves what the Android home screen widget draws. The widget watches this
+  /// value (`SavvoApplication.kt`), so it's only written when it changed, and
+  /// listeners aren't told: nothing in the app shows it.
+  Future<void> saveWidgetSnapshot(String json) async {
+    if (_prefs.getString(_widgetKey) != json) {
+      await _prefs.setString(_widgetKey, json);
+    }
   }
 
   /// Notes that the background task saved payments, so an open app knows to
