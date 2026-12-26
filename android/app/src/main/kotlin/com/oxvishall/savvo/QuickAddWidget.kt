@@ -43,6 +43,9 @@ class QuickAddWidget : AppWidgetProvider() {
         private const val EYE = 11
         private const val MIDNIGHT = 12
 
+        /** The shortest wait Android grants an inexact alarm; `set` can take an hour. */
+        private const val WINDOW_MS = 10 * 60_000L
+
         /** Half of the eye's 48 dp tap area. */
         private const val EYE_REACH = 24f
 
@@ -203,14 +206,18 @@ class QuickAddWidget : AppWidgetProvider() {
             )
 
         /**
-         * A new day or month: painted again soon after midnight. Inexact and
-         * never waking the phone, so it needs no permission; a sleeping phone
-         * does it when it next wakes.
+         * A new day or month: painted again within minutes of midnight.
+         * Inexact and never waking the phone, so it needs no permission; a
+         * sleeping phone does it when it next wakes.
          */
         private fun scheduleMidnight(context: Context) {
             val next = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).plusSeconds(2)
-            context.getSystemService(AlarmManager::class.java)
-                ?.set(AlarmManager.RTC, next.toInstant().toEpochMilli(), broadcast(context, MIDNIGHT, ACTION_MIDNIGHT))
+            context.getSystemService(AlarmManager::class.java)?.setWindow(
+                AlarmManager.RTC,
+                next.toInstant().toEpochMilli(),
+                WINDOW_MS,
+                broadcast(context, MIDNIGHT, ACTION_MIDNIGHT),
+            )
         }
     }
 
