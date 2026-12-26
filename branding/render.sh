@@ -14,7 +14,7 @@ wanted() { [[ "$ONLY" == "  " || "$ONLY" == *" $1 "* ]]; }
 shot() { # name width height page[?query]
   wanted "$1" || return 0
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --default-background-color=00000000 --virtual-time-budget=6000 \
+    --allow-file-access-from-files --default-background-color=00000000 --virtual-time-budget=6000 \
     --window-size="$2,$3" --screenshot="$OUT/$1.png" "$SRC/$4" >/dev/null 2>&1
   echo "  $1.png ($2x$3)"
 }
@@ -24,10 +24,15 @@ shot app-icon-1024            1024 1024 icon.html
 shot app-icon-rounded-1024    1024 1024 'icon.html?rounded'
 shot logo-lockup              1600 480  lockup.html
 shot logo-lockup-dark         1600 480  'lockup.html?dark'
-shot cover-1200x630           1200 630  cover.html
-shot github-social-1280x640   1280 640  'cover.html?w=1280&h=640'
-shot play-feature-1024x500    1024 500  feature-graphic.html
-shot poster-1080x1920         1080 1920 poster.html
+shot cover-1200x630           1200 630  'scene.html?w=1200&h=630'
+shot github-social-1280x640   1280 640  'scene.html?w=1280&h=640'
+shot poster-1080x1920         1080 1920 'scene.html?w=1080&h=1920'
+
+# The same picture as the Play Store's, so there's only one feature graphic.
+if wanted play-feature-1024x500; then
+  cp play-store/feature-graphic/feature-graphic-1024x500.png "$OUT/play-feature-1024x500.png"
+  echo "  play-feature-1024x500.png (1024x500)"
+fi
 
 # Animated logo GIFs: render frames of src/logo-anim.html, then encode with ffmpeg.
 anim() { # name query

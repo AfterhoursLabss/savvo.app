@@ -1,10 +1,10 @@
-<p align="center"><img src="branding/export/logo-animated.gif?v=savvo" width="200" alt="Savvo animated logo"></p>
+<p align="center"><img src="branding/export/logo-animated.gif?v=1.0.0" width="200" alt="Savvo animated logo"></p>
 
 # Savvo: UPI Expense Tracker
 
 *Get savvy with your money*
 
-![Savvo: get savvy with your money.](branding/export/cover-1200x630.png?v=savvo)
+![Savvo: get savvy with your money.](branding/export/cover-1200x630.png?v=1.0.0)
 
 Savvo is a smart, ad-free UPI expense tracker for Android. It logs every payment by itself from bank SMS and
 payment-app alerts, categorizes it, and only asks you to tap to confirm or correct. Data stays on the phone unless you

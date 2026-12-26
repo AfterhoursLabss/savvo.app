@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<!--
+  Savvo's scene: the headline, the app's own flat city along the ground and the real Home screen in an
+  Android phone (play-store/src/screens/phone-home.png, made-up data). Same look as the Play Store images.
+    scene.html?w=1200&h=630    landscape: README cover, Open Graph, GitHub preview
+    scene.html?w=1080&h=1920   portrait: poster for stories and launch posts
+  No gradients, blobs or pills.
+-->
+<style>
+#c{position:relative;overflow:hidden;background:var(--mint)}
+.abs{position:absolute}
+.brand{display:flex;align-items:center}
+.brand i{background:var(--deep)}
+h1{margin:0;font-family:'Tenor Sans';font-weight:400;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+p{margin:0;font-weight:500;line-height:1.38;color:var(--forest-2);text-wrap:balance}
+.dev{background:#1B1D1C;box-shadow:0 40px 90px -40px rgba(15,61,46,.55)}
+.dev div{overflow:hidden;width:100%;height:100%;background:#fff}
+.dev img{display:block;width:100%}
+</style></head><body><div id="c"></div>
+<script src="mark.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1200), H = +(q.get('h') || 630), tall = H > W;
+const c = document.getElementById('c');
+c.style.width = W + 'px'; c.style.height = H + 'px';
+const el = (html) => c.insertAdjacentHTML('beforeend', html);
+
+// The city: buildings on one ground line, windows cut out of them.
+const heights = [58, 96, 74, 132, 88, 46, 110, 150, 92, 64, 120, 78, 104, 54, 140, 98, 70, 116, 84, 60, 126, 90];
+const n = tall ? 15 : heights.length, bw = W / n, k = bw / 46.5;
+let city = '';
+heights.slice(0, n).forEach((h, i) => {
+  const b = h * k * (tall ? 1.7 : 1), x = i * bw;
+  city += `<rect x="${x}" y="${H - b}" width="${bw - 3 * k}" height="${b}" fill="#80CBAF"/>`;
+  for (let r = 0, y = H - b + 12 * k; y < H - 12 * k; y += 20 * k, r++)
+    for (const dx of [9, 25]) if ((i * 7 + r * 5 + dx) % 3 < 2) city += `<rect x="${x + dx * k}" y="${y}" width="${7 * k}" height="${9 * k}" fill="#A8E6CF"/>`;
+});
+const sun = tall ? [916, 160, 70] : [W * .592, H * .235, H * .066];
+el(`<svg class="abs" width="${W}" height="${H}" style="left:0;top:0"><circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]}" fill="#FFF0B8"/>${city}</svg>`);
+
+const brand = (x, y, s) => el(`<div class="brand abs" style="left:${x}px;top:${y}px;gap:${s * .32}px"><div data-mark="white" style="width:${s}px;height:${s}px"></div><span class="wordmark" style="font-size:${s * .92}px;transform:translateY(-3%)">savvo</span><i style="width:${Math.max(2, s * .04)}px;height:${s * .66}px"></i><span style="font-size:${s * .285}px;font-weight:600;color:var(--deep);line-height:1.15">UPI expense<br>tracker</span></div>`);
+const words = (x, y, w, t, s, ts, ss, gap) => el(`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px"><h1 style="font-size:${ts}px">${t}</h1><p style="font-size:${ss}px;margin-top:${gap}px">${s}</p></div>`);
+function phone(x, y, w, r, pad) {
+  const h = (w - 2 * pad) * 2400 / 1080 + 2 * pad;
+  el(`<div class="dev abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;padding:${pad}px"><div style="border-radius:${r - pad}px"><img src="../play-store/src/screens/phone-home.png"></div></div>`);
+}
+
+const title = 'Get savvy with your money';
+const line = 'Savvo reads your bank SMS and logs every payment for you.';
+if (tall) {
+  brand(90, 110, 84);
+  words(90, 280, 900, title, line, 120, 44, 32);
+  phone(200, 760, 680, 70, 20);
+} else {
+  const f = H / 630;
+  brand(76 * f, 74 * f, 54 * f);
+  words(76 * f, 172 * f, 620 * f, title, line, 74 * f, 25 * f, 18 * f);
+  phone(W - 380 * f, 56 * f, 316 * f, 34 * f, 10 * f);
+}
+drawMarks();
+</script>
+</body></html>

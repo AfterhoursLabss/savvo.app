@@ -18,7 +18,8 @@ clear gap between them so it works on any background.
 | `logo/savvo-mark-mono.svg` | One colour (`currentColor`, top at 40%): themed Android icon, stamps |
 | `export/logo-lockup.png`, `export/logo-lockup-dark.png` | Mark + "savvo" wordmark + descriptor |
 
-Wordmark: "savvo", lowercase, Inter ExtraBold (800), near-normal tracking (−0.5%, so the two v's never touch).
+Wordmark: "savvo", lowercase, Tenor Sans, tracking −1% (the two v's never touch). Everything else is Figtree; both
+fonts are read from `assets/fonts/`.
 
 Descriptor: **UPI expense tracker**, set beside the wordmark after a thin Deep Mint rule (`.descriptor` in
 `src/brand.css`), so the name always comes with what the app does. Store title: "Savvo: UPI Expense Tracker".
@@ -42,9 +43,9 @@ Descriptor: **UPI expense tracker**, set beside the wordmark after a thin Deep M
 | --- | --- | --- |
 | `app-icon-1024.png` | 1024² | App Store, Play Store listing icon (resize to 512²) |
 | `app-icon-rounded-1024.png` | 1024² | Docs, website, social avatars |
-| `cover-1200x630.png` | 1200×630 | README header, Open Graph / link previews |
+| `cover-1200x630.png` | 1200×630 | README header, Open Graph / link previews. This, the GitHub preview and the poster are all `src/scene.html` |
 | `github-social-1280x640.png` | 1280×640 | GitHub → Settings → Social preview |
-| `play-feature-1024x500.png` | 1024×500 | Old feature graphic (iPhone frame); use `play-store/feature-graphic/` instead |
+| `play-feature-1024x500.png` | 1024×500 | Copy of `play-store/feature-graphic/`, kept here so every size is in one place |
 | `poster-1080x1920.png` | 1080×1920 | Portrait poster: stories, launch posts, Play promo |
 | `logo-animated.gif`, `logo-animated-dark.gif` | 480², looping | Animated logo (same motion as the in-app launch intro) |
 
@@ -57,7 +58,7 @@ branding/render.sh
 ```
 
 Rendering takes about 2 minutes (the GIFs are 60 frames each, encoded with ffmpeg).
-Edit `src/*.html` (shared styles in `src/brand.css`, the phone mockup in `src/phone.js`), then re-run.
+Edit `src/*.html` (shared styles in `src/brand.css`, the mark in `src/mark.js`), then re-run.
 App icons in `android/` and `ios/` are generated from `export/app-icon-1024.png` (see `tool/make_icons.sh`).
 
 ## Google Play store images
