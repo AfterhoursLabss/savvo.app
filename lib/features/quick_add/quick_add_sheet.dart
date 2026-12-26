@@ -17,15 +17,21 @@ import '../../widgets/savvo_button.dart';
 
 /// Opens the Quick add bottom sheet over the current screen, optionally
 /// filled in from [prefill] (a "Missing amount" or "Did you pay?" card) or
-/// with [category]
-/// already picked (the home screen widget).
+/// with [category] already picked (the home screen widget). It takes the place
+/// of one that is still open, so widget taps don't pile up.
 Future<void> showQuickAddSheet(
   BuildContext context, {
   QuickAddPrefill? prefill,
   Category? category,
 }) {
+  const route = RouteSettings(name: 'quick-add');
+  Navigator.of(
+    context,
+    rootNavigator: true,
+  ).popUntil((r) => r.settings.name != route.name);
   return showCupertinoModalPopup<void>(
     context: context,
+    routeSettings: route,
     builder: (_) => QuickAddSheet(prefill: prefill, category: category),
   );
 }

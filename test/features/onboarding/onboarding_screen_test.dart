@@ -112,5 +112,13 @@ void main() {
     await tester.enterText(find.byType(CupertinoTextField), '60');
     await tester.pump();
     expect(find.text('Travel · today'), findsOneWidget);
+
+    // Tapped again with the sheet still open: replaced, not stacked.
+    QuickAddLaunches.deliver(Category.food);
+    await tester.pumpAndSettle();
+    expect(find.text('Quick add'), findsOneWidget);
+    await tester.enterText(find.byType(CupertinoTextField), '40');
+    await tester.pump();
+    expect(find.text('Food · today'), findsOneWidget);
   });
 }
