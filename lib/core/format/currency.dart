@@ -19,7 +19,7 @@ String formatRupees(int paise, {bool showPaise = false}) {
   if (negative) buffer.write('-');
   buffer
     ..write('₹')
-    ..write(_groupIndian(rupees));
+    ..write(groupIndian(rupees));
   if (showPaise || fraction != 0) {
     buffer
       ..write('.')
@@ -29,7 +29,7 @@ String formatRupees(int paise, {bool showPaise = false}) {
 }
 
 /// Groups digits the Indian way: last three, then pairs (12,34,567).
-String _groupIndian(int value) {
+String groupIndian(int value) {
   final digits = value.toString();
   if (digits.length <= 3) return digits;
 

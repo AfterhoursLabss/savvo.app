@@ -6,7 +6,7 @@ import '../../data/app_scope.dart';
 import '../../data/category_store.dart';
 import '../../data/models/transaction.dart';
 import '../../data/settings_store.dart';
-import '../../widgets/amount_dialog.dart';
+import '../../widgets/amount_sheet.dart';
 import '../../widgets/pressable.dart';
 import '../quick_add/quick_add_sheet.dart';
 import '../sms/sms_sync.dart';

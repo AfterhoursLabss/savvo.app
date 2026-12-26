@@ -7,7 +7,7 @@ import '../../data/app_scope.dart';
 import '../../data/models/transaction.dart';
 import '../../data/settings_store.dart';
 import '../../shell/shell_tabs.dart';
-import '../../widgets/amount_dialog.dart';
+import '../../widgets/amount_sheet.dart';
 import '../../widgets/fade_slide_in.dart';
 import '../../widgets/ruled_section.dart';
 import '../../widgets/sliver_bottom_inset.dart';

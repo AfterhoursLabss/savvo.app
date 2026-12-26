@@ -30,7 +30,10 @@ void main() {
     expect(find.text('Not set'), findsOneWidget);
     await tester.tap(find.text('Monthly income'));
     await tester.pumpAndSettle();
+    expect(find.text('Add an amount to save'), findsOneWidget);
     await tester.enterText(find.byType(CupertinoTextField), '45000');
+    await tester.pump();
+    expect(find.text('45,000'), findsOneWidget);
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(stores.settings.monthlyIncomePaise, 4500000);

@@ -169,6 +169,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Add your monthly income').first);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(CupertinoTextField), '30000');
+    await tester.pump();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 

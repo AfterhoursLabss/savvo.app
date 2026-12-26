@@ -11,7 +11,7 @@ import '../../data/models/category.dart';
 import '../../data/month_cycle.dart';
 import '../../data/settings_store.dart';
 import '../home_widget/home_widget_tile.dart';
-import '../../widgets/amount_dialog.dart';
+import '../../widgets/amount_sheet.dart';
 import '../categories/categories_screen.dart';
 import '../export/export_screen.dart';
 import '../permissions/permissions_screen.dart';

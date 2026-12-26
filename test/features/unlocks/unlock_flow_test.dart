@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/features/home/home_screen.dart';
 import 'package:savvo/features/unlocks/unlock_celebration.dart';
 
+import 'package:savvo/widgets/savvo_sheet.dart';
+
 import '../../helpers.dart';
 
 void main() {
@@ -62,6 +64,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Try it'));
     await tester.pumpAndSettle();
-    expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+    expect(find.byType(SavvoSheet), findsOneWidget);
+    expect(find.text('Monthly budget'), findsWidgets);
+    expect(find.byType(CupertinoTextField), findsOneWidget);
   });
 }
