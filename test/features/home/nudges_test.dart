@@ -3,7 +3,10 @@ import 'package:savvo/data/models/category.dart';
 import 'package:savvo/data/models/transaction.dart';
 import 'package:savvo/data/month_cycle.dart';
 import 'package:savvo/features/home/nudge_picture.dart';
+import 'package:savvo/features/home/noticed_card.dart';
 import 'package:savvo/features/home/nudges.dart';
+
+import '../../support/recording_pen.dart';
 
 void main() {
   final now = DateTime(2026, 11, 20, 18);
@@ -231,6 +234,95 @@ void main() {
       expect(row.values, [5300, 5500, 5600, 5400, 5200]);
       expect(row.labels[2], '₹56');
     });
+  });
+
+  test('what goes on a shared card has no amount and no payee', () {
+    final busy = [
+      for (var d = 1; d <= 19; d++) ...[
+        pay(
+          45,
+          DateTime(2026, 11, d, 9),
+          payee: 'Ramu Tea',
+          category: Category.food,
+        ),
+        pay(
+          310,
+          DateTime(2026, 11, d, 23),
+          payee: 'Zomato',
+          category: Category.food,
+        ),
+        if (d.isEven)
+          pay(
+            420,
+            DateTime(2026, 11, d, 12),
+            payee: 'Blinkit',
+            category: Category.groceries,
+          ),
+      ],
+      pay(
+        4000,
+        DateTime(2026, 11, 5),
+        payee: 'HDFC ATM',
+        category: Category.cash,
+      ),
+      pay(
+        590,
+        DateTime(2026, 11, 6),
+        payee: 'HDFC',
+        category: Category.charges,
+      ),
+      pay(
+        2500,
+        DateTime(2026, 11, 7),
+        payee: 'Groww',
+        category: Category.investment,
+      ),
+      pay(6000, DateTime(2026, 10, 4), payee: 'Myntra'),
+      for (final m in [9, 10, 11])
+        for (final who in ['Netflix', 'Spotify', 'Jio'])
+          pay(299, DateTime(2026, m, 8), payee: who, category: Category.bills),
+      for (final d in [14, 15])
+        pay(3000, DateTime(2026, 11, d), payee: 'Westside'),
+    ];
+    const payees = [
+      'Ramu', 'Zomato', 'Blinkit', 'HDFC', 'Groww', 'Myntra', 'Netflix',
+      'Spotify', 'Jio', 'Westside', //
+    ];
+    final seen = <String>{};
+    for (final (budget, income) in [
+      (100000, 100000), (2000000, 2100000), (3000000, 3000000),
+      (9000000, 9000000), (0, 0), //
+    ]) {
+      for (final part in [
+        busy,
+        busy.skip(30).toList(),
+        busy.reversed.take(12).toList(),
+      ]) {
+        for (final x in run(part, budget: budget, income: income)) {
+          seen.add(x.id);
+          final words = RecordingPen.read(NoticedCard(x, month: now)).join(' ');
+          expect(words, contains(x.share));
+          final labels = switch (x.picture.forSharing()) {
+            ShopsPicture(:final beforeLabel, :final afterLabel) =>
+              '$beforeLabel $afterLabel',
+            LimitPicture(:final limitLabel, :final valueLabel) =>
+              '$limitLabel $valueLabel',
+            TowersPicture(:final labels) => labels.join(),
+            HoardingsPicture(:final names) => names.join(),
+            TankPicture(:final label) => label,
+            WindowsPicture(:final label) => label,
+            CountPicture(:final label) => label,
+          };
+          expect('$words $labels', isNot(contains('₹')), reason: x.id);
+          for (final who in payees) {
+            // "Swiggy knows me by name" is the one that says who, on purpose.
+            if (x.id == 'delivery') continue;
+            expect('$words $labels', isNot(contains(who)), reason: x.id);
+          }
+        }
+      }
+    }
+    expect(seen.length, greaterThan(12), reason: 'most rules were covered');
   });
 
   test('on the 31st, last month never runs on into this one', () {

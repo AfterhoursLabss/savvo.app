@@ -4,6 +4,13 @@ import '../../data/models/category.dart';
 /// kind is drawn to scale from what's here, never from made-up values.
 sealed class NudgePicture {
   const NudgePicture();
+
+  /// The same picture without the amounts, and without a hint of who was paid.
+  NudgePicture forSharing() => this;
+
+  static final _amount = RegExp(r'\s*₹[\d,.]+');
+
+  static String _bare(String label) => label.replaceAll(_amount, '').trim();
 }
 
 /// Two shops for one category, then and now; their areas match the amounts.
@@ -29,6 +36,15 @@ class ShopsPicture extends NudgePicture {
 
   /// Written on the street under each shop.
   final String beforeLabel, afterLabel;
+
+  @override
+  NudgePicture forSharing() => ShopsPicture(
+    category: category,
+    before: before,
+    after: after,
+    beforeLabel: NudgePicture._bare(beforeLabel),
+    afterLabel: NudgePicture._bare(afterLabel),
+  );
 }
 
 /// A row of buildings, one per value, as tall as it is. A lit one with no
@@ -49,6 +65,13 @@ class TowersPicture extends NudgePicture {
 
   /// Indexes of the buildings the message is about.
   final Set<int> lit;
+
+  @override
+  NudgePicture forSharing() => TowersPicture(
+    values: values,
+    labels: [for (final l in labels) NudgePicture._bare(l)],
+    lit: lit,
+  );
 }
 
 /// A rooftop water tank, filled to [share] (0 to 1).
@@ -88,6 +111,15 @@ class LimitPicture extends NudgePicture {
 
   /// Written on the street.
   final String valueLabel;
+
+  @override
+  NudgePicture forSharing() => LimitPicture(
+    value: value,
+    limit: limit,
+    projected: projected,
+    limitLabel: NudgePicture._bare(limitLabel),
+    valueLabel: NudgePicture._bare(valueLabel),
+  );
 }
 
 /// A building with 50 windows, [share] percent of them lit.
@@ -157,4 +189,8 @@ class HoardingsPicture extends NudgePicture {
 
   /// Who is paid, first letters shown.
   final List<String> names;
+
+  @override
+  NudgePicture forSharing() =>
+      HoardingsPicture([for (var i = 1; i <= names.length; i++) '$i']);
 }

@@ -34,6 +34,7 @@ class Nudge {
     required this.kind,
     required this.title,
     required this.body,
+    required this.share,
     required this.priority,
     required this.picture,
   });
@@ -49,6 +50,10 @@ class Nudge {
 
   /// One or two sentences with the numbers.
   final String body;
+
+  /// The same thing said by the user, for a card they can post: never an
+  /// amount, and nobody they paid except a food delivery app.
+  final String share;
 
   /// Higher shows first.
   final int priority;
@@ -118,6 +123,7 @@ abstract final class NudgeEngine {
             limitLabel: 'Budget ${_r(budget)}',
             valueLabel: 'Spent ${_r(spent)}',
           ),
+          share: 'This month is taller than my budget',
           title: "You're ${_r(spent - budget)} past your budget",
           body: want == null
               ? 'A quieter few days until the 1st will help most.'
@@ -142,6 +148,7 @@ abstract final class NudgeEngine {
             limitLabel: 'Budget ${_r(budget)}',
             valueLabel: 'Spent ${_r(spent)} by today',
           ),
+          share: 'On pace to outgrow my budget this month',
           title: 'On pace for ${_r(projected)} this month',
           body:
               "That's ${_r(projected - budget)} over budget. About "
@@ -159,6 +166,8 @@ abstract final class NudgeEngine {
           share: (budget - spent) / budget,
           label: '${(budget - spent) * 100 ~/ budget}% left',
         ),
+        share:
+            '${(budget - spent) * 100 ~/ budget}% of my budget is still left',
         title: 'Right on track',
         body: daysLeft == 1
             ? 'Last day of the ${c.cycle.noun} and ${_r(budget - spent)} '
@@ -185,6 +194,7 @@ abstract final class NudgeEngine {
             limitLabel: 'Income ${_r(income)}',
             valueLabel: 'Spent ${_r(c.spent)}',
           ),
+          share: 'This month is running ahead of my income',
           title: 'Spending is ahead of your income',
           body:
               '${_r(-kept)} more than you earn this month.'
@@ -200,6 +210,7 @@ abstract final class NudgeEngine {
           kind: NudgeKind.win,
           priority: 64,
           picture: TankPicture(share: kept / income, label: '$rate%'),
+          share: '$rate% of my income is still mine',
           title: '$rate% of your income is still yours',
           body:
               'Moving part of the ${_r(kept)} into savings or an SIP '
@@ -213,6 +224,7 @@ abstract final class NudgeEngine {
         kind: NudgeKind.tip,
         priority: 80,
         picture: TankPicture(share: kept / income, label: '$rate%'),
+        share: '$rate% of my income left to finish the month',
         title: 'Only $rate% of your income is left',
         body:
             '${_r(kept)} to last ${c.daysInMonth - c.day + 1} '
@@ -257,6 +269,9 @@ abstract final class NudgeEngine {
           kind: NudgeKind.headsUp,
           priority: 85,
           picture: shops(cat, a, b),
+          share: b == 0
+              ? '${cat.label} is new this month'
+              : '${cat.label} is up ${(a - b) * 100 ~/ b}% on $last',
           title: b == 0
               ? '${cat.label} is new this month'
               : '${cat.label} is up ${(a - b) * 100 ~/ b}% vs $last',
@@ -270,6 +285,7 @@ abstract final class NudgeEngine {
           kind: NudgeKind.win,
           priority: 66,
           picture: shops(cat, a, b),
+          share: '${cat.label} is down ${(b - a) * 100 ~/ b}% on $last',
           title: '${cat.label} is down ${(b - a) * 100 ~/ b}%',
           body:
               '${_r(b - a)} less than by this time ${c.cycle.isCalendar ? 'in ' : ''}$last. '
@@ -295,6 +311,7 @@ abstract final class NudgeEngine {
           category: top.key,
           label: '${top.key.label}, $share%',
         ),
+        share: '${top.key.label} is $share% of my month',
         title: '${top.key.label} is your favourite this month',
         body:
             '${_r(top.value)} across $count '
@@ -337,6 +354,7 @@ abstract final class NudgeEngine {
           count: orders.length,
           label: '${orders.length} orders',
         ),
+        share: '$who me by name',
         title: '$who you by name',
         body:
             '${orders.length} orders this month, ${_r(total)}. '
@@ -365,6 +383,7 @@ abstract final class NudgeEngine {
           count: orders.length,
           label: '${orders.length} deliveries',
         ),
+        share: '10-minute deliveries, ${orders.length} times this month',
         title: '10-minute deliveries, ${orders.length} times',
         body:
             '${_r(_sum(orders))} this month. One planned weekly '
@@ -392,6 +411,7 @@ abstract final class NudgeEngine {
           count: late.length,
           label: '${late.length} orders after 10 PM',
         ),
+        share: 'Midnight cravings, ${late.length} times this month',
         title: 'Midnight cravings',
         body:
             '${late.length} food orders after 10 PM this month, '
@@ -413,6 +433,7 @@ abstract final class NudgeEngine {
           count: small.length,
           label: '${small.length} small payments',
         ),
+        share: '${small.length} small payments this month, a brick for each',
         title: 'Small things add up',
         body:
             '${small.length} payments under ₹200 came to '
@@ -450,6 +471,7 @@ abstract final class NudgeEngine {
           labels: const ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
           lit: const {5, 6},
         ),
+        share: 'My weekends cost ${ratio.toStringAsFixed(1)}× more',
         title: 'Weekends cost you ${ratio.toStringAsFixed(1)}× more',
         body:
             '${_r(perWeekend)} a weekend day vs '
@@ -485,6 +507,7 @@ abstract final class NudgeEngine {
         kind: NudgeKind.tip,
         priority: 60,
         picture: HoardingsPicture([for (final t in subs) t.payee]),
+        share: '${subs.length} payments I make every single month',
         title: '${subs.length} repeat payments ≈ ${_r(_sum(subs))} a month',
         body: '$names${subs.length > 3 ? '…' : ''}. Still using all of them?',
       ),
@@ -507,6 +530,7 @@ abstract final class NudgeEngine {
         kind: NudgeKind.tip,
         priority: 57,
         picture: WindowsPicture(share: share, label: 'Wants, $share%'),
+        share: 'Wants are $share% of my spending',
         title: 'Wants are $share% of your spending',
         body:
             'The 50/30/20 rule keeps wants near 30%. '
@@ -530,6 +554,9 @@ abstract final class NudgeEngine {
           count: cash.length,
           label: '${cash.length} withdrawal${cash.length == 1 ? '' : 's'}',
         ),
+        share: cash.length == 1
+            ? 'One trip to the cash machine this month'
+            : '${cash.length} trips to the cash machine this month',
         title: '${_r(total)} taken out as cash',
         body:
             'Cash is easy to lose track of. Add what you spend it on with + '
@@ -552,6 +579,9 @@ abstract final class NudgeEngine {
           count: charges.length,
           label: '${charges.length} charge${charges.length == 1 ? '' : 's'}',
         ),
+        share: charges.length == 1
+            ? 'My bank charged me once this month'
+            : 'My bank charged me ${charges.length} times this month',
         title: '${_r(total)} in bank charges',
         body:
             'Minimum-balance and SMS fees are often avoidable. Worth a call '
@@ -574,6 +604,9 @@ abstract final class NudgeEngine {
           count: made.length,
           label: '${made.length} investment${made.length == 1 ? '' : 's'}',
         ),
+        share: made.length == 1
+            ? 'I invested this month. Future me says thanks'
+            : 'I invested ${made.length} times this month',
         title: '${_r(total)} invested this month',
         body: 'Future you says thanks. Keep it going.',
       ),
@@ -613,6 +646,7 @@ abstract final class NudgeEngine {
           labels: [for (final d in week) 'MTWTFSS'[d.weekday - 1]],
           lit: const {6},
         ),
+        share: 'Not a rupee spent today, so far',
         title: 'No spending today so far',
         body: 'A quiet day for your wallet. Those add up too.',
       ),
@@ -638,6 +672,7 @@ abstract final class NudgeEngine {
           labels: [for (final p in row) _r(p)],
           lit: const {2},
         ),
+        share: 'One payment towered over my month',
         title: 'Biggest payment: ${_r(t.amountPaise)}',
         body: 'To ${t.payee} on ${t.date.day} ${formatMonth(t.date)}.',
       ),

@@ -4,6 +4,9 @@ import 'package:savvo/features/home/nudge_picture.dart';
 import 'package:savvo/features/home/nudges.dart';
 import 'package:savvo/features/home/widgets/nudge_scene.dart';
 import 'package:savvo/features/home/widgets/noticed.dart';
+import 'package:savvo/features/share/share_screen.dart';
+
+import '../../helpers.dart';
 
 void main() {
   const picture = TankPicture(share: 0.5, label: '50%');
@@ -12,6 +15,7 @@ void main() {
       id: 'a',
       kind: NudgeKind.headsUp,
       title: 'A',
+      share: 'A',
       body: 'a',
       priority: 3,
       picture: picture,
@@ -20,6 +24,7 @@ void main() {
       id: 'b',
       kind: NudgeKind.win,
       title: 'A much longer statement that runs over several lines',
+      share: 'A much longer statement that runs over several lines',
       body: 'b',
       priority: 2,
       picture: picture,
@@ -28,6 +33,7 @@ void main() {
       id: 'c',
       kind: NudgeKind.fun,
       title: 'C',
+      share: 'C',
       body: 'c',
       priority: 1,
       picture: picture,
@@ -134,8 +140,33 @@ void main() {
     await pump(tester, nudges.take(1).toList());
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Heads up. A. a'), findsOneWidget);
+    expect(find.bySemanticsLabel('Share this'), findsOneWidget);
     expect(cardOf(tester, 'a').width, 350, reason: 'alone, it fills the row');
     await pump(tester, const []);
     expect(find.text('Savvo noticed'), findsNothing);
+  });
+
+  testWidgets('a card can be shared, with nothing to switch on', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(390, 844)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final stores = await makeStores();
+    await tester.pumpWidget(
+      wrapApp(
+        stores,
+        CupertinoPageScaffold(
+          child: ListView(children: const [Noticed(nudges: nudges)]),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(CupertinoIcons.share).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(ShareScreen), findsOneWidget);
+    expect(find.bySemanticsLabel('A.'), findsOneWidget);
+    expect(find.text('Show amounts'), findsNothing);
   });
 }

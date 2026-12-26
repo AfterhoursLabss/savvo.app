@@ -283,7 +283,7 @@ class NudgeScenePainter extends CustomPainter {
 
   void _tank(FlatPen p, TankPicture x) {
     p
-      ..circle(272, 36, 15, colors.lit)
+      ..circle(46, 40, 15, colors.lit)
       ..building(0, _h, 58, 52, colors.far, colors.near)
       ..building(268, _h, 50, 64, colors.far, colors.near)
       ..rect(52, 152, 222, 24, colors.near)

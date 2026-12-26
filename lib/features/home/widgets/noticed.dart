@@ -4,7 +4,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/theme/theme.dart';
+import '../../../data/app_scope.dart';
 import '../../../widgets/ruled_section.dart';
+import '../../share/share_screen.dart';
+import '../noticed_card.dart';
 import '../nudge_picture.dart';
 import '../nudges.dart';
 import 'nudge_scene.dart';
@@ -177,16 +180,11 @@ class _NudgeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = SavvoScene.resolve(switch (nudge.kind) {
-      NudgeKind.headsUp => SavvoScene.peach,
-      NudgeKind.win => SavvoScene.mint,
-      NudgeKind.tip => SavvoScene.butter,
-      NudgeKind.fun => SavvoScene.lavender,
-    }, context);
+    final colors = SavvoScene.resolve(nudge.kind.palette, context);
     return Semantics(
       container: true,
+      explicitChildNodes: true,
       label: '${nudge.kind.label}. ${nudge.title}. ${nudge.body}',
-      excludeSemantics: true,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(SavvoRadius.sheet),
         child: ColoredBox(
@@ -194,7 +192,9 @@ class _NudgeCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Scene(picture: nudge.picture, colors: colors),
+              ExcludeSemantics(
+                child: _Scene(picture: nudge.picture, colors: colors),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   SavvoSpacing.lg,
@@ -205,18 +205,30 @@ class _NudgeCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      nudge.title,
-                      style: SavvoText.title
-                          .copyWith(color: colors.ink)
-                          .resolve(context),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: ExcludeSemantics(
+                            child: Text(
+                              nudge.title,
+                              style: SavvoText.title
+                                  .copyWith(color: colors.ink)
+                                  .resolve(context),
+                            ),
+                          ),
+                        ),
+                        _ShareButton(nudge: nudge, color: colors.ink),
+                      ],
                     ),
                     const SizedBox(height: SavvoSpacing.xxs + 2),
-                    Text(
-                      nudge.body,
-                      style: SavvoText.secondary
-                          .copyWith(color: colors.inkSecondary)
-                          .resolve(context),
+                    ExcludeSemantics(
+                      child: Text(
+                        nudge.body,
+                        style: SavvoText.secondary
+                            .copyWith(color: colors.inkSecondary)
+                            .resolve(context),
+                      ),
                     ),
                   ],
                 ),
@@ -227,6 +239,36 @@ class _NudgeCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Opens the card as a picture to post.
+class _ShareButton extends StatelessWidget {
+  const _ShareButton({required this.nudge, required this.color});
+
+  final Nudge nudge;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Transform.translate(
+    // Lines the icon up with the title and the card's margin; the space to
+    // tap runs past both.
+    offset: const Offset(12, -9),
+    child: CupertinoButton(
+      padding: EdgeInsets.zero,
+      minimumSize: const Size.square(SavvoSpacing.minTapTarget),
+      onPressed: () => ShareScreen.open(
+        context,
+        card: NoticedCard(nudge, month: AppScope.read(context).now),
+        title: 'Savvo noticed',
+      ),
+      child: Icon(
+        CupertinoIcons.share,
+        size: 20,
+        color: color,
+        semanticLabel: 'Share this',
+      ),
+    ),
+  );
 }
 
 /// The drawing, building itself the first time it comes into view.
