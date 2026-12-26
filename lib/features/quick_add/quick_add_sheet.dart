@@ -14,6 +14,7 @@ import '../../widgets/pressable.dart';
 import '../../widgets/toast.dart';
 import 'quick_add_parser.dart';
 import '../../widgets/savvo_button.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Opens the Quick add bottom sheet over the current screen, optionally
 /// filled in from [prefill] (a "Missing amount" or "Did you pay?" card) or
@@ -122,43 +123,23 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
 
   Future<void> _pickDate() async {
     final now = AppScope.read(context).now;
-    var picked = _date ?? now;
-    final ok = await showCupertinoModalPopup<bool>(
-      context: context,
-      builder: (context) => Container(
-        height: 320,
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  CupertinoButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: const Text('Cancel'),
-                  ),
-                  const Spacer(),
-                  CupertinoButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: const Text('Done'),
-                  ),
-                ],
-              ),
-              Expanded(
-                child: CupertinoDatePicker(
-                  initialDateTime: picked.isAfter(now) ? now : picked,
-                  maximumDate: now,
-                  minimumDate: DateTime(now.year - 5),
-                  onDateTimeChanged: (d) => picked = d,
-                ),
-              ),
-            ],
-          ),
+    final from = _date ?? now;
+    final picked = await showWheelSheet<DateTime>(
+      context,
+      title: 'When was it?',
+      initial: from.isAfter(now) ? now : from,
+      wheel: (context, onChanged) => SizedBox(
+        height: sheetWheelHeight,
+        child: CupertinoDatePicker(
+          selectionOverlayBuilder: WheelRules.column,
+          initialDateTime: from.isAfter(now) ? now : from,
+          maximumDate: now,
+          minimumDate: DateTime(now.year - 5),
+          onDateTimeChanged: onChanged,
         ),
       ),
     );
-    if (ok == true && mounted) {
+    if (picked != null && mounted) {
       HapticFeedback.selectionClick();
       setState(() => _date = picked);
     }
@@ -248,127 +229,85 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final background = CupertinoDynamicColor.resolve(
-      SavvoColors.background,
-      context,
-    );
-
-    return Container(
-      padding: EdgeInsets.fromLTRB(
-        SavvoSpacing.lg,
-        SavvoSpacing.xs,
-        SavvoSpacing.lg,
-        SavvoSpacing.lg + bottomInset,
+    return SavvoSheet(
+      title: 'Quick add',
+      message: widget.prefill?.hint,
+      trailing: CupertinoSlidingSegmentedControl<Direction>(
+        backgroundColor: SavvoColors.card,
+        thumbColor: SavvoColors.thumb,
+        groupValue: _direction,
+        onValueChanged: (d) {
+          if (d == null) return;
+          HapticFeedback.selectionClick();
+          setState(() => _direction = d);
+        },
+        children: const {
+          Direction.debit: Padding(
+            padding: EdgeInsets.symmetric(horizontal: SavvoSpacing.xs),
+            child: Text('Paid'),
+          ),
+          Direction.credit: Padding(
+            padding: EdgeInsets.symmetric(horizontal: SavvoSpacing.xs),
+            child: Text('Received'),
+          ),
+        },
       ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(SavvoRadius.sheet),
+      actions: [
+        SavvoButton(
+          label: _draft.isValid ? 'Save' : 'Add an amount to save',
+          onPressed: _draft.isValid ? _save : null,
         ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const _Grabber(),
-            const SizedBox(height: SavvoSpacing.md),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Quick add',
-                    style: SavvoText.title.resolve(context),
+      ],
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          CupertinoTextField(
+            controller: _controller,
+            autofocus: true,
+            placeholder: _direction == Direction.debit
+                ? 'e.g. 200 petrol'
+                : 'e.g. 30000 salary',
+            style: SavvoText.title.resolve(context),
+            padding: const EdgeInsets.all(SavvoSpacing.md),
+            decoration: savvoFieldDecoration,
+            textInputAction: TextInputAction.done,
+            onChanged: _onChanged,
+            onSubmitted: (_) => _save(),
+          ),
+          const SizedBox(height: SavvoSpacing.md),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            child: _controller.text.isEmpty
+                ? _Suggestions(
+                    key: const ValueKey('suggest'),
+                    items: _suggestions,
+                    onTap: _useSuggestion,
+                  )
+                : _Preview(
+                    key: const ValueKey('preview'),
+                    draft: _draft,
+                    category: _category,
+                    incoming: _direction == Direction.credit,
+                    when: _date,
                   ),
-                ),
-                CupertinoSlidingSegmentedControl<Direction>(
-                  backgroundColor: SavvoColors.card,
-                  thumbColor: SavvoColors.thumb,
-                  groupValue: _direction,
-                  onValueChanged: (d) {
-                    if (d == null) return;
-                    HapticFeedback.selectionClick();
-                    setState(() => _direction = d);
-                  },
-                  children: const {
-                    Direction.debit: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: SavvoSpacing.xs,
-                      ),
-                      child: Text('Paid'),
-                    ),
-                    Direction.credit: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: SavvoSpacing.xs,
-                      ),
-                      child: Text('Received'),
-                    ),
-                  },
-                ),
-              ],
-            ),
-            if (widget.prefill != null) ...[
-              const SizedBox(height: SavvoSpacing.xxs),
-              Text(
-                widget.prefill!.hint,
-                style: SavvoText.caption.resolve(context),
-              ),
-            ],
-            const SizedBox(height: SavvoSpacing.md),
-            CupertinoTextField(
-              controller: _controller,
-              autofocus: true,
-              placeholder: _direction == Direction.debit
-                  ? 'e.g. 200 petrol'
-                  : 'e.g. 30000 salary',
-              style: SavvoText.title.resolve(context),
-              padding: const EdgeInsets.all(SavvoSpacing.md),
-              decoration: savvoFieldDecoration,
-              textInputAction: TextInputAction.done,
-              onChanged: _onChanged,
-              onSubmitted: (_) => _save(),
-            ),
-            const SizedBox(height: SavvoSpacing.md),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 220),
-              child: _controller.text.isEmpty
-                  ? _Suggestions(
-                      key: const ValueKey('suggest'),
-                      items: _suggestions,
-                      onTap: _useSuggestion,
-                    )
-                  : _Preview(
-                      key: const ValueKey('preview'),
-                      draft: _draft,
-                      category: _category,
-                      incoming: _direction == Direction.credit,
-                      when: _date,
-                    ),
-            ),
-            const SizedBox(height: SavvoSpacing.md),
-            _CategoryRow(
-              selected: _category,
-              onTap: (c) {
-                HapticFeedback.selectionClick();
-                setState(() => _pickedCategory = c);
-              },
-            ),
-            const SizedBox(height: SavvoSpacing.sm),
-            _DateRow(
-              date: _date,
-              now: AppScope.of(context).now,
-              onDay: _setDay,
-              onPick: _pickDate,
-            ),
-            const SizedBox(height: SavvoSpacing.lg),
-            SavvoButton(
-              label: _draft.isValid ? 'Save' : 'Add an amount to save',
-              onPressed: _draft.isValid ? _save : null,
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: SavvoSpacing.md),
+          _CategoryRow(
+            selected: _category,
+            onTap: (c) {
+              HapticFeedback.selectionClick();
+              setState(() => _pickedCategory = c);
+            },
+          ),
+          const SizedBox(height: SavvoSpacing.sm),
+          _DateRow(
+            date: _date,
+            now: AppScope.of(context).now,
+            onDay: _setDay,
+            onPick: _pickDate,
+          ),
+        ],
       ),
     );
   }
@@ -526,24 +465,6 @@ class _CategoryRow extends StatelessWidget {
             ),
           NewCategoryChoiceTile(onCreated: onTap),
         ],
-      ),
-    );
-  }
-}
-
-class _Grabber extends StatelessWidget {
-  const _Grabber();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 36,
-        height: 5,
-        decoration: BoxDecoration(
-          color: CupertinoDynamicColor.resolve(SavvoColors.track, context),
-          borderRadius: BorderRadius.circular(SavvoRadius.pill),
-        ),
       ),
     );
   }

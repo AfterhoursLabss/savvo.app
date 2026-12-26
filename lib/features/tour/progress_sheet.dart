@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 import '../../core/theme/theme.dart';
 import '../../widgets/pressable.dart';
+import '../../widgets/savvo_sheet.dart';
 import '../unlocks/unlock_flow.dart';
 import '../unlocks/unlocks.dart';
 import 'progress.dart';
@@ -79,90 +80,32 @@ class _ProgressSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Progress.of(context);
     final next = p.nextLevelAt;
-    final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
-    return Container(
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(SavvoRadius.sheet),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+    return SavvoSheet(
+      title: 'Level ${p.level} · ${p.levelName}',
+      message: next == null
+          ? '${p.xp} XP · top level reached'
+          : '${p.xp} XP · ${next - p.xp} XP to Level ${p.level + 1}',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          XpBar.of(p.levelProgress),
+          const SizedBox(height: SavvoSpacing.lg),
+          Text('Unlocks', style: SavvoText.sectionHeader.resolve(context)),
+          const SizedBox(height: SavvoSpacing.xxs),
+          UnlocksList(host: host),
+          const SizedBox(height: SavvoSpacing.md),
+          Text('Badges', style: SavvoText.sectionHeader.resolve(context)),
+          const SizedBox(height: SavvoSpacing.xs),
+          for (final b in badgeCatalog)
+            _BadgeRow(badge: b, earned: p.earned.contains(b.id)),
+          const SizedBox(height: SavvoSpacing.xs),
+          Text(
+            'XP comes from the tour, getting-started quests, badges and '
+            'the first card you share each day. It opens features as it '
+            'grows, is saved on this phone and never goes down.',
+            style: SavvoText.caption.resolve(context),
           ),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(SavvoSpacing.lg),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Level ${p.level} · ${p.levelName}',
-                  style: SavvoText.title.resolve(context),
-                ),
-                const SizedBox(height: SavvoSpacing.xxs),
-                Text(
-                  next == null
-                      ? '${p.xp} XP · top level reached'
-                      : '${p.xp} XP · ${next - p.xp} XP to Level ${p.level + 1}',
-                  style: SavvoText.secondary.resolve(context),
-                ),
-                const SizedBox(height: SavvoSpacing.sm),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(SavvoRadius.pill),
-                  child: SizedBox(
-                    height: 10,
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: ColoredBox(
-                            color: CupertinoDynamicColor.resolve(
-                              SavvoColors.track,
-                              context,
-                            ),
-                          ),
-                        ),
-                        TweenAnimationBuilder<double>(
-                          tween: Tween(begin: 0, end: p.levelProgress),
-                          duration: const Duration(milliseconds: 700),
-                          curve: Curves.easeOutCubic,
-                          builder: (context, v, _) => FractionallySizedBox(
-                            alignment: Alignment.centerLeft,
-                            widthFactor: v.clamp(0, 1),
-                            heightFactor: 1,
-                            child: ColoredBox(color: accent),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: SavvoSpacing.lg),
-                Text(
-                  'Unlocks',
-                  style: SavvoText.sectionHeader.resolve(context),
-                ),
-                const SizedBox(height: SavvoSpacing.xxs),
-                UnlocksList(host: host),
-                const SizedBox(height: SavvoSpacing.md),
-                Text('Badges', style: SavvoText.sectionHeader.resolve(context)),
-                const SizedBox(height: SavvoSpacing.xs),
-                for (final b in badgeCatalog)
-                  _BadgeRow(badge: b, earned: p.earned.contains(b.id)),
-                const SizedBox(height: SavvoSpacing.xs),
-                Text(
-                  'XP comes from the tour, getting-started quests, badges and '
-                  'the first card you share each day. It opens features as it '
-                  'grows, is saved on this phone and never goes down.',
-                  style: SavvoText.caption.resolve(context),
-                ),
-              ],
-            ),
-          ),
-        ),
+        ],
       ),
     );
   }

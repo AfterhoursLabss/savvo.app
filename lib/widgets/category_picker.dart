@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../core/theme/theme.dart';
 import '../data/models/category.dart';
 import 'category_choice_tile.dart';
+import 'savvo_sheet.dart';
 
 /// Shows a sheet with every category as a grid of tiles (the same tiles
 /// as Quick add) and returns the one picked, or null if dismissed. Fits on
@@ -43,78 +44,38 @@ class _CategorySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+    return SavvoSheet(
+      title: title,
+      inset: SavvoSpacing.md,
+      trailing: CupertinoButton(
+        padding: EdgeInsets.zero,
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancel'),
       ),
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(SavvoRadius.sheet),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                SavvoSpacing.lg,
-                SavvoSpacing.xs,
-                SavvoSpacing.xs,
-                0,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(title, style: SavvoText.title.resolve(context)),
-                  ),
-                  CupertinoButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
-                  ),
-                ],
-              ),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: SavvoSpacing.xxs,
+        runSpacing: SavvoSpacing.sm,
+        children: [
+          if (allowAll)
+            _AllTile(
+              selected: current == null,
+              onTap: () => _pick(context, CategoryChoice.all),
             ),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  SavvoSpacing.md,
-                  SavvoSpacing.xs,
-                  SavvoSpacing.md,
-                  SavvoSpacing.lg,
-                ),
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  spacing: SavvoSpacing.xxs,
-                  runSpacing: SavvoSpacing.sm,
-                  children: [
-                    if (allowAll)
-                      _AllTile(
-                        selected: current == null,
-                        onTap: () => _pick(context, CategoryChoice.all),
-                      ),
-                    for (final c in Category.all)
-                      CategoryChoiceTile(
-                        category: c,
-                        selected: c == current,
-                        onTap: () => _pick(context, CategoryChoice(c)),
-                      ),
-                    if (!allowAll)
-                      NewCategoryChoiceTile(
-                        onCreated: (c) => _pick(context, CategoryChoice(c)),
-                      ),
-                    // Keeps the last row left-aligned under spaceBetween.
-                    for (var i = 0; i < 4; i++)
-                      const SizedBox(width: categoryChoiceWidth),
-                  ],
-                ),
-              ),
+          for (final c in Category.all)
+            CategoryChoiceTile(
+              category: c,
+              selected: c == current,
+              onTap: () => _pick(context, CategoryChoice(c)),
             ),
-          ],
-        ),
+          if (!allowAll)
+            NewCategoryChoiceTile(
+              onCreated: (c) => _pick(context, CategoryChoice(c)),
+            ),
+          // Keeps the last row left-aligned under spaceBetween.
+          for (var i = 0; i < 4; i++)
+            const SizedBox(width: categoryChoiceWidth),
+        ],
       ),
     );
   }

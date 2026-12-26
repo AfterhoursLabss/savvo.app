@@ -11,6 +11,8 @@ import '../../widgets/category_tile.dart';
 import '../categories/apply_category.dart';
 import '../../widgets/savvo_mark.dart';
 import '../../widgets/pressable.dart';
+import '../../widgets/ruled_section.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Opens the review flow for payments the app is unsure about.
 Future<void> showReviewSheet(BuildContext context) {
@@ -34,90 +36,54 @@ class ReviewSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final queue = store.needsReview;
-    final background = CupertinoDynamicColor.resolve(
-      SavvoColors.background,
-      context,
-    );
 
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.86,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(SavvoRadius.sheet),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            SavvoSpacing.lg,
-            SavvoSpacing.sm,
-            SavvoSpacing.lg,
-            SavvoSpacing.lg,
+    return SavvoSheet(
+      title: 'Review',
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: Text(
+              queue.isEmpty ? '' : '${queue.length} left',
+              key: ValueKey(queue.length),
+              style: SavvoText.secondary.resolve(context),
+            ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Review',
-                      style: SavvoText.title.resolve(context),
-                    ),
-                  ),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 200),
-                    child: Text(
-                      queue.isEmpty ? '' : '${queue.length} left',
-                      key: ValueKey(queue.length),
-                      style: SavvoText.secondary.resolve(context),
-                    ),
-                  ),
-                  CupertinoButton(
-                    padding: const EdgeInsets.only(left: SavvoSpacing.sm),
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text('Done'),
-                  ),
-                ],
+          CupertinoButton(
+            padding: const EdgeInsets.only(left: SavvoSpacing.sm),
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Done'),
+          ),
+        ],
+      ),
+      child: AnimatedSize(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOutCubic,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 380),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, animation) {
+            final incoming =
+                child.key == ValueKey(queue.isEmpty ? 'done' : queue.first.id);
+            return FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween(
+                  begin: Offset(incoming ? 0.35 : -0.35, 0),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
               ),
-              const SizedBox(height: SavvoSpacing.sm),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeOutCubic,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 380),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  transitionBuilder: (child, animation) {
-                    final incoming =
-                        child.key ==
-                        ValueKey(queue.isEmpty ? 'done' : queue.first.id);
-                    return FadeTransition(
-                      opacity: animation,
-                      child: SlideTransition(
-                        position: Tween(
-                          begin: Offset(incoming ? 0.35 : -0.35, 0),
-                          end: Offset.zero,
-                        ).animate(animation),
-                        child: child,
-                      ),
-                    );
-                  },
-                  child: queue.isEmpty
-                      ? const _AllDone(key: ValueKey('done'))
-                      : _ReviewCard(
-                          key: ValueKey(queue.first.id),
-                          transaction: queue.first,
-                        ),
+            );
+          },
+          child: queue.isEmpty
+              ? const _AllDone(key: ValueKey('done'))
+              : _ReviewCard(
+                  key: ValueKey(queue.first.id),
+                  transaction: queue.first,
                 ),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -137,17 +103,11 @@ class _ReviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = transaction;
-    final card = CupertinoDynamicColor.resolve(SavvoColors.card, context);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.all(SavvoSpacing.md),
-          decoration: BoxDecoration(
-            color: card,
-            borderRadius: BorderRadius.circular(SavvoRadius.card),
-          ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: SavvoSpacing.lg),
           child: Column(
             children: [
               CategoryTile(category: t.category, size: 48),
@@ -175,7 +135,8 @@ class _ReviewCard extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: SavvoSpacing.md),
+        const Rule(),
+        const SizedBox(height: SavvoSpacing.lg),
         Text('What was this?', style: SavvoText.sectionHeader.resolve(context)),
         const SizedBox(height: SavvoSpacing.xxs),
         Text(

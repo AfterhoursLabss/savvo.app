@@ -6,7 +6,9 @@ import '../../core/theme/theme.dart';
 import '../../data/settings_store.dart';
 import '../../shell/shell_tabs.dart';
 import '../../widgets/pressable.dart';
+import '../../widgets/ruled_section.dart';
 import '../../widgets/savvo_button.dart';
+import '../../widgets/savvo_sheet.dart';
 import '../categories/category_editor.dart';
 import '../settings/money_editors.dart';
 import '../tour/progress.dart';
@@ -83,91 +85,77 @@ class _LockedSheet extends StatelessWidget {
     ];
     void close() => Navigator.of(context).pop();
 
-    return Container(
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(SavvoRadius.sheet),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.all(SavvoSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              UnlockBadge(info: info, unlocked: false, size: 72),
-              const SizedBox(height: SavvoSpacing.sm),
-              Text(info.title, style: SavvoText.title.resolve(context)),
-              const SizedBox(height: SavvoSpacing.xxs),
-              Text(
-                info.blurb,
-                textAlign: TextAlign.center,
-                style: SavvoText.secondary.resolve(context),
-              ),
-              const SizedBox(height: SavvoSpacing.md),
-              XpBar(xp: xp, goal: info.xp),
-              const SizedBox(height: SavvoSpacing.xxs),
-              Text(
-                ready
-                    ? 'You have $xp XP: ready to unlock'
-                    : 'Opens at ${info.xp} XP · ${info.xp - xp} XP to go',
-                style: SavvoText.caption
-                    .copyWith(fontWeight: FontWeight.w600)
-                    .resolve(context),
-              ),
-              const SizedBox(height: SavvoSpacing.md),
-              if (ready)
-                SavvoButton(
-                  label: 'Unlock now',
-                  icon: CupertinoIcons.lock_open_fill,
-                  onPressed: () {
-                    close();
-                    claimUnlock(host, info);
-                  },
-                )
-              else ...[
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Ways to earn XP',
-                    style: SavvoText.sectionHeader.resolve(context),
-                  ),
-                ),
-                if (!settings.tourDone || settings.tourXp == 0)
-                  _EarnRow(
-                    title: 'Take the tour',
-                    xp: SettingsStore.tourReward,
-                    onTap: () {
-                      close();
-                      settings.setTourDone(done: false);
-                    },
-                  ),
-                for (final q in quests)
-                  _EarnRow(
-                    title: q.title,
-                    xp: q.xp,
-                    onTap: q.onTap == null
-                        ? null
-                        : () {
-                            close();
-                            q.onTap!();
-                          },
-                  ),
-                if (quests.isEmpty && settings.tourXp > 0)
-                  Padding(
-                    padding: const EdgeInsets.only(top: SavvoSpacing.xs),
-                    child: Text(
-                      'Keep a month within budget or save 20% of your income '
-                      'to earn badges.',
-                      style: SavvoText.caption.resolve(context),
-                    ),
-                  ),
-              ],
-            ],
+    return SavvoSheet(
+      title: info.title,
+      leading: UnlockBadge(info: info, unlocked: false, size: 44),
+      message: info.blurb,
+      actions: [
+        if (ready)
+          SavvoButton(
+            label: 'Unlock now',
+            icon: CupertinoIcons.lock_open_fill,
+            onPressed: () {
+              close();
+              claimUnlock(host, info);
+            },
           ),
-        ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          XpBar(xp: xp, goal: info.xp),
+          const SizedBox(height: SavvoSpacing.xs),
+          Text(
+            ready
+                ? 'You have $xp XP: ready to unlock'
+                : 'Opens at ${info.xp} XP · ${info.xp - xp} XP to go',
+            style: SavvoText.caption
+                .copyWith(fontWeight: FontWeight.w600)
+                .resolve(context),
+          ),
+          if (!ready) ...[
+            const SizedBox(height: SavvoSpacing.lg),
+            Text(
+              'Ways to earn XP',
+              style: SavvoText.sectionHeader.resolve(context),
+            ),
+            const SizedBox(height: SavvoSpacing.xs),
+            if (!settings.tourDone || settings.tourXp == 0) ...[
+              const Rule(),
+              _EarnRow(
+                title: 'Take the tour',
+                xp: SettingsStore.tourReward,
+                onTap: () {
+                  close();
+                  settings.setTourDone(done: false);
+                },
+              ),
+            ],
+            for (final q in quests) ...[
+              const Rule(),
+              _EarnRow(
+                title: q.title,
+                xp: q.xp,
+                onTap: q.onTap == null
+                    ? null
+                    : () {
+                        close();
+                        q.onTap!();
+                      },
+              ),
+            ],
+            const Rule(),
+            if (quests.isEmpty && settings.tourXp > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: SavvoSpacing.xs),
+                child: Text(
+                  'Keep a month within budget or save 20% of your income '
+                  'to earn badges.',
+                  style: SavvoText.caption.resolve(context),
+                ),
+              ),
+          ],
+        ],
       ),
     );
   }
@@ -183,7 +171,7 @@ class _EarnRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final row = Padding(
-      padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.sm),
       child: Row(
         children: [
           Icon(
@@ -282,14 +270,15 @@ class UnlockBadge extends StatelessWidget {
 
 /// XP bar towards [goal] (full when reached).
 class XpBar extends StatelessWidget {
-  /// Creates the bar.
-  const XpBar({super.key, required this.xp, required this.goal});
+  /// Creates the bar for [xp] out of [goal].
+  const XpBar({super.key, required int xp, required int goal})
+    : share = goal == 0 ? 1 : xp / goal;
 
-  /// XP the user has.
-  final int xp;
+  /// Creates the bar filled to [share], 0 to 1.
+  const XpBar.of(this.share, {super.key});
 
-  /// XP needed.
-  final int goal;
+  /// How full it is, 0 to 1.
+  final double share;
 
   @override
   Widget build(BuildContext context) {
@@ -308,7 +297,7 @@ class XpBar extends StatelessWidget {
               ),
             ),
             TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: goal == 0 ? 1 : xp / goal),
+              tween: Tween(begin: 0, end: share),
               duration: const Duration(milliseconds: 700),
               curve: Curves.easeOutCubic,
               builder: (context, v, _) => FractionallySizedBox(

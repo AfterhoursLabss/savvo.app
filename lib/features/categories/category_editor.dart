@@ -9,6 +9,7 @@ import '../../widgets/category_tile.dart';
 import '../../widgets/pressable.dart';
 import '../../widgets/toast.dart';
 import '../../widgets/savvo_button.dart';
+import '../../widgets/savvo_sheet.dart';
 
 /// Opens the editor to create a category (or edit [existing], a custom one).
 /// Returns the saved category, or null if cancelled or deleted.
@@ -96,25 +97,14 @@ class _CategoryEditorState extends State<CategoryEditor> {
 
   Future<void> _delete() async {
     final existing = widget.existing!;
-    final ok = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: Text('Delete ${existing.label}?'),
-        content: const Text('Its payments will move to Other.'),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          CupertinoDialogAction(
-            isDestructiveAction: true,
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+    final ok = await askSheet(
+      context,
+      title: 'Delete ${existing.label}?',
+      message: 'Its payments will move to Other.',
+      yes: 'Delete',
+      no: 'Keep it',
     );
-    if (ok != true || !mounted) return;
+    if (!ok || !mounted) return;
     await CategoryScope.read(context).delete(existing.id);
     if (mounted) Navigator.pop(context);
   }
@@ -130,167 +120,126 @@ class _CategoryEditorState extends State<CategoryEditor> {
       isCustom: true,
     );
     final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.9,
-      ),
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(SavvoRadius.sheet),
+    return SavvoSheet(
+      title: widget.existing == null ? 'New category' : 'Edit category',
+      leading: CategoryTile(category: preview, size: 44),
+      actions: [
+        SavvoButton(
+          label: _valid
+              ? (widget.existing == null ? 'Add category' : 'Save')
+              : 'Add a name and description',
+          loading: _saving,
+          onPressed: _valid ? _save : null,
         ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            SavvoSpacing.lg,
-            SavvoSpacing.md,
-            SavvoSpacing.lg,
-            SavvoSpacing.lg + bottomInset,
+        if (widget.existing != null)
+          SheetTextButton(label: 'Delete category', onPressed: _delete),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          CupertinoTextField(
+            controller: _name,
+            decoration: savvoFieldDecoration,
+            autofocus: widget.existing == null,
+            placeholder: 'Name, e.g. Pets',
+            maxLength: 24,
+            padding: const EdgeInsets.all(SavvoSpacing.sm),
+            onChanged: (_) => setState(() {}),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          const SizedBox(height: SavvoSpacing.sm),
+          CupertinoTextField(
+            controller: _description,
+            decoration: savvoFieldDecoration,
+            placeholder:
+                'What goes here? Shops, apps, words: e.g. Supertails, vet, '
+                'dog food, grooming',
+            minLines: 2,
+            maxLines: 4,
+            padding: const EdgeInsets.all(SavvoSpacing.sm),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: SavvoSpacing.xxs),
+          Text(
+            'Required. Savvo matches payees against these words to file '
+            'payments here automatically.',
+            style: SavvoText.caption.resolve(context),
+          ),
+          const SizedBox(height: SavvoSpacing.md),
+          Text('Icon', style: SavvoText.sectionHeader.resolve(context)),
+          const SizedBox(height: SavvoSpacing.xs),
+          Wrap(
+            spacing: SavvoSpacing.xs,
+            runSpacing: SavvoSpacing.xs,
             children: [
-              Row(
-                children: [
-                  CategoryTile(category: preview, size: 44),
-                  const SizedBox(width: SavvoSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      widget.existing == null
-                          ? 'New category'
-                          : 'Edit category',
-                      style: SavvoText.title.resolve(context),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: SavvoSpacing.md),
-              CupertinoTextField(
-                controller: _name,
-                decoration: savvoFieldDecoration,
-                autofocus: widget.existing == null,
-                placeholder: 'Name, e.g. Pets',
-                maxLength: 24,
-                padding: const EdgeInsets.all(SavvoSpacing.sm),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: SavvoSpacing.sm),
-              CupertinoTextField(
-                controller: _description,
-                decoration: savvoFieldDecoration,
-                placeholder:
-                    'What goes here? Shops, apps, words: e.g. Supertails, vet, '
-                    'dog food, grooming',
-                minLines: 2,
-                maxLines: 4,
-                padding: const EdgeInsets.all(SavvoSpacing.sm),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: SavvoSpacing.xxs),
-              Text(
-                'Required. Savvo matches payees against these words to file '
-                'payments here automatically.',
-                style: SavvoText.caption.resolve(context),
-              ),
-              const SizedBox(height: SavvoSpacing.md),
-              Text('Icon', style: SavvoText.sectionHeader.resolve(context)),
-              const SizedBox(height: SavvoSpacing.xs),
-              Wrap(
-                spacing: SavvoSpacing.xs,
-                runSpacing: SavvoSpacing.xs,
-                children: [
-                  for (final e in categoryIcons.entries)
-                    Pressable(
-                      haptic: false,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        setState(() => _icon = e.key);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: e.key == _icon ? _color : null,
-                          borderRadius: BorderRadius.circular(SavvoRadius.sm),
-                          border: Border.all(
-                            color: e.key == _icon
-                                ? accent
-                                : CupertinoDynamicColor.resolve(
-                                    SavvoColors.track,
-                                    context,
-                                  ),
-                            width: e.key == _icon ? 2 : 1,
-                          ),
-                        ),
-                        child: Icon(
-                          e.value,
-                          size: 20,
-                          color: e.key == _icon
-                              ? SavvoColors.onTile
-                              : CupertinoDynamicColor.resolve(
-                                  SavvoColors.inkSecondary,
-                                  context,
-                                ),
-                        ),
+              for (final e in categoryIcons.entries)
+                Pressable(
+                  haptic: false,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _icon = e.key);
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: e.key == _icon ? _color : null,
+                      borderRadius: BorderRadius.circular(SavvoRadius.sm),
+                      border: Border.all(
+                        color: e.key == _icon
+                            ? accent
+                            : CupertinoDynamicColor.resolve(
+                                SavvoColors.track,
+                                context,
+                              ),
+                        width: e.key == _icon ? 2 : 1,
                       ),
                     ),
-                ],
-              ),
-              const SizedBox(height: SavvoSpacing.md),
-              Text('Colour', style: SavvoText.sectionHeader.resolve(context)),
-              const SizedBox(height: SavvoSpacing.xs),
-              Wrap(
-                spacing: SavvoSpacing.sm,
-                children: [
-                  for (final c in SavvoColors.tilePalette)
-                    Pressable(
-                      haptic: false,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        setState(() => _color = c);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: c,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: c == _color
-                                ? accent
-                                : const Color(0x00000000),
-                            width: 3,
-                          ),
-                        ),
-                      ),
+                    child: Icon(
+                      e.value,
+                      size: 20,
+                      color: e.key == _icon
+                          ? SavvoColors.onTile
+                          : CupertinoDynamicColor.resolve(
+                              SavvoColors.inkSecondary,
+                              context,
+                            ),
                     ),
-                ],
-              ),
-              const SizedBox(height: SavvoSpacing.lg),
-              SavvoButton(
-                label: _valid
-                    ? (widget.existing == null ? 'Add category' : 'Save')
-                    : 'Add a name and description',
-                loading: _saving,
-                onPressed: _valid ? _save : null,
-              ),
-              if (widget.existing != null)
-                CupertinoButton(
-                  onPressed: _delete,
-                  child: const Text(
-                    'Delete category',
-                    style: TextStyle(color: CupertinoColors.systemRed),
                   ),
                 ),
             ],
           ),
-        ),
+          const SizedBox(height: SavvoSpacing.md),
+          Text('Colour', style: SavvoText.sectionHeader.resolve(context)),
+          const SizedBox(height: SavvoSpacing.xs),
+          Wrap(
+            spacing: SavvoSpacing.sm,
+            children: [
+              for (final c in SavvoColors.tilePalette)
+                Pressable(
+                  haptic: false,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _color = c);
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: c,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: c == _color ? accent : const Color(0x00000000),
+                        width: 3,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
