@@ -15,6 +15,7 @@ import '../../widgets/transaction_row.dart';
 import '../activity/transaction_detail_screen.dart';
 import '../app_usage/app_sessions.dart';
 import '../app_usage/usage_watch.dart';
+import '../recap/recap_line.dart';
 import '../review/review_sheet.dart';
 import '../settings/money_editors.dart';
 import '../tour/quests_card.dart';
@@ -32,8 +33,8 @@ import 'widgets/payment_check_cards.dart';
 
 /// Home tab, top to bottom: the month's total over its skyline, one building
 /// per day ([MonthSkyline]); what's left of the budget and the income; a line
-/// for payments that need a category and one for money in; "A ₹40 payment we
-/// missed?" (bank balance dropped more than the logged payments, see
+/// for payments that need a category, one for money in and one for a recap that
+/// just came out ([RecapLine]); "A ₹40 payment we missed?" (bank balance dropped more than the logged payments, see
 /// [findBalanceGaps]); "Did you pay with …?" (a payment app was open with
 /// nothing logged, see [findUnloggedSessions]); an unlock that's ready;
 /// getting-started quests; what Savvo noticed (see [NudgeEngine]); the 5
@@ -192,6 +193,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         label: 'Money in',
                         value: '+${formatRupees(received)}',
                       ),
+                    const RecapLine(),
                     MissingAmountCards(
                       gaps: findBalanceGaps(
                         store.transactions,

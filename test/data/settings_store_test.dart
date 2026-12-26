@@ -52,6 +52,7 @@ void main() {
         'quick_add',
         'unlock_claimed',
         'export_done',
+        'card_shared',
       ]);
     });
   });

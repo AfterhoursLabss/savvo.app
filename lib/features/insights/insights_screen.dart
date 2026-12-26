@@ -14,6 +14,7 @@ import '../../widgets/pressable.dart';
 import '../../widgets/sliver_bottom_inset.dart';
 import '../../widgets/transaction_row.dart';
 import '../activity/transaction_detail_screen.dart';
+import '../recap/recaps_screen.dart';
 import 'report_period.dart';
 import '../unlocks/unlock_flow.dart';
 import '../unlocks/unlocks.dart';
@@ -213,6 +214,22 @@ class _InsightsScreenState extends State<InsightsScreen> {
                             () => _expanded = _expanded == c ? null : c,
                           ),
                         ),
+                ),
+              ],
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: RuledSection(
+              header: const Text('Look back'),
+              children: [
+                CupertinoListTile(
+                  title: const Text('Recaps'),
+                  trailing: const CupertinoListTileChevron(),
+                  onTap: () => Navigator.of(context).push(
+                    CupertinoPageRoute<void>(
+                      builder: (_) => const RecapsScreen(),
+                    ),
+                  ),
                 ),
               ],
             ),

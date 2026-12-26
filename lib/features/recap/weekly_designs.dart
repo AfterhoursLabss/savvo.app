@@ -770,7 +770,7 @@ abstract final class WeeklyDesigns {
     // Food colours, warm to green, so bowls next to each other differ.
     const foods = [
       Color(0xFFE9B72F), Color(0xFFDB6027), Color(0xFF5C9E54), //
-      Color(0xFF9C4A2F), Color(0xFFF3DDA6), Color(0xFFB9C1BB),
+      Color(0xFF9C4A2F), Color(0xFF7A5AC8), Color(0xFFB9C1BB),
     ];
     final bowl = dishes.skip(1).fold(0.0, (m, d) => math.max(m, d.share));
     // One scale for the heap and the bowls: areas compare.

@@ -70,7 +70,10 @@ enum AnalyticsEvent {
   unlockClaimed('unlock_claimed'),
 
   /// Exported a report; label is the format.
-  exportDone('export_done');
+  exportDone('export_done'),
+
+  /// Shared or saved a card; label is its kind (week, month, year, noticed).
+  cardShared('card_shared');
 
   const AnalyticsEvent(this.wireName);
 

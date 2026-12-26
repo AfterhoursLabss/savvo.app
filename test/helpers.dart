@@ -267,10 +267,12 @@ class FakeSmsSource implements SmsSource {
   Stream<SmsMessage> get incoming => _incoming.stream;
 }
 
-/// Builds loaded stores seeded with [transactions] and [prefs].
+/// Builds loaded stores seeded with [transactions] and [prefs]; the time is
+/// [testNow] unless [now] says otherwise.
 Future<TestStores> makeStores({
   List<Transaction> transactions = const [],
   Map<String, Object> prefs = const {},
+  DateTime? now,
 }) async {
   // Tests start past the first-run welcome and tour unless they say so.
   SharedPreferences.setMockInitialValues({
@@ -289,7 +291,7 @@ Future<TestStores> makeStores({
   await categories.load();
   final store = TransactionStore(
     repository: InMemoryTransactionRepository(transactions),
-    clock: () => testNow,
+    clock: () => now ?? testNow,
     categories: categories,
   );
   await store.load();
@@ -297,7 +299,7 @@ Future<TestStores> makeStores({
 }
 
 /// Wraps [home] in a CupertinoApp with both scopes, like the real app.
-Widget wrapApp(TestStores stores, Widget home) {
+Widget wrapApp(TestStores stores, Widget home, {CupertinoThemeData? theme}) {
   return SettingsScope(
     settings: stores.settings,
     child: AppScope(
@@ -313,6 +315,7 @@ Widget wrapApp(TestStores stores, Widget home) {
               child: ReminderScope(
                 reminders: stores.reminders,
                 child: CupertinoApp(
+                  theme: theme,
                   builder: (context, child) => ThemeReveal(child: child!),
                   home: home,
                 ),

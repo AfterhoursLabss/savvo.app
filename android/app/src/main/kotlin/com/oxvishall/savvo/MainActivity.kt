@@ -10,7 +10,8 @@ import io.flutter.embedding.engine.FlutterEngine
  * Hosts the Flutter app, the bank-SMS bridge ([SmsBridge]), the
  * payment-app notification bridge ([NotificationBridge]), payment app use
  * ([UsageBridge]), the Quick add widget's launches ([LaunchBridge]), the
- * installed version ([AppInfoBridge]) and Play updates ([AppUpdateBridge]).
+ * installed version ([AppInfoBridge]), Play updates ([AppUpdateBridge]) and
+ * sharing cards ([ShareBridge]).
  */
 class MainActivity : FlutterActivity() {
     private var sms: SmsBridge? = null
@@ -19,6 +20,7 @@ class MainActivity : FlutterActivity() {
     private var launch: LaunchBridge? = null
     private var appInfo: AppInfoBridge? = null
     private var updates: AppUpdateBridge? = null
+    private var share: ShareBridge? = null
     private var restored = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,6 +36,7 @@ class MainActivity : FlutterActivity() {
         usage = UsageBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         appInfo = AppInfoBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         updates = AppUpdateBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        share = ShareBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         launch = LaunchBridge(flutterEngine.dartExecutor.binaryMessenger).also {
             // A restored activity replays its old launch intent: not a tap.
             if (!restored) it.handle(intent, running = false)
@@ -72,6 +75,7 @@ class MainActivity : FlutterActivity() {
         launch?.dispose()
         appInfo?.dispose()
         updates?.dispose()
+        share?.dispose()
         super.onDestroy()
     }
 }

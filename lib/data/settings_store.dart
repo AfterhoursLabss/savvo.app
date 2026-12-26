@@ -87,6 +87,7 @@ class SettingsStore extends ChangeNotifier {
   static const _dismissedGapsKey = 'dismissed_balance_gaps';
   static const _permissionPromptKey = 'permission_prompt_ms';
   static const _dismissedVisitsKey = 'dismissed_app_visits';
+  static const _seenRecapsKey = 'seen_recaps';
   static const _deletedSmsKey = 'deleted_sms';
   static const _confirmSavedKey = 'confirm_saved_payments';
   static const _eveningKey = 'evening_reminder';
@@ -349,6 +350,22 @@ class SettingsStore extends ChangeNotifier {
       for (final d in list)
         if (!drop.contains(d)) d,
     ]);
+    notifyListeners();
+  }
+
+  /// Ids of recaps the user has opened, so Home stops mentioning them.
+  Set<String> get seenRecaps =>
+      (_prefs.getStringList(_seenRecapsKey) ?? const []).toSet();
+
+  /// Remembers that recap [id] was opened. Keeps the newest 30.
+  Future<void> markRecapSeen(String id) async {
+    final list = _prefs.getStringList(_seenRecapsKey) ?? const [];
+    if (list.contains(id)) return;
+    final next = [...list, id];
+    await _prefs.setStringList(
+      _seenRecapsKey,
+      next.length > 30 ? next.sublist(next.length - 30) : next,
+    );
     notifyListeners();
   }
 
