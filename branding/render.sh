@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 # Renders every branding image from branding/src/*.html with headless Chrome.
-# Usage: branding/render.sh            (macOS; needs Google Chrome installed)
+# Usage: branding/render.sh [name…]    (macOS; needs Google Chrome installed)
+#        With names ("logo-lockup logo-animated") only those are rendered.
 set -euo pipefail
 cd "$(dirname "$0")"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 SRC="file://$PWD/src"
 OUT="$PWD/export"
 mkdir -p "$OUT"
+ONLY=" $* "
+wanted() { [[ "$ONLY" == "  " || "$ONLY" == *" $1 "* ]]; }
 
 shot() { # name width height page[?query]
+  wanted "$1" || return 0
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
     --default-background-color=00000000 --virtual-time-budget=6000 \
     --window-size="$2,$3" --screenshot="$OUT/$1.png" "$SRC/$4" >/dev/null 2>&1
@@ -27,6 +31,7 @@ shot poster-1080x1920         1080 1920 poster.html
 
 # Animated logo GIFs: render frames of src/logo-anim.html, then encode with ffmpeg.
 anim() { # name query
+  wanted "$1" || return 0
   local frames; frames=$(mktemp -d)
   local n=60   # 60 frames over the 0..0.8 part of the timeline at 25 fps (~2.4 s)
   for i in $(seq 0 $((n - 1))); do

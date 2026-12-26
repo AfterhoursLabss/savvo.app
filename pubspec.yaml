@@ -49,10 +49,3 @@ flutter:
     - family: Tenor Sans
       fonts:
         - asset: assets/fonts/TenorSans-Regular.ttf
-    # The logo's own typeface, only for the "savvo" wordmark (OFL).
-    - family: Poppins
-      fonts:
-        - asset: assets/fonts/Poppins-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Poppins-ExtraBold.ttf
-          weight: 800

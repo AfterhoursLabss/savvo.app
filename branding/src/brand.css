@@ -1,5 +1,7 @@
 /* Shared styles for Savvo marketing renders. Colours match lib/core/theme. */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block');
+@font-face{font-family:'Tenor Sans';src:url('../../assets/fonts/TenorSans-Regular.ttf')}
+@font-face{font-family:Figtree;src:url('../../assets/fonts/Figtree-Variable.ttf');font-weight:300 900}
 :root{
   --mint:#A8E6CF; --mint-soft:#CDEFE0; --deep:#17785A; --forest:#0F3D2E; --forest-2:#1F5A45;
   --ink:#1C1C1E; --ink-2:#6C6C70; --bg:#F2F2F7; --card:#FFFFFF;
@@ -8,7 +10,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent}
 body{font-family:Inter,-apple-system,system-ui,sans-serif;color:var(--forest);-webkit-font-smoothing:antialiased}
-.wordmark{font-weight:800;letter-spacing:-.005em;line-height:1}
+.wordmark{font-family:'Tenor Sans';font-weight:400;letter-spacing:-.01em;line-height:1}
 .pill{background:#fff;border-radius:999px;padding:.55em 1em;font-weight:600;display:inline-flex;align-items:center;gap:.45em}
 .blob{position:absolute;border-radius:50%}
 
@@ -45,4 +47,4 @@ body{font-family:Inter,-apple-system,system-ui,sans-serif;color:var(--forest);-w
 .tab.on{background:rgba(168,230,207,.55);color:var(--deep);border:.5px solid rgba(255,255,255,.9)}
 
 /* What the app is, set beside the wordmark: "savvo | UPI expense tracker". */
-.descriptor{font-weight:600;color:var(--deep);line-height:1.12;padding-left:.7em;border-left:.12em solid var(--deep)}
+.descriptor{font-family:Figtree;font-weight:600;color:var(--deep);line-height:1.12;padding-left:.7em;border-left:.12em solid var(--deep)}
