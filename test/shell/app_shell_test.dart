@@ -4,14 +4,12 @@ import 'package:savvo/app.dart';
 import 'package:savvo/core/strings.dart';
 import 'package:savvo/data/models/category.dart';
 import 'package:savvo/data/models/transaction.dart';
-import 'package:savvo/shell/glass_tab_bar.dart';
+import 'package:savvo/shell/savvo_tab_bar.dart';
 
 import '../helpers.dart';
 
 void main() {
-  testWidgets('floating glass bar shows four tabs and switches', (
-    tester,
-  ) async {
+  testWidgets('tab bar shows four tabs and switches', (tester) async {
     final stores = await makeStores();
     await tester.pumpWidget(
       SavvoApp(
@@ -30,7 +28,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.appTagline), findsNothing);
 
-    expect(find.byType(GlassTabBar), findsOneWidget);
+    expect(find.byType(SavvoTabBar), findsOneWidget);
     for (final label in ['Home', 'Activity', 'Insights', 'Settings']) {
       expect(find.bySemanticsLabel(label), findsWidgets);
     }
@@ -72,7 +70,7 @@ void main() {
     double barOpacity() => tester
         .widget<AnimatedOpacity>(
           find.ancestor(
-            of: find.byType(GlassTabBar),
+            of: find.byType(SavvoTabBar),
             matching: find.byType(AnimatedOpacity),
           ),
         )

@@ -181,15 +181,14 @@ class _TourOverlayState extends State<TourOverlay>
     final me = context.findRenderObject() as RenderBox?;
     if (box == null || me == null || !box.hasSize) return null;
     final topLeft = me.globalToLocal(box.localToGlobal(Offset.zero));
-    var rect = topLeft & box.size;
+    final rect = topLeft & box.size;
     if (step.slot != null) {
-      final inner = rect.deflate(SavvoSpacing.xxs + 2);
-      final w = inner.width / 5;
-      rect = Rect.fromLTWH(
-        inner.left + w * step.slot!,
-        inner.top,
+      final w = rect.width / 5;
+      return Rect.fromLTWH(
+        rect.left + w * step.slot!,
+        rect.top,
         w,
-        inner.height,
+        rect.height,
       );
     }
     return rect.inflate(6);

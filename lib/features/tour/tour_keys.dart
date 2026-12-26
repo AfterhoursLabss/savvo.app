@@ -12,6 +12,6 @@ abstract final class TourKeys {
   /// Home's "Savvo noticed".
   static final nudges = GlobalKey(debugLabel: 'tour-nudges');
 
-  /// The floating tab bar; tour steps point at its slots.
+  /// The row of tabs in the tab bar; tour steps point at its slots.
   static final tabBar = GlobalKey(debugLabel: 'tour-tab-bar');
 }

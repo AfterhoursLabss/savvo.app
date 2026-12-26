@@ -3,7 +3,6 @@ import 'dart:async';
 import '../core/analytics.dart';
 import 'package:flutter/cupertino.dart';
 
-import '../core/theme/theme.dart';
 import '../features/activity/activity_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/insights/insights_screen.dart';
@@ -25,11 +24,11 @@ import '../data/settings_store.dart';
 import '../features/tour/progress.dart';
 import '../features/tour/tour_keys.dart';
 import '../features/tour/tour_overlay.dart';
-import 'glass_tab_bar.dart';
+import 'savvo_tab_bar.dart';
 import 'shell_tabs.dart';
 
 /// The 4-tab layout (Home, Activity, Insights, Settings) with a floating
-/// [GlassTabBar] over the content. The bar's centre + opens Quick add from
+/// [SavvoTabBar] over the content. The bar's centre + opens Quick add from
 /// any tab.
 ///
 /// Each tab has its own [CupertinoTabView] (own navigation stack), is built
@@ -52,22 +51,22 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const _items = [
-    GlassTabItem(
+    SavvoTabItem(
       icon: CupertinoIcons.house,
       activeIcon: CupertinoIcons.house_fill,
       label: 'Home',
     ),
-    GlassTabItem(
+    SavvoTabItem(
       icon: CupertinoIcons.list_bullet,
       activeIcon: CupertinoIcons.list_bullet,
       label: 'Activity',
     ),
-    GlassTabItem(
+    SavvoTabItem(
       icon: CupertinoIcons.chart_bar,
       activeIcon: CupertinoIcons.chart_bar_fill,
       label: 'Insights',
     ),
-    GlassTabItem(
+    SavvoTabItem(
       icon: CupertinoIcons.gear,
       activeIcon: CupertinoIcons.gear_solid,
       label: 'Settings',
@@ -273,12 +272,8 @@ class _AppShellState extends State<AppShell>
         if (_index != 0) _select(0);
       });
     }
-    final barBottom = media.padding.bottom > 0
-        ? media.padding.bottom
-        : SavvoSpacing.md;
-    final contentInset = _barVisible
-        ? barBottom + GlassTabBar.height + SavvoSpacing.xs
-        : media.padding.bottom;
+    final contentInset =
+        media.padding.bottom + (_barVisible ? SavvoTabBar.height : 0);
 
     return Stack(
       children: [
@@ -309,20 +304,20 @@ class _AppShellState extends State<AppShell>
           ),
         ),
         Positioned(
-          left: SavvoSpacing.lg,
-          right: SavvoSpacing.lg,
-          bottom: barBottom,
+          left: 0,
+          right: 0,
+          bottom: 0,
           child: IgnorePointer(
             ignoring: !_barVisible,
             child: AnimatedSlide(
-              offset: _barVisible ? Offset.zero : const Offset(0, 1.6),
-              duration: const Duration(milliseconds: 320),
-              curve: _barVisible ? Curves.easeOutBack : Curves.easeInCubic,
+              offset: _barVisible ? Offset.zero : const Offset(0, 1),
+              duration: const Duration(milliseconds: 280),
+              curve: _barVisible ? Curves.easeOutCubic : Curves.easeInCubic,
               child: AnimatedOpacity(
                 opacity: _barVisible ? 1 : 0,
                 duration: const Duration(milliseconds: 220),
-                child: GlassTabBar(
-                  key: TourKeys.tabBar,
+                child: SavvoTabBar(
+                  rowKey: TourKeys.tabBar,
                   items: _items,
                   currentIndex: _index,
                   onTap: _select,

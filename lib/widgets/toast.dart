@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 
 import '../core/theme/theme.dart';
-import '../shell/glass_tab_bar.dart';
+import '../shell/savvo_tab_bar.dart';
 
 OverlayEntry? _current;
 
@@ -93,9 +93,6 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final brightness = CupertinoTheme.brightnessOf(context);
-    final barBottom = media.padding.bottom > 0
-        ? media.padding.bottom
-        : SavvoSpacing.md;
     final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final curve = CurvedAnimation(
       parent: _c,
@@ -106,7 +103,7 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
     return Positioned(
       left: SavvoSpacing.lg,
       right: SavvoSpacing.lg,
-      bottom: barBottom + GlassTabBar.height + SavvoSpacing.sm,
+      bottom: media.padding.bottom + SavvoTabBar.height + SavvoSpacing.sm,
       child: FadeTransition(
         opacity: _c,
         child: SlideTransition(
