@@ -54,6 +54,9 @@ flutter run
   theme or text size, above the footer (`ShareCard.floor`) that carries the logo, `AppStrings.playUrl` and its code.
   A new weekly design goes in `WeeklyDesigns.all`; keep the number of designs and palettes without a common factor, so
   weeks don't repeat (a test checks it). Every figure on a card is real; look at it with few, many and huge payments.
+- The Android home screen widget is painted in Kotlin (`WidgetArt.kt`) from `widgetSnapshot`, so it works while Savvo is
+  closed. Change Home's sky colours or skyline → change it there too (a test compares the colours). Hidden amounts are
+  never drawn or read out.
 - Mint `#A8E6CF` is for fills/highlights only. Text and buttons on light backgrounds use Deep Mint `#17785A`.
 - Red only for overspending and the money-out arrow. Orange = close to budget. Green = on track.
 - Money direction: in a list, money out is the plain amount and money in is green with `FlowArrow` ↙ and a +.

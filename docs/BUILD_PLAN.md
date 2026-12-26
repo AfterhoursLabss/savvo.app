@@ -315,8 +315,13 @@ tracking, and must be listed in the privacy policy: which apps are read (the ful
 and that nothing leaves the phone. Usage access (`PACKAGE_USAGE_STATS`) needs the same: only when allowlisted
 payment apps were open is read, to ask about payments, never what was on screen, and nothing leaves the phone.
 
-**Home screen widget (Android):** Chai / food, Auto, Groceries and + Add buttons open Quick add with the
-category picked; only the amount is left to type. An iPhone widget needs a WidgetKit extension (later).
+**Home screen widget (Android):** Home's sky with what was spent this month, the month as a skyline (one building a
+day, one window a payment) and a street with Food, Auto, Groceries and Other. Those open Quick add with the category
+picked, so only the amount is left to type; the sky opens Savvo. The eye next to the month hides the amount: the
+buildings stay, since they only compare days. Made narrow, it shows today, the last seven days and one Add button. It
+follows the phone's light or dark mode and changes by itself: when a payment is saved, also from a bank SMS while Savvo
+is closed, and at midnight. Settings → Payments → Home screen widget adds it in one tap (the phone asks); on phones
+that can't, it says how to do it by hand. An iPhone widget needs a WidgetKit extension (later).
 
 **Running costs (approximate; check current pricing)**
 

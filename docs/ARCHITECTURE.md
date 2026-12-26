@@ -34,6 +34,8 @@ lib/
     activity/                   Transactions list (filters, swipe, context menu) + transaction detail
     insights/                   Reports (Week / Month / Year by category, vs previous period)
     quick_add/                  Quick add sheet + rule-based phrase parser + home screen widget launches
+    home_widget/                Android home screen widget: its figures (widgetSnapshot), kept current by HomeWidgetSync,
+                                and the Settings row that adds it
     review/                     Card-by-card review of payments that need a category check
     export/                     Export report model + Excel/PDF builders + share (Settings → Export)
     intro/                      Loading screen: sunrise over the user's month, settling into Home's skyline
@@ -153,7 +155,11 @@ PaymentNotificationListener.kt (allowlisted payment apps only, only alerts with 
    within the 3 minutes.
 
 Fallback: the Android home screen widget (`QuickAddWidget.kt` → `LaunchBridge.kt` → `QuickAddLaunches`)
-opens Quick add with a category picked. iPhone can't read other apps' alerts; it relies on balance gaps
+opens Quick add with a category picked. It works while Savvo is closed, so it never touches the database:
+`widgetSnapshot` saves this month's and next month's days as JSON in the preferences, `SavvoApplication.kt` sees the
+change and `WidgetArt.kt` paints the widget again, by day and by night. The background task saves it too. An inexact
+alarm that doesn't wake the phone turns the day over at midnight. The eye's choice is kept on the Android side
+(`savvo_widget` preferences). `widget_art_test.dart` keeps the Kotlin colours, names and category ids equal to Dart's. iPhone can't read other apps' alerts; it relies on balance gaps
 from Shortcut-forwarded SMS and Quick add.
 
 The parser is pure Dart (`lib/features/sms/sms_parser.dart`) and fully unit-tested; add a test case for every
