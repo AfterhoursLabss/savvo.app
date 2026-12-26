@@ -42,7 +42,7 @@ The free sources below are good for this. Check each track's licence before post
 
 ## Design
 
-It uses the app's own design system: Poppins (from `assets/fonts`), Mint `#A8E6CF`, Deep Mint `#17785A`,
+It uses the app's own design system: Poppins (from `promo/fonts`; the app itself has moved to Tenor Sans and Figtree), Mint `#A8E6CF`, Deep Mint `#17785A`,
 Forest `#0F3D2E`, the pastel tiles, the eye logo, the glass cards, the money in/out arrows and the
 Savvo noticed tile gradients.
 
