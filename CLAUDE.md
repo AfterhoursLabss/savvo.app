@@ -69,6 +69,9 @@ flutter run
 - Main action buttons use `SavvoButton` (never `CupertinoButton.filled`): its disabled and loading states
   stay readable. Disabled buttons should say what's missing ("Add an amount to save"). Waiting states use
   `DotsLoader`, not `CupertinoActivityIndicator`.
+- Every popup is a `SavvoSheet` (lib/widgets/savvo_sheet.dart), never a `CupertinoAlertDialog` or a bare panel: `askSheet`
+  for a question, `showAmountSheet` for an amount, `showWheelSheet` for a wheel. The heading says what it's about, the
+  main button is a `SavvoButton`, the way out a `SheetTextButton`. Closing it any other way changes nothing.
 - Money totals (spent, received, net) only through `Transaction.countsAsSpend` / `countsAsIncome` (they
   leave out "not counted" payments), never by checking `isDebit` alone, so Home, Activity, Insights and
   Export always agree. "This month" everywhere means the user's money month: `SettingsStore.cycle`

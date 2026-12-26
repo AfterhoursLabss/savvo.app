@@ -50,9 +50,9 @@ platform where the app can read SMS.
 - `SavvoTabBar` for the 4 tabs and the + button: flat, with a thin rule on top
 - `CupertinoSliverNavigationBar` for large titles that shrink on scroll
 - `RuledSection` (thin rules, no cards) and `CupertinoListTile` for lists and Settings
-- `showCupertinoModalPopup` for the Quick add sheet
+- `SavvoSheet` (shown with `showCupertinoModalPopup`) for every popup: questions, amounts, notes, wheels, Quick add
 - `CupertinoSegmentedControl` for Week / Month / Year
-- `CupertinoSearchTextField`, `CupertinoSwitch`, `CupertinoContextMenu`, `CupertinoAlertDialog`
+- `CupertinoSearchTextField`, `CupertinoSwitch`, `CupertinoContextMenu`
 - `HapticFeedback` on save and swipe
 
 **Design system**
@@ -310,7 +310,7 @@ iCloud backup) are turned off for Savvo, so payments never leave the phone silen
 **Play Store note:** Google only allows SMS access for certain uses and asks apps to fill in a Permissions
 Declaration Form. Check the current rules for SMS-based money management before publishing, and keep a manual
 mode so the app still works if SMS access is declined. Notification access (payment app alerts) also needs a
-clear in-app explanation (the onboarding step and the dialog on the Permissions page) that matches the core purpose, expense
+clear in-app explanation (the onboarding step and the sheet on the Permissions page) that matches the core purpose, expense
 tracking, and must be listed in the privacy policy: which apps are read (the full list above), that only payment alerts are kept,
 and that nothing leaves the phone. Usage access (`PACKAGE_USAGE_STATS`) needs the same: only when allowlisted
 payment apps were open is read, to ask about payments, never what was on screen, and nothing leaves the phone.

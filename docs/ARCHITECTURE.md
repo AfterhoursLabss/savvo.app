@@ -12,7 +12,7 @@ lib/
   core/
     strings.dart                AppStrings: app name, full name and tagline
     theme/                      Design tokens: colours, text styles, spacing, radii, glass, CupertinoThemeData
-    format/                     Formatting helpers (rupees, dates)
+    format/                     Formatting helpers (rupees, grouping while typing, dates)
   data/
     models/                     Immutable domain models: Transaction, Category
     db/                         Drift (SQLite) database: payments table, migrations (database.g.dart is generated)
@@ -56,8 +56,8 @@ lib/
     settings/                   Appearance, budget, about; money_editors.dart (budget and payday pickers)
     tour/                       Product tour, getting-started quests, XP, levels and badges
     unlocks/                    XP unlocks: catalogue + milestones, locked sheet, claim flow, celebration
-  widgets/                      Shared widgets: FlatPen and Skyline (drawing), rows, RuledSection, tiles, Pressable, RupeeFigure, FadeSlideIn,
-                                toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal, confetti
+  widgets/                      Shared widgets: FlatPen and Skyline (drawing), rows, RuledSection, SavvoSheet (every
+                                popup), tiles, Pressable, RupeeFigure, FadeSlideIn, toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal, confetti
 packages/savvo_sms/             Local Android plugin that reads the SMS inbox, so the background task can too
 branding/                       Logo SVGs, HTML sources and rendered cover/poster/store graphics
 tool/                           Scripts (make_icons.sh)
