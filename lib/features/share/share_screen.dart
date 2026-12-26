@@ -9,6 +9,8 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/analytics.dart';
 import '../../core/theme/theme.dart';
+import '../../data/app_scope.dart';
+import '../../data/settings_store.dart';
 import '../../widgets/pressable.dart';
 import '../../widgets/ruled_section.dart';
 import '../../widgets/savvo_button.dart';
@@ -20,7 +22,8 @@ import 'share_card.dart';
 /// to WhatsApp, Instagram, X or Facebook when they're on the phone, to any
 /// other app through the system's share sheet, or to the phone's pictures.
 ///
-/// Amounts are off every time it opens.
+/// Amounts are off every time it opens. The first share of a day earns XP
+/// ([SettingsStore.shareReward]); saving the picture doesn't.
 class ShareScreen extends StatefulWidget {
   /// Creates the screen for [card].
   const ShareScreen({
@@ -61,10 +64,22 @@ class _ShareScreenState extends State<ShareScreen> {
   bool _amounts = false;
   bool _busy = false;
 
+  /// XP was earned by a share that took the user to another app: said once
+  /// they're back.
+  bool _sayXp = false;
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void initState() {
     super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _thank);
     unawaited(_load());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -88,6 +103,23 @@ class _ShareScreenState extends State<ShareScreen> {
     }
   }
 
+  /// Adds the day's XP for sharing, if it wasn't earned yet.
+  Future<void> _reward() async {
+    if (!mounted) return;
+    final settings = SettingsScope.read(context);
+    if (await settings.earnShareXp(AppScope.read(context).now)) _sayXp = true;
+  }
+
+  void _thank() {
+    if (!_sayXp || !mounted) return;
+    _sayXp = false;
+    showToast(
+      context,
+      '+${SettingsStore.shareReward} XP for sharing',
+      icon: CupertinoIcons.bolt_fill,
+    );
+  }
+
   Future<void> _send(ShareTarget target) => _withPicture((png) async {
     if (target.dropsText) {
       await Clipboard.setData(ClipboardData(text: widget.card.caption));
@@ -98,7 +130,11 @@ class _ShareScreenState extends State<ShareScreen> {
       name: widget.card.fileName,
       text: widget.card.caption,
     );
-    if (!sent) await _sheet(png);
+    if (sent) {
+      await _reward();
+    } else {
+      await _sheet(png);
+    }
   });
 
   Future<void> _save() => _withPicture((png) async {
@@ -124,17 +160,26 @@ class _ShareScreenState extends State<ShareScreen> {
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/${widget.card.fileName}.png');
     await file.writeAsBytes(png, flush: true);
-    await SharePlus.instance.share(
+    final result = await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path, mimeType: 'image/png')],
         text: widget.card.caption,
         sharePositionOrigin: origin,
       ),
     );
+    if (result.status != ShareResultStatus.success) return;
+    await _reward();
+    // The answer comes just before or just after Savvo is back in front.
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      _thank();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final earns = SettingsScope.of(
+      context,
+    ).canEarnShareXp(AppScope.of(context).now);
     final card = AnimatedSwitcher(
       duration: const Duration(milliseconds: 260),
       child: ShareCardView(
@@ -195,7 +240,9 @@ class _ShareScreenState extends State<ShareScreen> {
                   Expanded(
                     child: SavvoButton(
                       key: _button,
-                      label: 'Share',
+                      label: earns
+                          ? 'Share · +${SettingsStore.shareReward} XP'
+                          : 'Share',
                       icon: CupertinoIcons.share,
                       loading: _busy,
                       onPressed: () => _withPicture(_sheet),

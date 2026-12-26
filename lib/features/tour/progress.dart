@@ -68,8 +68,8 @@ const levelThresholds = [0, 100, 250, 450, 700, 1000];
 const levelNames = ['Newbie', 'Tracker', 'Planner', 'Saver', 'Pro', 'Master'];
 
 /// The user's XP, level and badges, worked out from saved progress and what
-/// they have done. XP never goes down: tour XP and badges are saved, quest
-/// XP comes from things that stay done.
+/// they have done. XP never goes down: tour XP, sharing and badges are saved,
+/// quest XP comes from things that stay done.
 class Progress {
   Progress._(this.xp, this.earned);
 
@@ -87,7 +87,10 @@ class Progress {
     final badgeXp = badgeCatalog
         .where((b) => earned.contains(b.id))
         .fold(0, (s, b) => s + b.xp);
-    return Progress._(settings.tourXp + questXp + badgeXp, earned);
+    return Progress._(
+      settings.tourXp + questXp + badgeXp + settings.shareXp,
+      earned,
+    );
   }
 
   /// Total XP.

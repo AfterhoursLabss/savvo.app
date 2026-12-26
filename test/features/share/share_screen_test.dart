@@ -11,6 +11,7 @@ import 'package:savvo/features/recap/recaps_screen.dart';
 import 'package:savvo/features/share/share_bridge.dart';
 import 'package:savvo/features/share/share_card.dart';
 import 'package:savvo/features/share/share_screen.dart';
+import 'package:savvo/features/tour/progress.dart';
 import 'package:savvo/widgets/flat_pen.dart';
 import 'package:savvo/widgets/pressable.dart';
 import 'package:savvo/widgets/savvo_button.dart';
@@ -146,6 +147,38 @@ void main() {
     expect(save.size, const Size.square(SavvoButton.height));
     expect(save.center.dy, share.center.dy);
     expect(save.left, greaterThan(share.right));
+  });
+
+  testWidgets('the first share of a day earns XP, saving earns none', (
+    tester,
+  ) async {
+    await pump(tester, ['whatsapp']);
+    await tester.tap(find.bySemanticsLabel('Save image'));
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+    expect(find.text('Share · +20 XP'), findsOneWidget);
+
+    int xp() => Progress.of(tester.element(find.byType(ShareScreen))).xp;
+    final before = xp();
+    await tester.tap(find.text('whatsapp'));
+    await tester.pumpAndSettle();
+    expect(xp(), before + 20);
+    expect(find.text('Share'), findsOneWidget);
+    // Said when they're back, not behind WhatsApp.
+    expect(find.text('+20 XP for sharing'), findsNothing);
+    void go(AppLifecycleState s) =>
+        tester.binding.handleAppLifecycleStateChanged(s);
+    go(AppLifecycleState.inactive);
+    go(AppLifecycleState.resumed);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('+20 XP for sharing'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+
+    await tester.tap(find.text('whatsapp'));
+    await tester.pumpAndSettle();
+    go(AppLifecycleState.inactive);
+    go(AppLifecycleState.resumed);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('+20 XP for sharing'), findsNothing);
   });
 
   testWidgets('copies the text for apps that drop it', (tester) async {

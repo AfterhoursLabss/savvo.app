@@ -154,9 +154,9 @@ class _ProgressSheet extends StatelessWidget {
                   _BadgeRow(badge: b, earned: p.earned.contains(b.id)),
                 const SizedBox(height: SavvoSpacing.xs),
                 Text(
-                  'XP comes from the tour, getting-started quests and badges. '
-                  'It opens features as it grows, is saved on this phone and '
-                  'never goes down.',
+                  'XP comes from the tour, getting-started quests, badges and '
+                  'the first card you share each day. It opens features as it '
+                  'grows, is saved on this phone and never goes down.',
                   style: SavvoText.caption.resolve(context),
                 ),
               ],

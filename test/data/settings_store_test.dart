@@ -57,6 +57,18 @@ void main() {
     });
   });
 
+  test('sharing earns XP once a day', () async {
+    SharedPreferences.setMockInitialValues({});
+    final s = await SettingsStore.load();
+    final day = DateTime(2026, 12, 26, 9);
+    expect(await s.earnShareXp(day), isTrue);
+    expect(await s.earnShareXp(day.add(const Duration(hours: 5))), isFalse);
+    expect(s.shareXp, SettingsStore.shareReward);
+    expect(s.canEarnShareXp(day.add(const Duration(days: 1))), isTrue);
+    await s.earnShareXp(day.add(const Duration(days: 1)));
+    expect((await SettingsStore.load()).shareXp, 2 * SettingsStore.shareReward);
+  });
+
   group('notifications', () {
     test('both on by default, at 9 pm, and choices are saved', () async {
       SharedPreferences.setMockInitialValues({});

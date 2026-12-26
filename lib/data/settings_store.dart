@@ -85,6 +85,8 @@ class SettingsStore extends ChangeNotifier {
   static const _questsHiddenKey = 'quests_hidden';
   static const _tourXpKey = 'tour_xp';
   static const _badgesKey = 'badges';
+  static const _shareXpKey = 'share_xp';
+  static const _shareDayKey = 'share_xp_day';
   static const _unlocksKey = 'unlocks';
   static const _unlocksCheckedKey = 'unlocks_grandfathered';
 
@@ -251,6 +253,28 @@ class SettingsStore extends ChangeNotifier {
     await _prefs.setInt(_tourXpKey, tourReward);
     await earnBadge('sharp_eye');
   }
+
+  /// XP the first share of a day is worth.
+  static const shareReward = 20;
+
+  /// XP earned by sharing cards, over all days.
+  int get shareXp => _prefs.getInt(_shareXpKey) ?? 0;
+
+  /// Whether sharing a card on [day] still earns [shareReward].
+  bool canEarnShareXp(DateTime day) =>
+      _prefs.getString(_shareDayKey) != _dayId(day);
+
+  /// Adds [shareReward] for the first card shared on [day]. Returns false,
+  /// and adds nothing, when that day's was already earned.
+  Future<bool> earnShareXp(DateTime day) async {
+    if (!canEarnShareXp(day)) return false;
+    await _prefs.setString(_shareDayKey, _dayId(day));
+    await _prefs.setInt(_shareXpKey, shareXp + shareReward);
+    notifyListeners();
+    return true;
+  }
+
+  static String _dayId(DateTime d) => '${d.year}-${d.month}-${d.day}';
 
   /// Id of the "Payday month" unlock: until it is claimed, months start on
   /// the 1st whatever day was saved. Matches `Unlock.paydayMonth.name`.

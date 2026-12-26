@@ -91,6 +91,7 @@ flutter run
   The name and tagline come from `AppStrings` (lib/core/strings.dart), never typed again in a screen.
 - Features locked behind XP are listed in `unlockCatalog` (lib/features/unlocks/unlocks.dart) and gated
   with `whenUnlocked` / `isUnlocked`. The last milestone must stay within `guaranteedXp` (a test checks it),
+  which leaves out the XP for sharing (once a day): nobody has to share anything to open a feature,
   and core logging, privacy controls and accuracy features are never locked.
 - Tour targets are marked with `TourKeys` (lib/features/tour/tour_keys.dart). If you move or remove a
   spotlighted widget, keep its key on it or update `defaultTourSteps`.

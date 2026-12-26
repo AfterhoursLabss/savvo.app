@@ -118,7 +118,7 @@ the user only taps if something is wrong.
     its time and "1 of 3" when more wait (reopening within 3 minutes is one visit): Add (Quick add at that time,
     the app recorded) or No. An answer covers only what came before it: opening the app again, even a minute
     later, is asked about on its own. Checked when Savvo opens, never in the background.
-11. XP and badges are saved on the phone and never go down (tour, quests, badges); Home shows the total at the top.
+11. XP and badges are saved on the phone and never go down (tour, quests, badges, and 20 XP for the first card shared each day, which no unlock needs); Home shows the total at the top.
     XP opens features at milestones, claimed with a tap and a full-screen celebration (XP is never spent):
     Monthly budget 60, Your own categories 140, Payday month 200, Insights history (Week/Year, earlier
     periods) 260. The last stays within the 270 XP anyone gets from the tour, quests and Money Master, so
