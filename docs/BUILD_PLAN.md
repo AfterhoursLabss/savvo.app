@@ -66,7 +66,7 @@ platform where the app can read SMS.
 | Voice | Calm, friendly, short. Never scolds: "You're ₹800 over on food", not "You overspent!" |
 | Meaning colours | Red = overspent. Orange = close to budget. Green = on track. |
 | Backgrounds | One page colour everywhere: white, or deep forest #0B1A14 in dark mode. Rules and space separate things, not cards *(changed Dec 2026)* |
-| Illustration | Home's skyline: a building per day, a window per payment, flat mint with a sun, or forest with a moon in dark mode |
+| Illustration | One flat city. Home's skyline: a building per day, a window per payment, sun or moon. "Savvo noticed": shops, a water tank, scaffolding, bricks, all to scale from real figures; peach = heads up, mint = good news, butter = tip, lavender = fun fact |
 | Text sizes | Large title 34, title 22, body 17, secondary 15, caption 13 |
 | Spacing | 8-point grid: 8, 16, 24, 32. Side margin 16 or 20. |
 | Tap targets | At least 44 × 44 points |
@@ -128,7 +128,7 @@ the user only taps if something is wrong.
 
 | Tab | Screen | What it shows | Key iOS elements |
 | --- | --- | --- | --- |
-| Home | Dashboard | This month's total over a skyline with a building per day (drag across to look at any day), what's left of the budget and of the monthly income (can go below zero), payments that need a category, money in, then "Savvo noticed" as one plain statement at a time (rule-based on device), 5 latest payments by day | Drag with haptics, swipe, list tiles |
+| Home | Dashboard | This month's total over a skyline with a building per day (drag across to look at any day), what's left of the budget and of the monthly income (can go below zero), payments that need a category, money in, then "Savvo noticed" cards to swipe through, each with a small city scene drawn from its own figures (rule-based on device), 5 latest payments by day | Drag with haptics, swipe, list tiles |
 | Home | Quick add (+ button) | One field: type or speak "200 petrol"; Paid / Received switch; Today / Yesterday / pick a date; AI fills amount and category | Bottom sheet, mic button, date wheel, haptic on save |
 | Activity | Transactions | Payments grouped by day (out and in per day), search, filter by category and by money out / money in | Search field, segmented control, swipe left = change category, swipe right = delete |
 | Activity | Transaction detail | Amount, payee with direction arrow, category, note, where it came from (bank SMS, app alert or both), original SMS and alert text | Ruled list, context menu |

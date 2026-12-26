@@ -28,7 +28,8 @@ lib/
     savvo_tab_bar.dart          Flat tab bar with centre + for Quick add (same on Android and iOS)
   features/
     home/                       Dashboard: month total over its skyline (MonthSkyline), what's left (LeftToSpend),
-                                nudges (Noticed), "Missing amount" questions (balance_gaps.dart), latest by day
+                                nudges (Noticed; figures in nudge_picture.dart, drawn by NudgeScenePainter),
+                                "Missing amount" questions (balance_gaps.dart), latest by day
     activity/                   Transactions list (filters, swipe, context menu) + transaction detail
     insights/                   Reports (Week / Month / Year by category, vs previous period)
     quick_add/                  Quick add sheet + rule-based phrase parser + home screen widget launches

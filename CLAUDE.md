@@ -38,16 +38,18 @@ flutter run
   `SavvoColors`, `SavvoText`, `SavvoSpacing`, `SavvoRadius`, `SavvoGlass`. Add a token there if one is missing.
 - **No boxes.** Things are separated by a `Rule` and space, on the page's one background: `RuledSection` for
   lists (never `CupertinoListSection.insetGrouped`), `HomeBlock` for something on Home that asks for an answer.
-  A fill (`SavvoColors.card`) is only for what you press or type in: chips, fields, segmented controls.
+  The one exception is "Savvo noticed", whose cards are illustrated. A fill (`SavvoColors.card`) is only for
+  what you press or type in: chips, fields, segmented controls.
 - Text fields take `savvoFieldDecoration`; segmented controls `SavvoColors.card` and `SavvoColors.thumb`.
 - Brand assets (logo, icons, cover, poster) live in `branding/` and are rendered by `branding/render.sh`;
   app icons come from those exports via `tool/make_icons.sh`. Never hand-edit generated PNGs.
 - Colours that must adapt to dark mode use `CupertinoDynamicColor`. Plain `Text` and `BoxDecoration` do
   **not** resolve them: use `SavvoText.x.resolve(context)` for text styles (after any `copyWith`) and
   `CupertinoDynamicColor.resolve(color, context)` for paints and decorations. Check every new screen in dark mode.
-- The one illustration is Home's skyline (`MonthSkyline`): a building per day, a window per payment, flat colour
-  from the `SavvoColors` sky tokens, sun in light mode and moon in dark. It always shows real numbers. No
-  gradients, patterns, coloured side borders or emoji.
+- Illustrations are one flat city: Home's skyline (`MonthSkyline`, colours from the `SavvoColors` sky tokens) and
+  the "Savvo noticed" scenes (`NudgeScenePainter`, colours from `SavvoScene`, one palette per kind). The picture is
+  the number: everything is drawn to scale from real figures, never decoration that suggests a number that isn't
+  there. No gradients, patterns, coloured side borders or emoji.
 - Mint `#A8E6CF` is for fills/highlights only. Text and buttons on light backgrounds use Deep Mint `#17785A`.
 - Red only for overspending and the money-out arrow. Orange = close to budget. Green = on track.
 - Money direction: in a list, money out is the plain amount and money in is green with `FlowArrow` ↙ and a +.
@@ -91,7 +93,8 @@ flutter run
 - Savvo's own notifications go through `Reminders` (lib/features/reminders): one channel per kind, never instant, never
   retried, no exact alarms, no push service. Permission is asked only in onboarding or when the user turns one on.
   Copy says "saved", never "detected", "tracked" or "we saw". Channel ids never change.
-- New Home nudges go in `NudgeEngine` with a test; rules must skip themselves when data is too thin to
+- New Home nudges go in `NudgeEngine` with a test, and give a `NudgePicture` made from the same figures as the
+  words (reuse a scene before drawing a new one); rules must skip themselves when data is too thin to
   say something true, and the copy stays friendly (no scolding).
 
 ## Code rules
