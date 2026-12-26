@@ -36,20 +36,25 @@ flutter run
   widgets (`Scaffold`, `ElevatedButton`, `Card`…). `uses-material-design` is off.
 - **Never hard-code colours, sizes, spacing or radii in screens.** Use the tokens in `lib/core/theme/`:
   `SavvoColors`, `SavvoText`, `SavvoSpacing`, `SavvoRadius`, `SavvoGlass`. Add a token there if one is missing.
+- **No boxes.** Things are separated by a `Rule` and space, on the page's one background: `RuledSection` for
+  lists (never `CupertinoListSection.insetGrouped`), `HomeBlock` for something on Home that asks for an answer.
+  A fill (`SavvoColors.card`) is only for what you press or type in: chips, fields, segmented controls.
+- Text fields take `savvoFieldDecoration`; segmented controls `SavvoColors.card` and `SavvoColors.thumb`.
 - Brand assets (logo, icons, cover, poster) live in `branding/` and are rendered by `branding/render.sh`;
   app icons come from those exports via `tool/make_icons.sh`. Never hand-edit generated PNGs.
 - Colours that must adapt to dark mode use `CupertinoDynamicColor`. Plain `Text` and `BoxDecoration` do
   **not** resolve them: use `SavvoText.x.resolve(context)` for text styles (after any `copyWith`) and
   `CupertinoDynamicColor.resolve(color, context)` for paints and decorations. Check every new screen in dark mode.
-- Illustrations (Home backdrop, Savvo noticed tiles) take colours from `SavvoIllustration`, which has light
-  and dark variants. Nudge tiles differ per kind by gradient, badge and one big faded icon. Keep it to gradients: no
-  background patterns, line art or coloured side borders.
+- The one illustration is Home's skyline (`MonthSkyline`): a building per day, a window per payment, flat colour
+  from the `SavvoColors` sky tokens, sun in light mode and moon in dark. It always shows real numbers. No
+  gradients, patterns, coloured side borders or emoji.
 - Mint `#A8E6CF` is for fills/highlights only. Text and buttons on light backgrounds use Deep Mint `#17785A`.
 - Red only for overspending and the money-out arrow. Orange = close to budget. Green = on track.
-- Money direction is shown with `FlowArrow`: red ↗ = money out, green ↙ = money in.
+- Money direction: in a list, money out is the plain amount and money in is green with `FlowArrow` ↙ and a +.
+  Where the direction itself is the point (filters, a payment's page), `FlowArrow` marks both: red ↗ out, green ↙ in.
 - Savvo decides paid vs received (and own-account transfers) from the SMS itself. Never add controls that
   make the user set direction or "count in totals" by hand; fix the parser instead.
-- The amount is always the largest, boldest thing on a screen. Everything else is quiet grey.
+- The amount is always the largest thing on a screen, set with `RupeeFigure`. Everything else is quiet grey.
 - One main action per screen. Tap targets ≥ 44 × 44. 8-point spacing grid. Side margin 16 or 20.
 - Every tappable icon without a text label gets a `Semantics` label.
 - Main action buttons use `SavvoButton` (never `CupertinoButton.filled`): its disabled and loading states
@@ -61,15 +66,15 @@ flutter run
   (`MonthCycle`, from their salary day). Never compute a month with `DateTime(y, m)` in a screen.
 - Format money only with `formatRupees()` from `lib/core/format/currency.dart` (Indian grouping: ₹1,25,000).
 - Copy voice: calm, friendly, short, never scolds. "You're ₹800 over on food", not "You overspent!".
-- Never wrap the tab content in a bottom bar that isn't `GlassTabBar`; end every tab's `slivers` with
-  `SliverBottomInset()` so the last row clears the floating bar.
+- Never wrap the tab content in a bottom bar that isn't `SavvoTabBar`; end every tab's `slivers` with
+  `SliverBottomInset()` so the last row clears the bar.
 
 ## Motion and interaction rules
 
 - Everything the user touches responds: tappable cards/chips use `Pressable` (spring scale + light haptic);
   Cupertino buttons and list tiles already have their own feedback.
-- Amounts that change on screen use `AnimatedRupees` (counts to the new value). Bars, rings and progress
-  animate with `TweenAnimationBuilder`; lists and cards enter with `FadeSlideIn` (staggered by index).
+- Amounts that change on screen use `AnimatedRupees` or `RupeeFigure` (both count to the new value). Bars and
+  progress animate with `TweenAnimationBuilder`; lists and cards enter with `FadeSlideIn` (staggered by index).
 - Destructive actions are instant with **Undo** (`showToast(..., actionLabel: 'Undo')`), not confirm
   dialogs. Confirmations after saves use the same toast.
 - Haptics: `selectionClick` for picking/scrubbing, `lightImpact` for taps, `mediumImpact` for save/delete.

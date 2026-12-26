@@ -25,10 +25,10 @@ lib/
   shell/
     app_shell.dart              4 tabs in an IndexedStack (own navigators), fade-through on switch
     shell_tabs.dart             ShellTabs: lets code outside the shell switch tabs (an unlock's "Try it")
-    glass_tab_bar.dart          Floating liquid-glass tab bar with centre + for Quick add (same on Android and iOS)
+    savvo_tab_bar.dart          Flat tab bar with centre + for Quick add (same on Android and iOS)
   features/
-    home/                       Dashboard: greeting + live logo (no title), month total, ring, week chart, latest,
-                                nudges, "Missing amount" cards (balance_gaps.dart)
+    home/                       Dashboard: month total over its skyline (MonthSkyline), what's left (LeftToSpend),
+                                nudges (Noticed), "Missing amount" questions (balance_gaps.dart), latest by day
     activity/                   Transactions list (filters, swipe, context menu) + transaction detail
     insights/                   Reports (Week / Month / Year by category, vs previous period)
     quick_add/                  Quick add sheet + rule-based phrase parser + home screen widget launches
@@ -49,7 +49,7 @@ lib/
     settings/                   Appearance, budget, about; money_editors.dart (budget and payday pickers)
     tour/                       Product tour, getting-started quests, XP, levels and badges
     unlocks/                    XP unlocks: catalogue + milestones, locked sheet, claim flow, celebration
-  widgets/                      Shared widgets: rows, tiles, Pressable, AnimatedRupees, FadeSlideIn,
+  widgets/                      Shared widgets: rows, RuledSection, tiles, Pressable, RupeeFigure, FadeSlideIn,
                                 toast, SavvoLogo/SavvoMark (logo), SavvoWordmark, ThemeReveal, confetti
 packages/savvo_sms/             Local Android plugin that reads the SMS inbox, so the background task can too
 branding/                       Logo SVGs, HTML sources and rendered cover/poster/store graphics
@@ -177,7 +177,8 @@ Build order from the plan:
   - [x] Basic Insights report and Settings (budget)
   - [x] Branding: logo, icons, splash, cover, poster, store graphics
   - [x] Appearance setting (System / Light / Dark) with persisted settings
-  - [x] Interaction pass: week chart, review flow, undo toasts, context menu, hero, motion
+  - [x] Home as a skyline, rules instead of cards, flat tab bar (`feat/skyline-home`)
+  - [x] Interaction pass: review flow, undo toasts, context menu, hero, motion
   - [x] Animated launch logo
   - [x] Export to Excel / PDF (24 h, 7 days, this month, last month, 6 months, year)
   - [x] "Savvo noticed" nudges on Home (`lib/features/home/nudges.dart`, rule-based, tested)

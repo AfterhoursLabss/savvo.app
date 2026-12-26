@@ -47,9 +47,9 @@ platform where the app can read SMS.
 
 **Cupertino components you will use most**
 
-- `CupertinoTabScaffold` and `CupertinoTabBar` for the 4 tabs
+- `SavvoTabBar` for the 4 tabs and the + button: flat, with a thin rule on top
 - `CupertinoSliverNavigationBar` for large titles that shrink on scroll
-- `CupertinoListSection.insetGrouped` and `CupertinoListTile` for lists and Settings
+- `RuledSection` (thin rules, no cards) and `CupertinoListTile` for lists and Settings
 - `showCupertinoModalPopup` for the Quick add sheet
 - `CupertinoSegmentedControl` for Week / Month / Year
 - `CupertinoSearchTextField`, `CupertinoSwitch`, `CupertinoContextMenu`, `CupertinoAlertDialog`
@@ -60,17 +60,18 @@ platform where the app can read SMS.
 | Element | Rule |
 | --- | --- |
 | Accent colour | Mint #A8E6CF for the brand, icon and highlights; Deep Mint #17785A for text and buttons (pastel text on white is too faint to read) |
-| Category colours | Pastel tiles behind category icons: Peach #FFD6BA food, Lavender #CDB4F6 shopping, Sky #BFE3FF travel, Butter #FFF1B8 bills |
+| Category colours | The icon's own colour in lists; pastel tiles where you pick one: Peach #FFD6BA food, Lavender #CDB4F6 shopping, Sky #BFE3FF travel, Butter #FFF1B8 bills |
 | Ink | #1C1C1E for text and the dark app icon; #6C6C70 for secondary text |
 | Logo and app icon | Rising tick: mint (white on the icon) over Deep Mint, on a mint iOS squircle; dark variant dark green over mint on Ink. Wordmark "savvo" in lowercase, extra bold, with "UPI expense tracker" beside it after a thin rule (`SavvoWordmark`) |
 | Voice | Calm, friendly, short. Never scolds: "You're ₹800 over on food", not "You overspent!" |
 | Meaning colours | Red = overspent. Orange = close to budget. Green = on track. |
-| Backgrounds | `systemGroupedBackground` for lists, `systemBackground` for detail screens |
+| Backgrounds | One page colour everywhere: white, or deep forest #0B1A14 in dark mode. Rules and space separate things, not cards *(changed Dec 2026)* |
+| Illustration | Home's skyline: a building per day, a window per payment, flat mint with a sun, or forest with a moon in dark mode |
 | Text sizes | Large title 34, title 22, body 17, secondary 15, caption 13 |
 | Spacing | 8-point grid: 8, 16, 24, 32. Side margin 16 or 20. |
 | Tap targets | At least 44 × 44 points |
-| Corners | Cards and sheets 12–16; buttons fully rounded |
-| Numbers | The amount is always the biggest, boldest thing on screen; everything else is quiet grey |
+| Corners | Sheets 16, fields 10; buttons fully rounded |
+| Numbers | The amount is always the biggest thing on screen, with a small raised ₹; everything else is quiet grey |
 | Accessibility | Dynamic Type, VoiceOver labels, light and dark mode |
 
 ## How it works, screens and AI
@@ -115,28 +116,28 @@ the user only taps if something is wrong.
     its time and "1 of 3" when more wait (reopening within 3 minutes is one visit): Add (Quick add at that time,
     the app recorded) or No. An answer covers only what came before it: opening the app again, even a minute
     later, is asked about on its own. Checked when Savvo opens, never in the background.
-11. XP and badges are saved on the phone and never go down (tour, quests, badges); Home shows a ⚡ chip.
+11. XP and badges are saved on the phone and never go down (tour, quests, badges); Home shows the total at the top.
     XP opens features at milestones, claimed with a tap and a full-screen celebration (XP is never spent):
     Monthly budget 60, Your own categories 140, Payday month 200, Insights history (Week/Year, earlier
     periods) 260. The last stays within the 270 XP anyone gets from the tour, quests and Money Master, so
     everything opens in the first sessions. Logging, Quick add, Home, Activity, alerts, appearance and text
     style are always free. People who updated keep a budget, payday or categories they had already set. The
-    getting-started card can't be closed until every quest is done.
+    getting-started list can't be closed until every quest is done.
 
 **Tabs and screens**
 
 | Tab | Screen | What it shows | Key iOS elements |
 | --- | --- | --- | --- |
-| Home | Dashboard | This month's total in large type, budget ring, money in / money out, what's left of the monthly income (can go below zero), 7-day chart, then "Savvo noticed" tiles designed per kind (heads up, nice, tip, fun fact; rule-based on device), 5 latest payments, all over a soft illustrated backdrop, "Needs review" chip | Large title, card, swipeable cards, list tiles |
+| Home | Dashboard | This month's total over a skyline with a building per day (drag across to look at any day), what's left of the budget and of the monthly income (can go below zero), payments that need a category, money in, then "Savvo noticed" as one plain statement at a time (rule-based on device), 5 latest payments by day | Drag with haptics, swipe, list tiles |
 | Home | Quick add (+ button) | One field: type or speak "200 petrol"; Paid / Received switch; Today / Yesterday / pick a date; AI fills amount and category | Bottom sheet, mic button, date wheel, haptic on save |
 | Activity | Transactions | Payments grouped by day (out and in per day), search, filter by category and by money out / money in | Search field, segmented control, swipe left = change category, swipe right = delete |
-| Activity | Transaction detail | Amount, payee with direction arrow, category, note, where it came from (bank SMS, app alert or both), original SMS and alert text | Inset grouped list, context menu |
+| Activity | Transaction detail | Amount, payee with direction arrow, category, note, where it came from (bank SMS, app alert or both), original SMS and alert text | Ruled list, context menu |
 | Insights | Reports | Week / Month / Year spend by category, AI summary in two sentences | Segmented control, bar chart |
 | Insights | Ask | "How much on food in November?" with the answer and matching payments | Chat-style sheet, suggested questions |
-| Settings | Settings | Monthly income, month starts on (salary day), budgets, permissions, categories, banks detected, scan bank SMS, notifications (saved payments, evening reminder), iPhone Shortcut setup, usage stats, export to Excel/PDF, backup | Inset grouped list, switches |
-| (from Settings) | Permissions | Every permission in one place (bank SMS, payment app alerts, money you send, notifications): what it's for, on or off, and where to change it. Settings shows only "3 of 4 on", so explanations stay off the main list | Inset grouped list, privacy note |
+| Settings | Settings | Monthly income, month starts on (salary day), budgets, permissions, categories, banks detected, scan bank SMS, notifications (saved payments, evening reminder), iPhone Shortcut setup, usage stats, export to Excel/PDF, backup | Ruled list, switches |
+| (from Settings) | Permissions | Every permission in one place (bank SMS, payment app alerts, money you send, notifications): what it's for, on or off, and where to change it. Settings shows only "3 of 4 on", so explanations stay off the main list | Ruled list, privacy note |
 | (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional); the budget is an XP unlock (suggested at 70% of income when opened) | Page dots, one big button per screen |
-| (first run) | Product tour | Gamified spotlight tour over Home and the tab bar (+20 XP a step, "Sharp Eye" badge), then a "Getting started" quests card on Home (Level 2 / "Money Master" badge). Replay from Settings → Help | Dim overlay with spotlight, XP bar, confetti once |
+| (first run) | Product tour | Gamified spotlight tour over Home and the tab bar (+20 XP a step, "Sharp Eye" badge), then a "Getting started" quests on Home (Level 2 / "Money Master" badge). Replay from Settings → Help | Dim overlay with spotlight, XP bar, confetti once |
 
 **Permissions sheet** *(added Dec 2026)*
 
