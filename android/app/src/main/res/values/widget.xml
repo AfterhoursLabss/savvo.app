@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Both pictures are always sent; the phone's theme picks one, so the widget changes with it at once. -->
+    <style name="WidgetDay">
+        <item name="android:visibility">visible</item>
+    </style>
+    <style name="WidgetNight">
+        <item name="android:visibility">gone</item>
+    </style>
+</resources>

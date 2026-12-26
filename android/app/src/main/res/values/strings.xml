@@ -1,4 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Log a payment in one tap: pick a category, type the amount.</string>
+    <string name="widget_name">Month and quick add</string>
+    <string name="widget_description">Your month as a city, and one tap to add a payment. The eye hides the amount.</string>
+    <!-- Drawn on the widget. -->
+    <string name="widget_today">Today</string>
+    <string name="widget_ask">What did you pay for?</string>
+    <string name="widget_food">Food</string>
+    <string name="widget_travel">Auto</string>
+    <string name="widget_groceries">Groceries</string>
+    <string name="widget_other">Other</string>
+    <string name="widget_add_short">Add</string>
+    <!-- Read out by TalkBack. -->
+    <string name="widget_open">Open Savvo</string>
+    <string name="widget_amount_hidden">Amount hidden</string>
+    <string name="widget_add">Add a payment</string>
+    <string name="widget_add_food">Add a food payment</string>
+    <string name="widget_add_travel">Add an auto payment</string>
+    <string name="widget_add_groceries">Add a groceries payment</string>
+    <string name="widget_hide">Hide the amount</string>
+    <string name="widget_show">Show the amount</string>
 </resources>

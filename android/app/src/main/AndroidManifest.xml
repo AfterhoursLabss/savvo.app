@@ -30,7 +30,7 @@
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
-        android:name="${applicationName}"
+        android:name=".SavvoApplication"
         android:icon="@mipmap/ic_launcher">
         <!-- Analytics without ads: no advertising ID, no ad personalisation signals. -->
         <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
@@ -94,13 +94,16 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
         </receiver>
-        <!-- Home screen widget: one tap into Quick add with a category. -->
+        <!-- Home screen widget: the month as a skyline, and one tap into Quick add with a category. Not exported: only
+             the system and Savvo itself can update it or show a hidden amount. -->
         <receiver
             android:name=".QuickAddWidget"
-            android:label="Savvo quick add"
+            android:label="@string/widget_name"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

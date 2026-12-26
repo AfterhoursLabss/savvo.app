@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Quick add widget in dark mode. -->
-    <color name="widget_background">#FF0F3D2E</color>
-    <color name="widget_title">#FFFFFFFF</color>
-    <color name="widget_subtitle">#FFA8E6CF</color>
-    <color name="widget_chip">#FF1B5440</color>
-    <color name="widget_chip_text">#FFFFFFFF</color>
-    <color name="widget_accent">#FFA8E6CF</color>
-    <color name="widget_accent_text">#FF0F3D2E</color>
+    <color name="widget_sky">#0F3D2E</color>
 </resources>
