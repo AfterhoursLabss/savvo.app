@@ -3,12 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/data/models/category.dart';
 import 'package:savvo/data/models/transaction.dart';
 import 'package:savvo/features/home/home_screen.dart';
-import 'package:savvo/features/home/widgets/month_summary_card.dart';
 
 import '../helpers.dart';
 
 void main() {
-  testWidgets('shows month total, budget status and review chip', (
+  testWidgets('shows the month total, what is left and what needs a category', (
     tester,
   ) async {
     tester.view
@@ -39,22 +38,20 @@ void main() {
     await tester.pumpWidget(wrapApp(stores, const HomeScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Good afternoon'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
-    expect(find.text('Spent in November'), findsOneWidget);
+    expect(find.text('November'), findsOneWidget);
+    expect(find.bySemanticsLabel('₹1,749'), findsOneWidget);
+    expect(find.text('₹1,749 today, in 2 payments'), findsOneWidget);
+    expect(find.text('Left in your budget'), findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byType(MonthSummaryCard),
-        matching: find.text('₹1,749'),
-      ),
+      find.bySemanticsLabel(RegExp('^Left in your budget\n₹8,251')),
       findsOneWidget,
     );
-    expect(find.text('₹8,251 left of ₹10,000'), findsOneWidget);
-    expect(find.text('1 needs review'), findsOneWidget);
+    expect(find.text('1 payment needs a category'), findsOneWidget);
     expect(find.text('Swiggy'), findsOneWidget);
   });
 
-  testWidgets('review chip opens the review flow and fixes a category', (
+  testWidgets('the category line opens the review flow and fixes a category', (
     tester,
   ) async {
     final stores = await makeStores(
@@ -72,7 +69,7 @@ void main() {
     await tester.pumpWidget(wrapApp(stores, const HomeScreen()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('1 needs review'));
+    await tester.tap(find.text('1 payment needs a category'));
     await tester.pumpAndSettle();
     expect(find.text('What was this?'), findsOneWidget);
 
@@ -100,7 +97,7 @@ void main() {
     );
     await tester.pumpWidget(wrapApp(stores, const HomeScreen()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('1 needs review'));
+    await tester.tap(find.text('1 payment needs a category'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Looks right'), findsNothing);
@@ -151,18 +148,15 @@ void main() {
     await tester.pumpWidget(wrapApp(stores, const HomeScreen()));
     await tester.pumpAndSettle();
 
+    expect(find.text('Money in'), findsOneWidget);
+    expect(find.text('+₹500'), findsWidgets);
+    expect(find.bySemanticsLabel('₹32,000'), findsOneWidget);
+    expect(find.text('Over your income'), findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byType(MonthSummaryCard),
-        matching: find.text('+₹500'),
-      ),
+      find.bySemanticsLabel(RegExp('^Over your income\\n₹2,000')),
       findsOneWidget,
     );
-    expect(find.text('−₹32,000'), findsOneWidget);
-    expect(find.text('Over your income'), findsOneWidget);
-    expect(find.text('-₹2,000'), findsOneWidget);
-    expect(find.text('You spent ₹2,000 more than your income'), findsOneWidget);
-    expect(find.text('Savvo noticed'), findsOneWidget);
+    expect(find.textContaining('Savvo noticed'), findsOneWidget);
     expect(find.text('Spending is ahead of your income'), findsOneWidget);
   });
 
@@ -206,13 +200,7 @@ void main() {
     await tester.pumpWidget(wrapApp(stores, const HomeScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Spent since 25 Oct'), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(MonthSummaryCard),
-        matching: find.text('₹500'),
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('25 Oct – 24 Nov'), findsOneWidget);
+    expect(find.bySemanticsLabel('₹500'), findsOneWidget);
   });
 }

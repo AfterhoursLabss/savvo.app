@@ -10,6 +10,7 @@ import '../../widgets/amount_dialog.dart';
 import '../../widgets/pressable.dart';
 import '../quick_add/quick_add_sheet.dart';
 import '../sms/sms_sync.dart';
+import '../home/widgets/home_block.dart';
 
 /// One getting-started quest. [done] is read from real app state, so it
 /// ticks itself off when the user actually does the thing.
@@ -121,27 +122,16 @@ class QuestsCard extends StatelessWidget {
       context,
     );
 
-    return Container(
-      padding: const EdgeInsets.all(SavvoSpacing.md),
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
-        borderRadius: BorderRadius.circular(SavvoRadius.card),
-      ),
+    return HomeBlock(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
-                CupertinoIcons.bolt_fill,
-                size: 18,
-                color: SavvoColors.nearBudget,
-              ),
-              const SizedBox(width: SavvoSpacing.xxs),
               Expanded(
                 child: Text(
                   allDone ? 'All quests done' : 'Getting started',
-                  style: SavvoText.bodyStrong.resolve(context),
+                  style: SavvoText.title.resolve(context),
                 ),
               ),
               Text(
@@ -172,7 +162,7 @@ class QuestsCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(SavvoRadius.pill),
             child: SizedBox(
-              height: 8,
+              height: 3,
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -208,7 +198,7 @@ class QuestsCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: SavvoSpacing.xs),
               child: Text(
-                'Badge unlocked: $badge 🏆 You know Savvo inside out.',
+                'Badge unlocked: $badge. You know Savvo inside out.',
                 style: SavvoText.secondary.resolve(context),
               ),
             )
@@ -309,8 +299,7 @@ class _QuestRow extends StatelessWidget {
 bool questsCardVisible(SettingsStore settings, {required bool allDone}) =>
     settings.tourDone && !(allDone && settings.questsHidden);
 
-/// [QuestsCard] with the spacing it needs above it; nothing at all when the
-/// card is hidden.
+/// [QuestsCard], folding away when it is hidden.
 class QuestsSlot extends StatelessWidget {
   /// Creates the slot.
   const QuestsSlot({super.key});
@@ -327,10 +316,7 @@ class QuestsSlot extends StatelessWidget {
       curve: Curves.easeOutCubic,
       alignment: Alignment.topCenter,
       child: visible
-          ? const Padding(
-              padding: EdgeInsets.only(top: SavvoSpacing.sm),
-              child: QuestsCard(),
-            )
+          ? const QuestsCard()
           : const SizedBox(width: double.infinity),
     );
   }

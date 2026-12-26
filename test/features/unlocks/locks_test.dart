@@ -26,10 +26,10 @@ void main() {
     return stores;
   }
 
-  testWidgets('Home: a lock instead of the budget ring', (tester) async {
+  testWidgets('Home: a lock instead of the budget', (tester) async {
     await pump(tester, const HomeScreen());
     expect(find.text('Budget opens at 60 XP'), findsOneWidget);
-    expect(find.textContaining('left of'), findsNothing);
+    expect(find.text('Left in your budget'), findsNothing);
 
     await tester.tap(find.byIcon(CupertinoIcons.lock_fill).first);
     await tester.pumpAndSettle();

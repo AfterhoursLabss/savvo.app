@@ -9,6 +9,7 @@ import '../../../widgets/toast.dart';
 import '../../app_usage/app_sessions.dart';
 import '../../quick_add/quick_add_sheet.dart';
 import 'action_pill.dart';
+import 'home_block.dart';
 
 /// The "Did you pay with Google Pay?" card on Home: payment apps were open
 /// with no payment logged around them (see [findUnloggedSessions]),
@@ -48,10 +49,10 @@ class PaymentCheckCards extends StatelessWidget {
         ),
         child: visits.isEmpty
             ? const SizedBox(key: ValueKey('none'), width: double.infinity)
-            : Padding(
+            : _VisitCard(
                 key: ValueKey(visits.first.id),
-                padding: const EdgeInsets.only(top: SavvoSpacing.sm),
-                child: _VisitCard(visit: visits.first, total: visits.length),
+                visit: visits.first,
+                total: visits.length,
               ),
       ),
     );
@@ -68,7 +69,7 @@ String visitTimeLabel(DateTime at, DateTime now) {
   };
 }
 
-/// The time chip: "2:32 PM", "Yesterday, 9:10 PM", "Mon, 16 Nov, 9:10 PM".
+/// The time line: "2:32 PM", "Yesterday, 9:10 PM", "Mon, 16 Nov, 9:10 PM".
 String visitChipLabel(DateTime at, DateTime now) {
   final time = formatTime(at);
   return switch (formatDayLabel(at, now)) {
@@ -78,7 +79,7 @@ String visitChipLabel(DateTime at, DateTime now) {
 }
 
 class _VisitCard extends StatelessWidget {
-  const _VisitCard({required this.visit, required this.total});
+  const _VisitCard({super.key, required this.visit, required this.total});
 
   final AppSession visit;
 
@@ -116,100 +117,35 @@ class _VisitCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = AppScope.of(context).now;
-    return Container(
-      padding: const EdgeInsets.all(SavvoSpacing.md),
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.glassCard, context),
-        borderRadius: BorderRadius.circular(SavvoRadius.card),
-      ),
+    return HomeBlock(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(
+            'Did you pay with ${visit.appName}?',
+            style: SavvoText.title.resolve(context),
+          ),
+          const SizedBox(height: SavvoSpacing.xxs),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: SavvoSize.badge,
-                height: SavvoSize.badge,
-                decoration: const BoxDecoration(
-                  color: SavvoColors.mint,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  CupertinoIcons.arrow_up_right,
-                  size: SavvoSize.badgeIcon,
-                  color: SavvoColors.onTile,
-                ),
+              Text(
+                visitChipLabel(visit.end, now),
+                style: SavvoText.secondary
+                    .copyWith(
+                      color: SavvoColors.ink,
+                      fontWeight: FontWeight.w600,
+                    )
+                    .resolve(context),
               ),
-              const SizedBox(width: SavvoSpacing.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Did you pay with ${visit.appName}?',
-                      style: SavvoText.title.resolve(context),
-                    ),
-                    const SizedBox(height: SavvoSpacing.xs),
-                    Wrap(
-                      spacing: SavvoSpacing.xs,
-                      runSpacing: SavvoSpacing.xxs,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: SavvoSpacing.sm,
-                            vertical: SavvoSpacing.xxs,
-                          ),
-                          decoration: BoxDecoration(
-                            color: CupertinoDynamicColor.resolve(
-                              SavvoColors.track,
-                              context,
-                            ),
-                            borderRadius: BorderRadius.circular(
-                              SavvoRadius.pill,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                CupertinoIcons.clock,
-                                size: SavvoSize.badgeIcon,
-                                color: CupertinoDynamicColor.resolve(
-                                  SavvoColors.ink,
-                                  context,
-                                ),
-                              ),
-                              const SizedBox(width: SavvoSpacing.xxs),
-                              Text(
-                                visitChipLabel(visit.end, now),
-                                style: SavvoText.caption
-                                    .copyWith(
-                                      color: SavvoColors.ink,
-                                      fontWeight: FontWeight.w600,
-                                    )
-                                    .resolve(context),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (total > 1)
-                          Text(
-                            '1 of $total',
-                            style: SavvoText.caption.resolve(context),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: SavvoSpacing.xs),
-                    Text(
-                      'Nothing was logged around then.',
-                      style: SavvoText.caption.resolve(context),
-                    ),
-                  ],
-                ),
-              ),
+              if (total > 1) ...[
+                const Spacer(),
+                Text('1 of $total', style: SavvoText.caption.resolve(context)),
+              ],
             ],
+          ),
+          Text(
+            'Nothing was logged around then.',
+            style: SavvoText.secondary.resolve(context),
           ),
           const SizedBox(height: SavvoSpacing.sm),
           Wrap(

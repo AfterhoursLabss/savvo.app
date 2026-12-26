@@ -131,21 +131,23 @@ void main() {
     expect(notified, 3);
   });
 
-  test(
-    'dailySpend returns the last N days, oldest first, with zeros',
-    () async {
-      final store = await storeWith([
-        tx('a', 100, DateTime(2026, 11, 20, 9)),
-        tx('b', 50, DateTime(2026, 11, 20, 8)),
-        tx('c', 300, DateTime(2026, 11, 18)),
-        tx('d', 999, DateTime(2026, 11, 10)),
-        tx('e', 70, DateTime(2026, 11, 19), direction: Direction.credit),
-      ]);
-      final days = store.dailySpend(3);
-      expect(days.map((d) => d.day.day), [18, 19, 20]);
-      expect(days.map((d) => d.paise), [300, 0, 150]);
-    },
-  );
+  test('spendByDay covers every day of the range, with counts', () async {
+    final store = await storeWith([
+      tx('a', 100, DateTime(2026, 11, 20, 9)),
+      tx('b', 50, DateTime(2026, 11, 20, 8)),
+      tx('c', 300, DateTime(2026, 11, 18)),
+      tx('before', 999, DateTime(2026, 11, 17, 23, 59)),
+      tx('after', 999, DateTime(2026, 11, 22)),
+      tx('in', 70, DateTime(2026, 11, 19), direction: Direction.credit),
+    ]);
+    final days = store.spendByDay(
+      DateTime(2026, 11, 18),
+      DateTime(2026, 11, 22),
+    );
+    expect(days.map((d) => d.day.day), [18, 19, 20, 21]);
+    expect(days.map((d) => d.paise), [300, 0, 150, 0]);
+    expect(days.map((d) => d.payments), [1, 0, 2, 0]);
+  });
 
   test('restore puts a deleted transaction back', () async {
     final store = await storeWith([tx('a', 100, DateTime(2026, 11, 5))]);

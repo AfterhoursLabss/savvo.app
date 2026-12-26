@@ -93,7 +93,7 @@ void main() {
       for (var d = 1; d <= 15; d++) pay(40, DateTime(2026, 11, d, 9)),
     ]);
     final delivery = list.firstWhere((x) => x.id == 'delivery');
-    expect(delivery.title, 'Swiggy & Zomato know you by name 🛵');
+    expect(delivery.title, 'Swiggy & Zomato know you by name');
     expect(delivery.body, contains('4 orders this month, ₹1,200'));
     expect(ids(list), containsAll(['late', 'small']));
   });

@@ -11,8 +11,9 @@ import '../../../widgets/toast.dart';
 import '../../quick_add/quick_add_sheet.dart';
 import '../balance_gaps.dart';
 import 'action_pill.dart';
+import 'home_block.dart';
 
-/// "Missing amount" cards on Home: money that left a bank account without
+/// "Missing amount" questions on Home: money that left a bank account without
 /// Savvo logging it (see [findBalanceGaps]), with three choices: add it as
 /// an expense (Quick add, amount filled in, the user picks the category),
 /// it was a cash withdrawal, or ignore. Nothing is added without a tap.
@@ -30,11 +31,7 @@ class MissingAmountCards extends StatelessWidget {
     if (gaps.isEmpty) return const SizedBox.shrink();
     return Column(
       children: [
-        for (final g in gaps.take(2))
-          Padding(
-            padding: const EdgeInsets.only(top: SavvoSpacing.sm),
-            child: _GapCard(key: ValueKey(g.id), gap: g),
-          ),
+        for (final g in gaps.take(2)) _GapCard(key: ValueKey(g.id), gap: g),
       ],
     );
   }
@@ -108,54 +105,23 @@ class _GapCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final now = AppScope.of(context).now;
     final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
-    return Container(
-      padding: const EdgeInsets.all(SavvoSpacing.md),
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.glassCard, context),
-        borderRadius: BorderRadius.circular(SavvoRadius.card),
-      ),
+    return HomeBlock(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: SavvoSize.badge,
-                height: SavvoSize.badge,
-                decoration: const BoxDecoration(
-                  color: SavvoColors.peach,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  CupertinoIcons.search,
-                  size: SavvoSize.badgeIcon,
-                  color: SavvoColors.onTile,
-                ),
-              ),
-              const SizedBox(width: SavvoSpacing.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // A calm question that says where the number comes from,
-                    // never "unaccounted": people read that as money gone.
-                    Text(
-                      'A ${formatRupees(gap.amountPaise)} payment we missed?',
-                      style: SavvoText.title.resolve(context),
-                    ),
-                    const SizedBox(height: SavvoSpacing.xxs),
-                    Text(
-                      'Your ${gap.accountLabel} balance fell '
-                      '${formatRupees(gap.amountPaise)} more than the payments '
-                      'Savvo logged ${sinceLabel(gap.since, now)}. Often a small '
-                      "UPI payment your bank didn't text about.",
-                      style: SavvoText.caption.resolve(context),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          // A calm question that says where the number comes from, never
+          // "unaccounted": people read that as money gone.
+          Text(
+            'A ${formatRupees(gap.amountPaise)} payment we missed?',
+            style: SavvoText.title.resolve(context),
+          ),
+          const SizedBox(height: SavvoSpacing.xxs),
+          Text(
+            'Your ${gap.accountLabel} balance fell '
+            '${formatRupees(gap.amountPaise)} more than the payments '
+            'Savvo logged ${sinceLabel(gap.since, now)}. Often a small '
+            "UPI payment your bank didn't text about.",
+            style: SavvoText.secondary.resolve(context),
           ),
           const SizedBox(height: SavvoSpacing.sm),
           Wrap(

@@ -3,13 +3,13 @@ import 'package:flutter/widgets.dart';
 /// Marks the widgets the product tour points at. Each key is attached once
 /// (with `KeyedSubtree`) where the widget is built.
 abstract final class TourKeys {
-  /// Home's month card (spent, budget ring, money in / out).
+  /// Home's skyline (spending by day).
   static final summary = GlobalKey(debugLabel: 'tour-summary');
 
-  /// Home's income card.
+  /// What's left of the income, on Home.
   static final income = GlobalKey(debugLabel: 'tour-income');
 
-  /// Home's "Savvo noticed" cards.
+  /// Home's "Savvo noticed".
   static final nudges = GlobalKey(debugLabel: 'tour-nudges');
 
   /// The floating tab bar; tour steps point at its slots.

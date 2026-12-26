@@ -6,8 +6,8 @@ import '../unlocks/unlock_flow.dart';
 import '../unlocks/unlocks.dart';
 import 'progress.dart';
 
-/// Small "⚡ 240 XP" pill for Home's header. Tapping it opens
-/// [showProgressSheet].
+/// "240 XP" in the sky at the top of Home, with a dot when an unlock is
+/// ready. Tapping it opens [showProgressSheet].
 class XpChip extends StatelessWidget {
   /// Creates the chip.
   const XpChip({super.key});
@@ -16,6 +16,7 @@ class XpChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Progress.of(context);
     final ready = readyUnlocks(context).isNotEmpty;
+    final ink = CupertinoDynamicColor.resolve(SavvoColors.onSky, context);
     return Pressable(
       onTap: () => showProgressSheet(context),
       child: Semantics(
@@ -24,54 +25,36 @@ class XpChip extends StatelessWidget {
             'Level ${p.level}, ${p.xp} XP${ready ? ', an unlock is ready' : ''}. '
             'Open progress',
         excludeSemantics: true,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              constraints: const BoxConstraints(minHeight: 32),
-              padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.sm),
-              decoration: BoxDecoration(
-                color: SavvoColors.butter,
-                borderRadius: BorderRadius.circular(SavvoRadius.pill),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    CupertinoIcons.bolt_fill,
-                    size: 14,
-                    color: SavvoColors.onTile,
-                  ),
-                  const SizedBox(width: 2),
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(end: p.xp.toDouble()),
-                    duration: const Duration(milliseconds: 600),
-                    builder: (context, v, _) => Text(
-                      '${v.round()} XP',
-                      style: SavvoText.caption.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: SavvoColors.onTile,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (ready)
-              Positioned(
-                top: -2,
-                right: -2,
-                child: Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: SavvoColors.deepMint,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: SavvoColors.butter, width: 2),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: SavvoSpacing.minTapTarget,
+            minHeight: SavvoSpacing.minTapTarget,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (ready) ...[
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(color: ink, shape: BoxShape.circle),
+                ),
+                const SizedBox(width: SavvoSpacing.xxs + 2),
+              ],
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: p.xp.toDouble()),
+                duration: const Duration(milliseconds: 600),
+                builder: (context, v, _) => Text(
+                  '${v.round()} XP',
+                  style: SavvoText.secondary.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: ink,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );

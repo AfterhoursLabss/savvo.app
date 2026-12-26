@@ -41,7 +41,9 @@ final List<TourStep> defaultTourSteps = [
   TourStep(
     key: TourKeys.summary,
     title: 'Your month at a glance',
-    body: 'What you spent this month, and money in and out.',
+    body:
+        'Each day becomes a building, and each payment a window. Drag '
+        'across to look at any day.',
   ),
   TourStep(
     key: TourKeys.income,
@@ -253,9 +255,24 @@ class _TourOverlayState extends State<TourOverlay>
               builder: (context, r, _) => CustomPaint(
                 painter: _SpotlightPainter(
                   hole: r,
-                  dim: const Color(0xB3000000),
+                  dim: _dim,
                   ring: SavvoColors.mint,
                 ),
+              ),
+            ),
+          ),
+        ),
+        // The dimmed sky again, solid, so the bar never sits on Home's title.
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: MediaQuery.paddingOf(context).top + 48,
+          child: IgnorePointer(
+            child: ColoredBox(
+              color: Color.alphaBlend(
+                _dim,
+                CupertinoDynamicColor.resolve(SavvoColors.sky, context),
               ),
             ),
           ),
@@ -411,6 +428,9 @@ class _Bubble extends StatelessWidget {
 }
 
 /// "⚡ 60 / 140 XP" with a filling bar.
+/// How far everything around the spotlight is dimmed.
+const _dim = Color(0xB3000000);
+
 class _XpBar extends StatelessWidget {
   const _XpBar({required this.xp, required this.total});
 
@@ -529,7 +549,7 @@ class _BadgeCard extends StatelessWidget {
             ),
             const SizedBox(height: SavvoSpacing.xs),
             Text(
-              'Your XP is saved. Tap the ⚡ chip on Home to see your level '
+              'Your XP is saved. Tap your XP on Home to see your level '
               'and badges.',
               textAlign: TextAlign.center,
               style: SavvoText.secondary.resolve(context),

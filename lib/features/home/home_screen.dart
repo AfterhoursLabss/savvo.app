@@ -1,43 +1,45 @@
 import 'package:flutter/cupertino.dart';
 
+import '../../core/format/currency.dart';
 import '../../core/format/date.dart';
 import '../../core/theme/theme.dart';
 import '../../data/app_scope.dart';
+import '../../data/models/transaction.dart';
 import '../../data/settings_store.dart';
+import '../../shell/shell_tabs.dart';
 import '../../widgets/amount_dialog.dart';
 import '../../widgets/fade_slide_in.dart';
-import '../../widgets/savvo_mark.dart';
-import '../../widgets/pressable.dart';
+import '../../widgets/ruled_section.dart';
 import '../../widgets/sliver_bottom_inset.dart';
 import '../../widgets/transaction_row.dart';
 import '../activity/transaction_detail_screen.dart';
 import '../app_usage/app_sessions.dart';
 import '../app_usage/usage_watch.dart';
 import '../review/review_sheet.dart';
-import '../unlocks/unlock_flow.dart';
-import '../unlocks/unlocks.dart';
-import '../tour/progress_sheet.dart';
+import '../settings/money_editors.dart';
 import '../tour/quests_card.dart';
 import '../tour/tour_keys.dart';
+import '../unlocks/unlock_flow.dart';
+import '../unlocks/unlocks.dart';
 import 'balance_gaps.dart';
 import 'nudges.dart';
-import 'widgets/home_backdrop.dart';
-import 'widgets/income_card.dart';
+import 'widgets/home_block.dart';
+import 'widgets/left_to_spend.dart';
 import 'widgets/missing_amount_cards.dart';
-import 'widgets/nudge_cards.dart';
+import 'widgets/month_skyline.dart';
+import 'widgets/noticed.dart';
 import 'widgets/payment_check_cards.dart';
-import 'widgets/month_summary_card.dart';
-import 'widgets/week_chart.dart';
 
-/// Home tab, top to bottom: a greeting with the XP chip and logo
-/// over a soft illustrated backdrop ([HomeBackdrop], parallax); this month's
-/// total, budget ring and money in / out; what's left of the income; a
-/// "needs review" chip; "Missing amount" cards (bank balance dropped more
-/// than the logged payments, see [findBalanceGaps]); a "Did you pay with …?"
-/// card (a payment app was open with nothing logged, see
-/// [findUnloggedSessions]); getting-started quests; the 7-day chart you can
-/// scrub; "Savvo noticed" tiles (see `NudgeEngine`); the 5 latest payments.
+/// Home tab, top to bottom: the month's total over its skyline, one building
+/// per day ([MonthSkyline]); what's left of the budget and the income; a line
+/// for payments that need a category and one for money in; "A ₹40 payment we
+/// missed?" (bank balance dropped more than the logged payments, see
+/// [findBalanceGaps]); "Did you pay with …?" (a payment app was open with
+/// nothing logged, see [findUnloggedSessions]); an unlock that's ready;
+/// getting-started quests; what Savvo noticed (see [NudgeEngine]); the 5
+/// latest payments by day.
 ///
+/// No cards: rules and space separate things, and each number appears once.
 /// Quick add lives in the centre of the tab bar, reachable from every tab.
 class HomeScreen extends StatefulWidget {
   /// Creates the Home tab.
@@ -49,15 +51,67 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _scroll = ScrollController();
+  final _hero = GlobalKey();
+
+  /// How far the page is pulled down past its top, and whether the skyline
+  /// has scrolled out from under the status bar.
+  final _edge = ValueNotifier<(double pulled, bool past)>((0, false));
+
+  /// The skyline's height, measured after each build: scrolling can notify
+  /// in the middle of a layout, when nothing may be measured.
+  double _heroHeight = double.infinity;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    final offset = _scroll.offset;
+    final status = MediaQuery.paddingOf(context).top;
+    _edge.value = (offset < 0 ? -offset : 0, offset >= _heroHeight - status);
+  }
 
   @override
   void dispose() {
     _scroll.dispose();
+    _edge.dispose();
     super.dispose();
+  }
+
+  /// Keeps the sky behind the status bar until the skyline has scrolled
+  /// past, and fills the gap when the page is pulled down.
+  Widget _skyEdge(BuildContext context) {
+    final sky = CupertinoDynamicColor.resolve(SavvoColors.sky, context);
+    final page = CupertinoDynamicColor.resolve(SavvoColors.background, context);
+    final status = MediaQuery.paddingOf(context).top;
+    return ValueListenableBuilder(
+      valueListenable: _edge,
+      builder: (context, edge, _) {
+        final (pulled, past) = edge;
+        return Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            height: status + pulled,
+            width: double.infinity,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              color: past ? page : sky,
+            ),
+          ),
+        );
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _heroHeight = _hero.currentContext?.size?.height ?? double.infinity;
+      }
+    });
     final store = AppScope.of(context);
     final settings = SettingsScope.of(context);
     final budgetOpen = isUnlocked(context, Unlock.budget);
@@ -68,102 +122,56 @@ class _HomeScreenState extends State<HomeScreen> {
     final from = cycle.startOf(store.now);
     final to = cycle.endOf(store.now);
     final spent = store.spentBetween(from, to);
+    final received = store.receivedBetween(from, to);
+    final nudges = NudgeEngine.build(
+      transactions: store.transactions,
+      now: store.now,
+      budgetPaise: budgetOpen ? settings.monthlyBudgetPaise : 0,
+      incomePaise: settings.monthlyIncomePaise,
+      cycle: cycle,
+    );
 
     return CupertinoPageScaffold(
       child: Stack(
         children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: HomeBackdrop(scroll: _scroll),
-          ),
           CustomScrollView(
             controller: _scroll,
             slivers: [
-              SliverSafeArea(
-                bottom: false,
-                sliver: SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      SavvoSpacing.lg,
-                      SavvoSpacing.md,
-                      SavvoSpacing.lg,
-                      SavvoSpacing.lg,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                formatLongDate(store.now).toUpperCase(),
-                                style: SavvoText.caption
-                                    .copyWith(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 1,
-                                    )
-                                    .resolve(context),
-                              ),
-                              Text(
-                                greetingFor(store.now),
-                                style: SavvoText.title
-                                    .copyWith(fontSize: 26)
-                                    .resolve(context),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (settings.tourDone) ...[
-                          const XpChip(),
-                          const SizedBox(width: SavvoSpacing.xs),
-                        ],
-                        const SavvoLogo(size: 40),
-                      ],
-                    ),
-                  ),
+              SliverToBoxAdapter(
+                child: MonthSkyline(
+                  key: _hero,
+                  title: cycle.label(store.now),
+                  spentPaise: spent,
+                  days: store.spendByDay(from, to),
+                  now: store.now,
+                  showXp: settings.tourDone,
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(
-                  SavvoSpacing.lg,
-                  SavvoSpacing.xs,
-                  SavvoSpacing.lg,
-                  0,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: SavvoSpacing.lg,
                 ),
                 sliver: SliverList.list(
                   children: [
-                    FadeSlideIn(
-                      child: MonthSummaryCard(
-                        key: TourKeys.summary,
-                        title: cycle.isCalendar
-                            ? 'Spent in ${formatMonth(from)}'
-                            : 'Spent since ${from.day} ${formatMonth(from).substring(0, 3)}',
-                        spentPaise: spent,
-                        receivedPaise: store.receivedBetween(from, to),
-                        budgetPaise: budgetOpen
-                            ? settings.monthlyBudgetPaise
-                            : null,
-                        lockedBudgetNote:
-                            'Budget opens at ${unlockInfo(Unlock.budget).xp} XP',
-                        onLockedBudget: () =>
-                            showLockedSheet(context, Unlock.budget),
-                      ),
-                    ),
-                    const SizedBox(height: SavvoSpacing.sm),
-                    FadeSlideIn(
-                      index: 1,
-                      child: IncomeCard(
-                        key: TourKeys.income,
-                        incomePaise: settings.monthlyIncomePaise,
-                        spentPaise: spent,
-                        onEdit: () => editMonthlyIncome(
-                          context,
-                          currentPaise: settings.monthlyIncomePaise,
-                          save: SettingsScope.read(context).setMonthlyIncome,
-                        ),
+                    LeftToSpend(
+                      spentPaise: spent,
+                      budgetPaise: budgetOpen
+                          ? settings.monthlyBudgetPaise
+                          : null,
+                      incomePaise: settings.monthlyIncomePaise,
+                      lockedBudgetNote:
+                          readyUnlocks(
+                            context,
+                          ).any((u) => u.unlock == Unlock.budget)
+                          ? 'Your budget is ready to unlock'
+                          : 'Budget opens at ${unlockInfo(Unlock.budget).xp} XP',
+                      onBudget: () => budgetOpen
+                          ? editMonthlyBudget(context)
+                          : showLockedSheet(context, Unlock.budget),
+                      onIncome: () => editMonthlyIncome(
+                        context,
+                        currentPaise: settings.monthlyIncomePaise,
+                        save: SettingsScope.read(context).setMonthlyIncome,
                       ),
                     ),
                     AnimatedSize(
@@ -172,19 +180,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       alignment: Alignment.topLeft,
                       child: reviewCount == 0
                           ? const SizedBox(width: double.infinity)
-                          : Padding(
-                              padding: const EdgeInsets.only(
-                                top: SavvoSpacing.sm,
-                              ),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: _ReviewChip(
-                                  count: reviewCount,
-                                  onTap: () => showReviewSheet(context),
-                                ),
-                              ),
+                          : HomeLine(
+                              label: reviewCount == 1
+                                  ? '1 payment needs a category'
+                                  : '$reviewCount payments need a category',
+                              onTap: () => showReviewSheet(context),
                             ),
                     ),
+                    if (received > 0)
+                      HomeLine(
+                        label: 'Money in',
+                        value: '+${formatRupees(received)}',
+                      ),
                     MissingAmountCards(
                       gaps: findBalanceGaps(
                         store.transactions,
@@ -204,110 +211,111 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const UnlockReadyCard(),
                     const QuestsSlot(),
-                    const SizedBox(height: SavvoSpacing.sm),
-                    FadeSlideIn(
-                      index: 2,
-                      child: WeekChart(
-                        days: store.dailySpend(),
-                        now: store.now,
-                      ),
-                    ),
-                    const SizedBox(height: SavvoSpacing.lg),
-                    FadeSlideIn(
-                      index: 3,
-                      child: NudgeCards(
-                        key: TourKeys.nudges,
-                        nudges: NudgeEngine.build(
-                          transactions: store.transactions,
-                          now: store.now,
-                          budgetPaise: budgetOpen
-                              ? settings.monthlyBudgetPaise
-                              : 0,
-                          incomePaise: settings.monthlyIncomePaise,
-                          cycle: cycle,
-                        ),
-                      ),
-                    ),
+                    if (nudges.isNotEmpty) ...[
+                      const Rule(),
+                      const SizedBox(height: SavvoSpacing.sm),
+                      Noticed(key: TourKeys.nudges, nudges: nudges),
+                      const SizedBox(height: SavvoSpacing.sm),
+                    ],
                   ],
                 ),
               ),
               SliverToBoxAdapter(
                 child: latest.isEmpty
                     ? const _EmptyLatest()
-                    : CupertinoListSection.insetGrouped(
-                        header: const Text('Latest'),
-                        children: [
-                          for (final (i, t) in latest.indexed)
-                            FadeSlideIn(
-                              key: ValueKey(t.id),
-                              index: 4 + i,
-                              child: TransactionRow(
-                                transaction: t,
-                                onTap: () =>
-                                    openTransactionDetail(context, t.id),
-                              ),
-                            ),
-                        ],
+                    : _Latest(
+                        transactions: latest,
+                        now: store.now,
+                        spentOn: (day) => store.spentBetween(
+                          day,
+                          DateTime(day.year, day.month, day.day + 1),
+                        ),
                       ),
               ),
               const SliverBottomInset(),
             ],
           ),
+          Positioned.fill(child: IgnorePointer(child: _skyEdge(context))),
         ],
       ),
     );
   }
 }
 
-/// Pill showing how many payments need the user's confirmation. Tapping it
-/// opens the review flow.
-class _ReviewChip extends StatelessWidget {
-  const _ReviewChip({required this.count, required this.onTap});
+/// The latest payments under a heading per day, and a way to the rest.
+class _Latest extends StatelessWidget {
+  const _Latest({
+    required this.transactions,
+    required this.now,
+    required this.spentOn,
+  });
 
-  final int count;
-  final VoidCallback onTap;
+  final List<Transaction> transactions;
+  final DateTime now;
+
+  /// Everything spent on a day, in paise: the list may stop halfway one.
+  final int Function(DateTime day) spentOn;
+
+  static DateTime _dayOf(DateTime t) => DateTime(t.year, t.month, t.day);
 
   @override
   Widget build(BuildContext context) {
-    return Pressable(
-      onTap: onTap,
-      child: Semantics(
-        button: true,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.sm),
-          decoration: BoxDecoration(
-            color: SavvoColors.butter,
-            borderRadius: BorderRadius.circular(SavvoRadius.pill),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+    final days = <String, List<Transaction>>{};
+    for (final t in transactions) {
+      (days[formatDayLabel(t.date, now)] ??= []).add(t);
+    }
+    var i = 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final MapEntry(key: label, value: rows) in days.entries)
+          RuledSection(
+            header: _DayHeading(
+              label: label,
+              spentPaise: spentOn(_dayOf(rows.first.date)),
+            ),
             children: [
-              const Icon(
-                CupertinoIcons.sparkles,
-                size: 16,
-                color: SavvoColors.onTile,
-              ),
-              const SizedBox(width: SavvoSpacing.xxs),
-              Text(
-                count == 1 ? '1 needs review' : '$count need review',
-                style: SavvoText.caption.copyWith(
-                  color: SavvoColors.onTile,
-                  fontWeight: FontWeight.w600,
+              for (final t in rows)
+                FadeSlideIn(
+                  key: ValueKey(t.id),
+                  index: 4 + i++,
+                  child: TransactionRow(
+                    transaction: t,
+                    onTap: () => openTransactionDetail(context, t.id),
+                  ),
                 ),
-              ),
-              const SizedBox(width: SavvoSpacing.xxs),
-              const Icon(
-                CupertinoIcons.chevron_right,
-                size: 12,
-                color: SavvoColors.onTile,
-              ),
             ],
           ),
+        CupertinoButton(
+          padding: const EdgeInsets.symmetric(horizontal: SavvoSpacing.lg),
+          minimumSize: const Size.square(SavvoSpacing.minTapTarget + 8),
+          onPressed: () => ShellTabs.show(ShellTabs.activity),
+          child: Text(
+            'All payments',
+            style: SavvoText.bodyStrong
+                .copyWith(color: SavvoColors.deepMint)
+                .resolve(context),
+          ),
         ),
-      ),
+      ],
     );
   }
+}
+
+/// A day and what was spent on it.
+class _DayHeading extends StatelessWidget {
+  const _DayHeading({required this.label, required this.spentPaise});
+
+  final String label;
+  final int spentPaise;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(child: Text(label)),
+      if (spentPaise > 0) Text(formatRupees(spentPaise)),
+    ],
+  );
 }
 
 /// Shown on first launch before any payment is logged.
@@ -317,11 +325,13 @@ class _EmptyLatest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(SavvoSpacing.xxl),
+      padding: const EdgeInsets.symmetric(
+        horizontal: SavvoSpacing.lg,
+        vertical: SavvoSpacing.xl,
+      ),
       child: Text(
         'No payments yet. Tap + to add one, or they will show up here as '
         'soon as one is logged.',
-        textAlign: TextAlign.center,
         style: SavvoText.secondary.resolve(context),
       ),
     );

@@ -94,23 +94,28 @@ class TransactionStore extends ChangeNotifier {
   List<Transaction> get needsReview =>
       _transactions.where((t) => t.needsReview).toList(growable: false);
 
-  /// Spending (debits) for each of the last [days] calendar days, oldest
-  /// first, ending today. Days with no spending are included as 0.
-  List<DaySpend> dailySpend([int days = 7]) {
-    final today = DateTime(now.year, now.month, now.day);
-    final result = [
-      for (var i = days - 1; i >= 0; i--)
-        DaySpend(DateTime(today.year, today.month, today.day - i), 0),
-    ];
+  /// Spending for every calendar day from [from] (inclusive) to [to]
+  /// (exclusive), oldest first. Days without any, and days still to come,
+  /// are included as 0.
+  List<DaySpend> spendByDay(DateTime from, DateTime to) {
+    final first = DateTime(from.year, from.month, from.day);
+    final totals = <DateTime, (int paise, int payments)>{};
     for (final t in _transactions) {
-      if (!t.countsAsSpend) continue;
-      final day = DateTime(t.date.year, t.date.month, t.date.day);
-      final index = result.indexWhere((d) => d.day == day);
-      if (index != -1) {
-        result[index] = DaySpend(day, result[index].paise + t.amountPaise);
+      if (!t.countsAsSpend || t.date.isBefore(first) || !t.date.isBefore(to)) {
+        continue;
       }
+      final day = DateTime(t.date.year, t.date.month, t.date.day);
+      final (paise, payments) = totals[day] ?? (0, 0);
+      totals[day] = (paise + t.amountPaise, payments + 1);
     }
-    return result;
+    return [
+      for (
+        var day = first;
+        day.isBefore(to);
+        day = DateTime(day.year, day.month, day.day + 1)
+      )
+        DaySpend(day, totals[day]?.$1 ?? 0, payments: totals[day]?.$2 ?? 0),
+    ];
   }
 
   /// Banks that payments were logged from (via SMS), with how many each,
@@ -408,11 +413,14 @@ class CategoryTotal {
 /// Amount spent on one calendar [day].
 class DaySpend {
   /// Creates a day total.
-  const DaySpend(this.day, this.paise);
+  const DaySpend(this.day, this.paise, {this.payments = 0});
 
   /// The day, at midnight.
   final DateTime day;
 
   /// Spent that day, in paise.
   final int paise;
+
+  /// How many payments that was.
+  final int payments;
 }

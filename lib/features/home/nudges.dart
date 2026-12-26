@@ -141,7 +141,7 @@ abstract final class NudgeEngine {
         id: 'budget-ok',
         kind: NudgeKind.win,
         priority: 62,
-        title: 'Right on track 🎯',
+        title: 'Right on track',
         body: daysLeft == 1
             ? 'Last day of the ${c.cycle.noun} and ${_r(budget - spent)} '
                   'still in the budget. Nicely done.'
@@ -237,7 +237,7 @@ abstract final class NudgeEngine {
           kind: NudgeKind.win,
           priority: 66,
           category: cat,
-          title: '${cat.label} is down ${(b - a) * 100 ~/ b}% 👏',
+          title: '${cat.label} is down ${(b - a) * 100 ~/ b}%',
           body:
               '${_r(b - a)} less than by this time ${c.cycle.isCalendar ? 'in ' : ''}$last. '
               'Whatever you changed, it is working.',
@@ -296,7 +296,7 @@ abstract final class NudgeEngine {
         kind: NudgeKind.fun,
         priority: 58,
         category: Category.food,
-        title: '$who you by name 🛵',
+        title: '$who you by name',
         body:
             '${orders.length} orders this month, ${_r(total)}. '
             'Two fewer a week saves about ${_r(avg * 8)} a month.',
@@ -320,7 +320,7 @@ abstract final class NudgeEngine {
         kind: NudgeKind.tip,
         priority: 55,
         category: Category.groceries,
-        title: '10-minute deliveries, ${orders.length} times ⚡',
+        title: '10-minute deliveries, ${orders.length} times',
         body:
             '${_r(_sum(orders))} this month. One planned weekly '
             'grocery run usually costs less than many quick ones.',
@@ -343,7 +343,7 @@ abstract final class NudgeEngine {
         kind: NudgeKind.fun,
         priority: 50,
         category: Category.food,
-        title: 'Midnight cravings 🌙',
+        title: 'Midnight cravings',
         body:
             '${late.length} food orders after 10 PM this month, '
             '${_r(_sum(late))}. No judgement, just noticing.',
@@ -502,7 +502,7 @@ abstract final class NudgeEngine {
         kind: NudgeKind.win,
         priority: 63,
         category: Category.investment,
-        title: '${_r(total)} invested this month 🌱',
+        title: '${_r(total)} invested this month',
         body: 'Future you says thanks. Keep it going.',
       ),
     ];
@@ -522,7 +522,7 @@ abstract final class NudgeEngine {
         id: 'no-spend',
         kind: NudgeKind.win,
         priority: 61,
-        title: 'No spending today so far ✨',
+        title: 'No spending today so far',
         body: 'A quiet day for your wallet. Those add up too.',
       ),
     ];

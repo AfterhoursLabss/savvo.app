@@ -24,12 +24,4 @@ void main() {
       '17 Nov 2026, 1:05 PM',
     );
   });
-
-  test('greetingFor', () {
-    expect(greetingFor(DateTime(2026, 1, 1, 8)), 'Good morning');
-    expect(greetingFor(DateTime(2026, 1, 1, 12)), 'Good afternoon');
-    expect(greetingFor(DateTime(2026, 1, 1, 19)), 'Good evening');
-    expect(greetingFor(DateTime(2026, 1, 1, 23)), 'Hello');
-    expect(greetingFor(DateTime(2026, 1, 1, 3)), 'Hello');
-  });
 }

@@ -13,6 +13,7 @@ import '../tour/progress.dart';
 import '../tour/quests_card.dart';
 import 'unlock_celebration.dart';
 import 'unlocks.dart';
+import '../home/widgets/home_block.dart';
 
 /// Claims [info] (it must be ready), plays the celebration and, on "Try
 /// it", opens the feature.
@@ -414,17 +415,14 @@ class UnlockReadyCard extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: ready.isEmpty
           ? const SizedBox(width: double.infinity)
-          : Padding(
-              padding: const EdgeInsets.only(top: SavvoSpacing.sm),
-              child: TweenAnimationBuilder<double>(
-                key: ValueKey(ready.first.id),
-                tween: Tween(begin: 0.85, end: 1),
-                duration: const Duration(milliseconds: 450),
-                curve: Curves.easeOutBack,
-                builder: (context, s, child) =>
-                    Transform.scale(scale: s, child: child),
-                child: _ReadyCard(info: ready.first, more: ready.length - 1),
-              ),
+          : TweenAnimationBuilder<double>(
+              key: ValueKey(ready.first.id),
+              tween: Tween(begin: 0.94, end: 1),
+              duration: const Duration(milliseconds: 450),
+              curve: Curves.easeOutBack,
+              builder: (context, s, child) =>
+                  Transform.scale(scale: s, child: child),
+              child: _ReadyCard(info: ready.first, more: ready.length - 1),
             ),
     );
   }
@@ -438,13 +436,7 @@ class _ReadyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(SavvoSpacing.md),
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
-        borderRadius: BorderRadius.circular(SavvoRadius.card),
-        border: Border.all(color: info.tint, width: 2),
-      ),
+    return HomeBlock(
       child: Row(
         children: [
           UnlockBadge(info: info, unlocked: false, size: 48),
@@ -455,11 +447,9 @@ class _ReadyCard extends StatelessWidget {
               children: [
                 Text(
                   more > 0 ? 'Ready to unlock · $more more' : 'Ready to unlock',
-                  style: SavvoText.caption
-                      .copyWith(fontWeight: FontWeight.w700)
-                      .resolve(context),
+                  style: SavvoText.caption.resolve(context),
                 ),
-                Text(info.title, style: SavvoText.bodyStrong.resolve(context)),
+                Text(info.title, style: SavvoText.title.resolve(context)),
               ],
             ),
           ),
