@@ -169,4 +169,18 @@ void main() {
     final up = list.firstWhere((x) => x.id == 'cat-up-shopping');
     expect(up.title, 'Shopping is up 200% vs last cycle');
   });
+
+  test('on the 31st, last month never runs on into this one', () {
+    final list = NudgeEngine.build(
+      transactions: [
+        pay(4000, DateTime(2026, 12, 1, 9)),
+        pay(1000, DateTime(2026, 11, 3)),
+      ],
+      now: DateTime(2026, 12, 31, 18),
+      budgetPaise: 0,
+      incomePaise: 0,
+    );
+    final up = list.firstWhere((x) => x.id == 'cat-up-shopping');
+    expect(up.body, startsWith('₹3,000 more'));
+  });
 }

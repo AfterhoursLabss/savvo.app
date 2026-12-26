@@ -594,7 +594,11 @@ class _Context {
     final start = cycle.startOf(now);
     lastMonthStart = cycle.shift(now, -1);
     // The same point in the previous cycle, for fair comparisons.
-    final lastCut = lastMonthStart.add(now.difference(start));
+    final cut = lastMonthStart.add(now.difference(start));
+    // Last month may be shorter: never run on into this one.
+    final lastCut = cut.isBefore(start)
+        ? cut
+        : start.subtract(const Duration(minutes: 1));
     thisMonth = [
       for (final t in spends)
         if (!t.date.isBefore(start) && !t.date.isAfter(now)) t,
