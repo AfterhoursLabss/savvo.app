@@ -108,7 +108,10 @@ flutter run
   automatic categorisation goes through `Categorizer` (lib/data/categorize.dart); add merchants there with a test.
   User corrections go through `TransactionStore.setCategory` (learns the payee) via `applyCategory`.
 - Fonts: the app font comes from the theme (`buildSavvoTheme(fontFamily:)`). Never set `fontFamily` in a
-  screen; SavvoText styles inherit it, so both the Savvo (Poppins) and System choices keep working.
+  screen; SavvoText styles inherit it, so both the Savvo (Figtree) and System choices keep working.
+- Big numbers and headings (`amountHero`, `largeTitle`, `statement`, `title`) are Tenor Sans: one weight, so never
+  add a `fontWeight` to them, and always `.resolve(context)`, which swaps in the phone's font for System. Tenor Sans
+  has no ₹: set big amounts with `RupeeFigure`. Poppins is bundled only for the logo's wordmark.
 - Pages pushed inside a tab (detail screens) automatically hide the tab bar; don't add their own
   bottom bars, and use `SafeArea` for the bottom edge.
 

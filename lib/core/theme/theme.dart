@@ -9,15 +9,13 @@ export 'illustration_colors.dart';
 export 'spacing.dart';
 export 'text_styles.dart';
 
-/// Font family for the "Savvo" text style (bundled Poppins).
-const savvoFontFamily = 'Poppins';
-
 /// Builds the app-wide [CupertinoThemeData].
 ///
 /// Pass [brightness] to force light or dark; leave it null to follow the
 /// phone's setting. Pass [fontFamily] to use a bundled font everywhere
-/// (titles, lists, buttons, nav bars); null keeps the system font (SF Pro on
-/// iPhone, Roboto on Android).
+/// (lists, buttons, nav bars); null keeps the system font (SF Pro on iPhone,
+/// Roboto on Android). With [savvoFontFamily], large page titles are set in
+/// [savvoDisplayFamily], like every other heading.
 CupertinoThemeData buildSavvoTheme({
   Brightness? brightness,
   String? fontFamily,
@@ -34,6 +32,10 @@ CupertinoThemeData buildSavvoTheme({
   );
   TextStyle f(TextStyle s) =>
       fontFamily == null ? s : s.copyWith(fontFamily: fontFamily);
+  // Page titles are headings: Tenor Sans, unless the user picked System.
+  final largeTitle = fontFamily == savvoFontFamily
+      ? base.navLargeTitleTextStyle
+      : base.navLargeTitleTextStyle.inSystemFont();
 
   return CupertinoThemeData(
     brightness: brightness,
@@ -42,7 +44,7 @@ CupertinoThemeData buildSavvoTheme({
     scaffoldBackgroundColor: SavvoColors.groupedBackground,
     barBackgroundColor: CupertinoColors.systemGroupedBackground,
     textTheme: fontFamily == null
-        ? base
+        ? base.copyWith(navLargeTitleTextStyle: largeTitle)
         : CupertinoTextThemeData(
             primaryColor: SavvoColors.deepMint,
             textStyle: f(base.textStyle),
@@ -50,7 +52,7 @@ CupertinoThemeData buildSavvoTheme({
             actionSmallTextStyle: f(base.actionSmallTextStyle),
             tabLabelTextStyle: f(base.tabLabelTextStyle),
             navTitleTextStyle: f(base.navTitleTextStyle),
-            navLargeTitleTextStyle: f(base.navLargeTitleTextStyle),
+            navLargeTitleTextStyle: largeTitle,
             navActionTextStyle: f(base.navActionTextStyle),
             pickerTextStyle: f(base.pickerTextStyle),
             dateTimePickerTextStyle: f(base.dateTimePickerTextStyle),

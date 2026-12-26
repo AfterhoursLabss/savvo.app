@@ -40,16 +40,19 @@ flutter:
     - assets/fonts/NotoSans-Bold.ttf
 
   fonts:
-    # "Savvo" text style (the default): Poppins by Indian Type Foundry (OFL).
-    # Has the rupee sign and Devanagari.
+    # "Savvo" text style (the default), shared with Afterhours Labs, both OFL.
+    # Figtree (variable weight, has the rupee sign) for text; Tenor Sans, one
+    # weight and no rupee sign, for big numbers and headings.
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Variable.ttf
+    - family: Tenor Sans
+      fonts:
+        - asset: assets/fonts/TenorSans-Regular.ttf
+    # The logo's own typeface, only for the "savvo" wordmark (OFL).
     - family: Poppins
       fonts:
-        - asset: assets/fonts/Poppins-Regular.ttf
-        - asset: assets/fonts/Poppins-Medium.ttf
-          weight: 500
         - asset: assets/fonts/Poppins-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Poppins-Bold.ttf
-          weight: 700
         - asset: assets/fonts/Poppins-ExtraBold.ttf
           weight: 800

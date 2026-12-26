@@ -57,10 +57,13 @@ class _FontCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
     final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
-    // The system font, explicitly (the app's default may be Poppins).
+    // Each card in its own font, whichever one the app is using now.
     const systemFamily = 'CupertinoSystemText';
     TextStyle inFont(TextStyle s) =>
         s.copyWith(fontFamily: font.family ?? systemFamily).resolve(context);
+    final sample = SavvoText.largeTitle.copyWith(
+      color: SavvoColors.ink.resolveFrom(context),
+    );
 
     return Semantics(
       button: true,
@@ -97,12 +100,9 @@ class _FontCard extends StatelessWidget {
                   children: [
                     Text(
                       'Aa',
-                      style: inFont(
-                        SavvoText.largeTitle.copyWith(
-                          fontWeight: FontWeight.w700,
-                          height: 1.1,
-                        ),
-                      ),
+                      style: font == AppFont.savvo
+                          ? sample
+                          : sample.inSystemFont(),
                     ),
                     const Spacer(),
                     AnimatedOpacity(

@@ -8,16 +8,18 @@ void main() {
       t.textStyle,
       t.actionTextStyle,
       t.navTitleTextStyle,
-      t.navLargeTitleTextStyle,
       t.tabLabelTextStyle,
     ]) {
-      expect(s.fontFamily, 'Poppins');
+      expect(s.fontFamily, savvoFontFamily);
     }
+    // Page titles are headings, in the display face.
+    expect(t.navLargeTitleTextStyle.fontFamily, savvoDisplayFamily);
   });
 
   test('system font leaves the Cupertino default', () {
     final t = buildSavvoTheme().textTheme;
-    expect(t.textStyle.fontFamily, isNot('Poppins'));
+    expect(t.textStyle.fontFamily, isNot(savvoFontFamily));
+    expect(t.navLargeTitleTextStyle.fontFamily, isNot(savvoDisplayFamily));
   });
 
   test('bar titles can morph into each other when a page opens', () {

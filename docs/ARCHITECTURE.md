@@ -187,7 +187,7 @@ Build order from the plan:
   - [x] XP unlocks with a celebration (`lib/features/unlocks/`)
   - [x] Money in / out everywhere (red ↗ / green ↙ arrows), monthly income on Home, automatic "not counted"
   - [x] Local database (Drift / SQLite)
-  - [x] Savvo text style (Poppins) with a System option
+  - [x] Savvo text style (Figtree, with Tenor Sans headings; the Afterhours Labs pair) with a System option
   - [x] Small payments without SMS: payment app alerts, SMS ↔ alert de-dup, balance gap cards, Quick add widget
   - [x] Money sent with no alert: usage access, "Did you pay with …?" cards
   - [x] 19 built-in categories, custom categories (with required description), learning from corrections

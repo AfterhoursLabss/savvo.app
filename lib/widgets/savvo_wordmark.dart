@@ -5,13 +5,16 @@ import '../core/theme/theme.dart';
 /// The "savvo" wordmark with what the app is beside it, after a thin rule:
 /// `savvo | UPI expense tracker`. Same lockup as
 /// `branding/export/logo-lockup.png`, so the name never appears without
-/// saying what Savvo does.
+/// saying what Savvo does. It is the logo, so it keeps its own typeface
+/// (Poppins) whatever text style the app uses.
 class SavvoWordmark extends StatelessWidget {
   /// Creates the lockup with "savvo" set at [size] points.
   const SavvoWordmark({super.key, this.size = 28, this.color, this.accent});
 
   /// What sits beside the name, everywhere it appears.
   static const descriptor = 'UPI expense tracker';
+
+  static const _family = 'Poppins';
 
   /// Font size of "savvo"; the descriptor and rule scale with it.
   final double size;
@@ -36,8 +39,9 @@ class SavvoWordmark extends StatelessWidget {
         children: [
           Text(
             'savvo',
-            style: SavvoText.title
+            style: SavvoText.body
                 .copyWith(
+                  fontFamily: _family,
                   fontSize: size,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.005 * size,
@@ -54,6 +58,7 @@ class SavvoWordmark extends StatelessWidget {
             'UPI expense\ntracker',
             style: SavvoText.caption
                 .copyWith(
+                  fontFamily: _family,
                   fontSize: size * 0.36,
                   fontWeight: FontWeight.w600,
                   height: 1.12,

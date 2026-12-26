@@ -37,7 +37,7 @@ platform where the app can read SMS.
 | --- | --- | --- |
 | App framework | Flutter (Dart) | One codebase for iPhone and Android |
 | UI components | Flutter Cupertino library + cupertino_icons | iOS-style widgets and icons out of the box |
-| Font | SF Pro on iPhone (system font); Inter on Android | Apple's licence does not allow bundling SF Pro on Android |
+| Font | Figtree for text, Tenor Sans for big numbers and headings (shared with Afterhours Labs); System is an option in Settings | Both are free to bundle (OFL). Figtree has the ₹ sign; Tenor Sans doesn't, so ₹ is always set in Figtree |
 | Local database | Drift (SQLite) or Isar | Expenses stay on the phone, works offline |
 | SMS (Android) | SMS read permission + a background receiver | Logs payments the moment the SMS arrives |
 | SMS (iPhone) | Shortcuts automation + an App Intent in the app | The only way to get SMS text into an iPhone app |

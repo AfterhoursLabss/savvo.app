@@ -221,11 +221,12 @@ class _UnlockCelebrationState extends State<UnlockCelebration>
                             opacity: title.clamp(0.0, 1.0),
                             child: Text(
                               'Unlocked!',
-                              style: SavvoText.largeTitle.copyWith(
-                                fontSize: 40,
-                                fontWeight: FontWeight.w800,
-                                color: SavvoColors.mint,
-                              ),
+                              style: SavvoText.largeTitle
+                                  .copyWith(
+                                    fontSize: 46,
+                                    color: SavvoColors.mint,
+                                  )
+                                  .resolve(context),
                             ),
                           ),
                         ),
@@ -235,9 +236,9 @@ class _UnlockCelebrationState extends State<UnlockCelebration>
                           child: Text(
                             info.title,
                             textAlign: TextAlign.center,
-                            style: SavvoText.title.copyWith(
-                              color: SavvoColors.onCelebration,
-                            ),
+                            style: SavvoText.title
+                                .copyWith(color: SavvoColors.onCelebration)
+                                .resolve(context),
                           ),
                         ),
                         const SizedBox(height: SavvoSpacing.xs),

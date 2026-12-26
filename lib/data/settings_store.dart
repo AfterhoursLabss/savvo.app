@@ -33,8 +33,9 @@ enum AppThemeMode {
 
 /// Which typeface the app uses.
 enum AppFont {
-  /// Savvo's own style (Poppins): rounder, friendlier. The default.
-  savvo('Savvo', 'Poppins'),
+  /// Savvo's own style: Figtree, with Tenor Sans for big numbers and
+  /// headings. The default.
+  savvo('Savvo', 'Figtree'),
 
   /// The phone's font: SF Pro on iPhone, Roboto on Android.
   system('System', null);
