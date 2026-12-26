@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:savvo/data/models/category.dart';
 import 'package:savvo/data/models/transaction.dart';
 import 'package:savvo/features/reminders/evening_reminder.dart';
+import 'package:savvo/features/reminders/reminders.dart';
 
 import '../../helpers.dart';
 
@@ -85,7 +86,7 @@ void main() {
       await pumpEventQueue();
       expect(s.notifier.evenings.first, DateTime(2026, 11, 20, 20, 15));
 
-      await s.reminders.setEveningReminder(on: false);
+      await s.reminders.turn(ReminderKind.evening, on: false);
       await pumpEventQueue();
       expect(s.notifier.evenings, isEmpty);
     });
@@ -96,6 +97,38 @@ void main() {
       await s.store.addAll([_sms('a')]);
       await s.reminders.refresh();
       expect(s.notifier.planned, before);
+    });
+  });
+
+  group('new recaps', () {
+    final week = [_sms('a'), _sms('b')];
+
+    test('are planned once a week has enough in it, until seen', () async {
+      final s = await started(transactions: week);
+      expect(s.notifier.recaps, isEmpty);
+      await s.store.addManual(
+        amountPaise: 2000,
+        payee: 'Chai',
+        category: Category.food,
+      );
+      await pumpEventQueue();
+      expect(s.notifier.recaps.single.at, DateTime(2026, 11, 23, 10));
+    });
+
+    test('stop when turned off, and when Android says no', () async {
+      final s = await started(transactions: [...week, _sms('c')]);
+      expect(s.notifier.recaps, hasLength(1));
+      await s.reminders.turn(ReminderKind.recaps, on: false);
+      await pumpEventQueue();
+      expect(s.notifier.recaps, isEmpty);
+      expect(s.reminders.confirmsSaved, isTrue);
+
+      await s.reminders.turn(ReminderKind.recaps, on: true);
+      await pumpEventQueue();
+      expect(s.notifier.recaps, hasLength(1));
+      s.notifier.allowed = false;
+      await s.reminders.refresh();
+      expect(s.notifier.recaps, isEmpty);
     });
   });
 
@@ -110,17 +143,18 @@ void main() {
 
     test('turning one on asks, and leaves the other off', () async {
       final s = await started(allowed: false);
-      expect(await s.reminders.setEveningReminder(on: true), isTrue);
+      expect(await s.reminders.turn(ReminderKind.evening, on: true), isTrue);
       expect(s.notifier.asked, 1);
       expect(s.reminders.remindsEvenings, isTrue);
       expect(s.reminders.confirmsSaved, isFalse);
+      expect(s.reminders.mentionsRecaps, isFalse);
       expect(s.notifier.evenings.first, _tonight);
     });
 
     test('a refusal changes nothing', () async {
       final s = await started(allowed: false);
       s.notifier.grant = false;
-      expect(await s.reminders.setConfirmSaved(on: true), isFalse);
+      expect(await s.reminders.turn(ReminderKind.saved, on: true), isFalse);
       expect(s.reminders.confirmsSaved, isFalse);
       expect(s.settings.confirmSaved, isTrue);
       expect(s.notifier.evenings, isEmpty);
@@ -161,7 +195,7 @@ void main() {
 
     test('turned off starts nothing', () async {
       final s = await started();
-      await s.reminders.setConfirmSaved(on: false);
+      await s.reminders.turn(ReminderKind.saved, on: false);
       await s.reminders.paymentsSaved([_sms('a')]);
       expect(s.confirmationTimer.restarts, 0);
     });

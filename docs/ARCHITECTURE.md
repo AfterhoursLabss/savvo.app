@@ -44,7 +44,7 @@ lib/
     sms/                        Bank SMS: parser, importer (de-dup), SMS ↔ notification matching, sync service,
                                 Android source, Settings UI
     notifications/              Payment app alerts (Android): allowlist, parser, importer, sync, Settings UI
-    reminders/                  Savvo's own notifications: wording, evening rule, Reminders service, tap routing, Settings
+    reminders/                  Savvo's own notifications: wording, evening and recap rules, Reminders service, tap routing, Settings
                                 UI, Android notifier and the background task (background.dart)
     permissions/                Permissions page (opened from Settings) and the sheet explaining what's still off, at
                                 most once a day; both take their copy from TrackingAccess
@@ -96,6 +96,11 @@ Android may run it a few minutes late. Payments it logged show up when Savvo is 
 
 **The evening reminder.** `Reminders` schedules the next 14 evenings and plans again when payments, settings or the
 permission change, leaving out days that need none (`eveningReminders`). Unopened for two weeks, it goes quiet.
+
+**New recaps.** `recapNotices` plans one for the next week, month and year at 10 am on the day it comes out (Monday, the
+first day of the next money month, 15 December), and only the longer one when two fall on the same day. A recap is
+planned once it already has enough payments, so the notification never promises something that isn't there; the
+background task plans again after logging an SMS. Opening the recap first cancels it.
 
 When parser rules improve, bump `_categorizerVersion` in `main.dart`: on upgrade `repairSmsPayments`
 (`lib/features/sms/sms_repair.dart`) re-reads stored SMS (direction, amount, cash names) and the inbox is

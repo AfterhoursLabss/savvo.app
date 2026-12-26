@@ -147,6 +147,11 @@ class Recap {
     ReportPeriod.year => '${from.year}',
   };
 
+  /// "Your week 51 recap is ready", on Home and in the notification.
+  String get readyLine =>
+      'Your ${period == ReportPeriod.week ? title.toLowerCase() : title} '
+      'recap is ready';
+
   /// Number of payments.
   final int payments;
 

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:savvo/features/insights/report_period.dart';
 import 'package:savvo/features/reminders/reminder_taps.dart';
 
 class _Shell {
@@ -22,7 +23,21 @@ void main() {
       ReminderTap.parse(const AddSmallPayments().payload),
       isA<AddSmallPayments>(),
     );
-    expect(ReminderTap.parse('from-the-future'), isA<OpenPaymentList>());
+    expect(
+      ReminderTap.parse(
+        OpenRecap(ReportPeriod.month, DateTime(2026, 11)).payload,
+      ),
+      isA<OpenRecap>()
+          .having((t) => t.period, 'period', ReportPeriod.month)
+          .having((t) => t.day, 'day', DateTime(2026, 11)),
+    );
+    for (final odd in [
+      'from-the-future',
+      'recap:decade:2026-01-01',
+      'recap:week:x',
+    ]) {
+      expect(ReminderTap.parse(odd), isA<OpenPaymentList>(), reason: odd);
+    }
   });
 
   test('the tap that opened Savvo waits for the shell', () {

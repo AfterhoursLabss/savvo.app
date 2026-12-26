@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import '../../data/app_scope.dart';
 import '../../data/settings_store.dart';
 import '../home/widgets/home_block.dart';
-import '../insights/report_period.dart';
 import '../share/share_screen.dart';
 import 'recap.dart';
 import 'recap_card.dart';
@@ -37,9 +36,7 @@ class RecapLine extends StatelessWidget {
       child: recap == null
           ? const SizedBox(width: double.infinity)
           : HomeLine(
-              label:
-                  'Your ${recap.period == ReportPeriod.week ? recap.title.toLowerCase() : recap.title} '
-                  'recap is ready',
+              label: recap.readyLine,
               onTap: () => openRecap(context, recap),
             ),
     );

@@ -15,6 +15,7 @@ import 'package:savvo/features/notifications/notification_parser.dart';
 import 'package:savvo/features/notifications/notification_source.dart';
 import 'package:savvo/features/notifications/notification_sync.dart';
 import 'package:savvo/features/reminders/local_notifier.dart';
+import 'package:savvo/features/reminders/recap_reminder.dart';
 import 'package:savvo/features/reminders/reminders.dart';
 import 'package:savvo/features/reminders/saved_confirmation.dart';
 import 'package:savvo/features/sms/sms_importer.dart';
@@ -144,6 +145,9 @@ class FakeNotifier implements LocalNotifier {
   /// The evenings scheduled now.
   List<DateTime> evenings = const [];
 
+  /// The recap notifications scheduled now.
+  List<RecapNotice> recaps = const [];
+
   /// Times the evenings were (re)scheduled.
   int planned = 0;
 
@@ -183,6 +187,12 @@ class FakeNotifier implements LocalNotifier {
     _check();
     planned++;
     evenings = times;
+  }
+
+  @override
+  Future<void> scheduleRecaps(List<RecapNotice> notices) async {
+    _check();
+    recaps = notices;
   }
 }
 

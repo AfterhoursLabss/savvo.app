@@ -96,7 +96,8 @@ flutter run
   spotlighted widget, keep its key on it or update `defaultTourSteps`.
 - Savvo's own notifications go through `Reminders` (lib/features/reminders): one channel per kind, never instant, never
   retried, no exact alarms, no push service. Permission is asked only in onboarding or when the user turns one on.
-  Copy says "saved", never "detected", "tracked" or "we saw". Channel ids never change.
+  Copy says "saved", never "detected", "tracked" or "we saw". Channel ids never change. Each kind is a `ReminderKind`
+  with its own switch in Settings. A recap is only mentioned when it's sure to be there, and never with an amount.
 - New Home nudges go in `NudgeEngine` with a test, and give a `NudgePicture` made from the same figures as the
   words (reuse a scene before drawing a new one); rules must skip themselves when data is too thin to
   say something true, and the copy stays friendly (no scolding).

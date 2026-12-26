@@ -2,12 +2,13 @@ import '../../data/settings_store.dart';
 import '../../data/transaction_store.dart';
 import '../sms/sms_sync.dart';
 import 'local_notifier.dart';
+import 'recap_reminder.dart';
 import 'reminder_taps.dart';
 import 'saved_confirmation.dart';
 
 /// Runs two minutes after the last bank SMS, usually with Savvo closed: logs
 /// the SMS that came in since the last scan, then shows one notification for
-/// everything saved while waiting.
+/// everything saved while waiting, and plans the recap notifications again.
 ///
 /// Does nothing when the user turned the confirmation off, in Savvo or in the
 /// system: payments are then logged the next time Savvo opens, as before.
@@ -39,4 +40,16 @@ Future<void> confirmSavedPayments({
     confirmation,
     ReminderTap.forSaved(confirmation).payload,
   );
+  // These may be what the next recap was waiting for, and Savvo may not be
+  // opened before it comes out.
+  if (settings.recapNotes) {
+    await notifier.scheduleRecaps(
+      recapNotices(
+        store.transactions,
+        now: store.now,
+        seen: settings.seenRecaps,
+        cycle: settings.cycle,
+      ),
+    );
+  }
 }

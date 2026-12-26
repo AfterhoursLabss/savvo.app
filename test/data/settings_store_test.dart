@@ -74,6 +74,28 @@ void main() {
       expect(again.eveningReminderMinutes, 20 * 60 + 30);
     });
 
+    test(
+      'recap notes: on, but not for who had turned the others off',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final s = await SettingsStore.load();
+        expect(s.recapNotes, isTrue);
+        // Turning the others off later leaves it alone.
+        await s.setConfirmSaved(on: false);
+        await s.setEveningReminder(on: false);
+        expect((await SettingsStore.load()).recapNotes, isTrue);
+
+        SharedPreferences.setMockInitialValues({
+          'confirm_saved_payments': false,
+          'evening_reminder': false,
+        });
+        final quiet = await SettingsStore.load();
+        expect(quiet.recapNotes, isFalse);
+        await quiet.setEveningReminder(on: true);
+        expect((await SettingsStore.load()).recapNotes, isFalse);
+      },
+    );
+
     test('payments to confirm add up once each, then are taken', () async {
       SharedPreferences.setMockInitialValues({});
       final s = await SettingsStore.load();

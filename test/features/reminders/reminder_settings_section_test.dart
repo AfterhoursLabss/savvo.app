@@ -29,12 +29,13 @@ void main() {
   bool isOn(WidgetTester tester, String title) =>
       tester.widget<CupertinoSwitch>(switchOf(title)).value;
 
-  testWidgets('both show off until allowed; turning one on asks', (
+  testWidgets('all show off until allowed; turning one on asks', (
     tester,
   ) async {
     final s = await pump(tester);
     expect(isOn(tester, 'Confirm saved payments'), isFalse);
     expect(isOn(tester, 'Evening reminder'), isFalse);
+    expect(isOn(tester, 'New recaps'), isFalse);
     expect(find.text('Reminder time'), findsNothing);
 
     await tester.tap(switchOf('Evening reminder'));
@@ -42,7 +43,14 @@ void main() {
     expect(s.notifier.asked, 1);
     expect(isOn(tester, 'Evening reminder'), isTrue);
     expect(isOn(tester, 'Confirm saved payments'), isFalse);
+    expect(isOn(tester, 'New recaps'), isFalse);
     expect(find.text('9:00 PM'), findsOneWidget);
+
+    await tester.tap(switchOf('New recaps'));
+    await tester.pumpAndSettle();
+    expect(s.notifier.asked, 1);
+    expect(isOn(tester, 'New recaps'), isTrue);
+    expect(isOn(tester, 'Evening reminder'), isTrue);
   });
 
   testWidgets('refused: explains, and finishes after system settings', (

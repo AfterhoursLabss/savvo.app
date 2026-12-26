@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
+import '../insights/report_period.dart';
 import 'saved_confirmation.dart';
 
 /// Where a tapped notification leads.
@@ -11,6 +12,8 @@ sealed class ReminderTap {
   factory ReminderTap.parse(String payload) => switch (payload.split(':')) {
     ['payment', final id, ...] => OpenPayment(id),
     ['small'] => const AddSmallPayments(),
+    ['recap', final period, final day] =>
+      OpenRecap._read(period, day) ?? const OpenPaymentList(),
     _ => const OpenPaymentList(),
   };
 
@@ -54,6 +57,28 @@ class AddSmallPayments extends ReminderTap {
 
   @override
   String get payload => 'small';
+}
+
+/// Open a recap to look at and share.
+class OpenRecap extends ReminderTap {
+  /// Opens the recap of the [period] that [day] is in.
+  const OpenRecap(this.period, this.day);
+
+  static OpenRecap? _read(String period, String day) {
+    final p = ReportPeriod.values.asNameMap()[period];
+    final d = DateTime.tryParse(day);
+    return p == null || d == null ? null : OpenRecap(p, d);
+  }
+
+  /// A week, month or year.
+  final ReportPeriod period;
+
+  /// A day in it.
+  final DateTime day;
+
+  @override
+  String get payload =>
+      'recap:${period.name}:${day.toIso8601String().substring(0, 10)}';
 }
 
 /// Passes tapped notifications to the tab shell. A tap that comes before the

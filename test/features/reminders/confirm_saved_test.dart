@@ -23,6 +23,7 @@ void main() {
   /// Savvo closed: SMS on, last scanned an hour ago.
   Future<TestStores> closed({Map<String, Object> prefs = const {}}) async {
     final s = await makeStores(
+      now: DateTime.now(), // SmsSync reads the real clock
       prefs: {
         'sms_enabled': true,
         'sms_last_scan_ms': DateTime.now()
@@ -70,6 +71,21 @@ void main() {
     expect(confirmation.title, '3 payments saved');
     expect(confirmation.body, '₹1,240 total. Tap to review.');
     expect(payload, 'list');
+  });
+
+  test('plans the next recap, in case Savvo stays closed until then', () async {
+    for (final on in [true, false]) {
+      final s = await closed(prefs: {'recap_notes': on});
+      s.smsSource.inbox.addAll([
+        _paid(420, 'SWIGGY', '629100000001', const Duration(minutes: 4)),
+        _paid(800, 'ZOMATO', '629100000002', const Duration(minutes: 3)),
+        _paid(20, 'KUMAR GENERAL STORE', '629100000003', Duration.zero),
+      ]);
+      s.notifier.recaps = const [];
+      await run(s);
+      expect(s.notifier.shown, hasLength(1));
+      expect(s.notifier.recaps, hasLength(on ? 1 : 0));
+    }
   });
 
   test('payments logged while Savvo was open join in, once', () async {

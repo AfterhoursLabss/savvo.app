@@ -43,7 +43,7 @@ platform where the app can read SMS.
 | SMS (iPhone) | Shortcuts automation + an App Intent in the app | The only way to get SMS text into an iPhone app |
 | AI | A hosted LLM API (Claude or Gemini) + on-device speech-to-text | Parsing fallback, categories, quick add, questions |
 | Backup (optional) | Firebase Auth + Firestore, or iCloud / Google Drive | Only if the user turns it on |
-| Notifications | Local notifications | "₹250 saved" two minutes after a payment (one note for several), and an evening question about small payments. On the phone only: no push service, no server |
+| Notifications | Local notifications | "₹250 saved" two minutes after a payment (one note for several), an evening question about small payments, and a word at 10 am when a recap comes out. On the phone only: no push service, no server |
 
 **Cupertino components you will use most**
 
@@ -138,7 +138,7 @@ the user only taps if something is wrong.
 | Insights | Ask | "How much on food in November?" with the answer and matching payments | Chat-style sheet, suggested questions |
 | Insights | Recaps | Every past week, month and year as a picture made from the user's own payments. Weeks take turns between eight objects (bill, scorecard, train ticket, newspaper, cinema ticket, plate, mixtape, weather) and seven palettes, so none repeats for 56 weeks; twelve postcards; a yearly film poster from 15 Dec. Home mentions a new one until it's opened *(added Dec 2026)* | Grid, segmented control |
 | Anywhere | Share | A recap or a "Savvo noticed" card as others will see it. Amounts off unless switched on. Straight to WhatsApp, Instagram, X or Facebook, any other app, or saved as an image; carries the Play link and a code that opens it | Switch, share sheet |
-| Settings | Settings | Monthly income, month starts on (salary day), budgets, permissions, categories, banks detected, scan bank SMS, notifications (saved payments, evening reminder), iPhone Shortcut setup, usage stats, export to Excel/PDF, backup | Ruled list, switches |
+| Settings | Settings | Monthly income, month starts on (salary day), budgets, permissions, categories, banks detected, scan bank SMS, notifications (saved payments, evening reminder, new recaps), iPhone Shortcut setup, usage stats, export to Excel/PDF, backup | Ruled list, switches |
 | (from Settings) | Permissions | Every permission in one place (bank SMS, payment app alerts, money you send, notifications): what it's for, on or off, and where to change it. Settings shows only "3 of 4 on", so explanations stay off the main list | Ruled list, privacy note |
 | (first run) | Onboarding | 4–6 screens: what it does, privacy + turn on bank SMS, (Android) payment app alerts, (Android) usage access, monthly income (optional); the budget is an XP unlock (suggested at 70% of income when opened) | Page dots, one big button per screen |
 | (first run) | Product tour | Gamified spotlight tour over Home and the tab bar (+20 XP a step, "Sharp Eye" badge), then a "Getting started" quests on Home (Level 2 / "Money Master" badge). Replay from Settings → Help | Dim overlay with spotlight, XP bar, confetti once |

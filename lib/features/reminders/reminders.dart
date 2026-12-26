@@ -8,10 +8,24 @@ import '../../data/settings_store.dart';
 import '../../data/transaction_store.dart';
 import 'evening_reminder.dart';
 import 'local_notifier.dart';
+import 'recap_reminder.dart';
 import 'reminder_taps.dart';
 
+/// The kinds of notification, each with its own switch in Settings.
+enum ReminderKind {
+  /// "₹420 saved", a while after a payment.
+  saved,
+
+  /// "Any small payments today?"
+  evening,
+
+  /// "Your week 51 recap is ready".
+  recaps,
+}
+
 /// Savvo's own notifications: a quiet "saved" confirmation two minutes after
-/// a bank SMS, and an evening question about small payments.
+/// a bank SMS, an evening question about small payments, and a word when a
+/// recap comes out.
 ///
 /// Everything is made on the phone. When the user or the system says no,
 /// nothing is scheduled and nothing is retried.
@@ -41,9 +55,10 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
   int _waiting = 0;
   List<DateTime>? _evenings;
 
-  /// Which one the user was turning on when they left for system settings:
-  /// true for the evening reminder, false for the confirmation.
-  bool? _allowingEvenings;
+  List<RecapNotice>? _recaps;
+
+  /// Which one the user was turning on when they left for system settings.
+  ReminderKind? _allowing;
 
   /// Whether this phone can show them.
   bool get isSupported => notifier.isSupported;
@@ -57,6 +72,9 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Whether the evening reminder shows: turned on and allowed.
   bool get remindsEvenings => _allowed && settings.eveningReminder;
+
+  /// Whether new recaps are mentioned: turned on and allowed.
+  bool get mentionsRecaps => _allowed && settings.recapNotes;
 
   /// Starts receiving taps and plans the next evenings. Never asks for
   /// permission. Call once at launch.
@@ -76,16 +94,16 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
     if (!isSupported) return;
     var allowed = false;
     await _quietly(() async => allowed = await notifier.isAllowed());
-    final wanted = _allowingEvenings;
+    final wanted = _allowing;
     if (allowed && wanted != null) {
-      _allowingEvenings = null;
-      await _keepOnly(evenings: wanted);
+      _allowing = null;
+      await _keepOnly(wanted);
     }
     if (allowed != _allowed) {
       _allowed = allowed;
       notifyListeners();
     }
-    await _planEvenings();
+    await _plan();
   }
 
   /// Asks for permission (after the user was told what for) and returns
@@ -96,50 +114,43 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
     return _allowed;
   }
 
-  /// Turns the "saved" confirmation on or off. Turning it on asks for
-  /// permission if needed; false means the system said no.
-  Future<bool> setConfirmSaved({required bool on}) async {
+  /// Turns [kind] on or off. Turning one on asks for permission if needed;
+  /// false means the system said no.
+  Future<bool> turn(ReminderKind kind, {required bool on}) async {
     if (on && !_allowed) {
-      if (!await _allowOnly(evenings: false)) return false;
+      if (!await askPermission()) return false;
+      await _keepOnly(kind);
+      return true;
     }
-    await settings.setConfirmSaved(on: on);
+    await _save(kind, on: on);
     return true;
   }
 
-  /// Turns the evening reminder on or off. Turning it on asks for permission
-  /// if needed; false means the system said no.
-  Future<bool> setEveningReminder({required bool on}) async {
-    if (on && !_allowed) {
-      if (!await _allowOnly(evenings: true)) return false;
+  /// Without permission they all show as off, so after allowing one the
+  /// others stay off instead of switching on by themselves.
+  Future<void> _keepOnly(ReminderKind wanted) async {
+    for (final kind in ReminderKind.values) {
+      await _save(kind, on: kind == wanted);
     }
-    await settings.setEveningReminder(on: on);
-    return true;
   }
 
-  /// Asks for permission for one of the two. Without it both show as off, so
-  /// the other one stays off instead of switching on by itself.
-  Future<bool> _allowOnly({required bool evenings}) async {
-    if (!await askPermission()) return false;
-    await _keepOnly(evenings: evenings);
-    return true;
-  }
-
-  Future<void> _keepOnly({required bool evenings}) async {
-    await settings.setConfirmSaved(on: !evenings);
-    await settings.setEveningReminder(on: evenings);
-  }
+  Future<void> _save(ReminderKind kind, {required bool on}) => switch (kind) {
+    ReminderKind.saved => settings.setConfirmSaved(on: on),
+    ReminderKind.evening => settings.setEveningReminder(on: on),
+    ReminderKind.recaps => settings.setRecapNotes(on: on),
+  };
 
   /// Opens Android's notification settings for Savvo, to allow or stop them.
   Future<void> openSettings() async {
-    _allowingEvenings = null;
+    _allowing = null;
     await _quietly(notifier.openSettings);
   }
 
   /// Sends the user to Android's settings to allow notifications (needed once
   /// Android stops showing the prompt). When they come back with it allowed,
-  /// the one they were turning on is on.
-  Future<void> openSettingsFor({required bool evenings}) async {
-    _allowingEvenings = evenings;
+  /// [kind], the one they were turning on, is on.
+  Future<void> openSettingsFor(ReminderKind kind) async {
+    _allowing = kind;
     await _quietly(notifier.openSettings);
   }
 
@@ -163,13 +174,33 @@ class Reminders extends ChangeNotifier with WidgetsBindingObserver {
     if (reviewedAll) {
       settings.setReviewedAllAt(store.now); // plans again via _onSettings
     } else {
-      _planEvenings();
+      _plan();
     }
   }
 
   void _onSettings() {
-    _planEvenings();
+    _plan();
     notifyListeners();
+  }
+
+  Future<void> _plan() async {
+    await _planEvenings();
+    await _planRecaps();
+  }
+
+  /// Schedules the coming recaps when they differ from what is scheduled.
+  Future<void> _planRecaps() async {
+    final notices = mentionsRecaps
+        ? recapNotices(
+            store.transactions,
+            now: store.now,
+            seen: settings.seenRecaps,
+            cycle: settings.cycle,
+          )
+        : const <RecapNotice>[];
+    if (listEquals(notices, _recaps)) return;
+    _recaps = notices;
+    await _quietly(() => notifier.scheduleRecaps(notices));
   }
 
   /// Schedules the coming evenings when they differ from what is scheduled.

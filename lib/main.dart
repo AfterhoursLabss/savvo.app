@@ -73,7 +73,8 @@ Future<void> main() async {
   final usage = UsageWatch(source: PlatformUsageSource());
   unawaited(usage.start());
 
-  // Savvo's own notifications: quiet "saved" notes and an evening reminder.
+  // Savvo's own notifications: quiet "saved" notes, an evening reminder and
+  // new recaps.
   final android = Platform.isAndroid;
   if (android) unawaited(BackgroundConfirmationTimer.register());
   final reminders = Reminders(

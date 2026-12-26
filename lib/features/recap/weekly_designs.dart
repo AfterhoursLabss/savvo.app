@@ -21,6 +21,12 @@ abstract final class WeeklyDesigns {
     _cinema, _thali, _cassette, _weather,
   ];
 
+  /// What each of [all] is, in the same order: "a train ticket".
+  static const looks = [
+    'a shop bill', 'a cricket scorecard', 'a train ticket', 'a front page', //
+    'a cinema ticket', 'a thali', 'a mixtape', 'a weather report',
+  ];
+
   static const _bold = FontWeight.w600;
   static const _heavy = FontWeight.w700;
   static const _paper = Color(0xFFFFFDF7);

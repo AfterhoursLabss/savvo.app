@@ -12,6 +12,9 @@ import '../features/activity/transaction_detail_screen.dart';
 import '../features/permissions/permissions_sheet.dart';
 import '../features/quick_add/quick_add_launches.dart';
 import '../features/quick_add/quick_add_sheet.dart';
+import '../features/recap/recap.dart';
+import '../features/recap/recap_line.dart';
+import '../features/recap/recaps_screen.dart';
 import '../features/reminders/reminder_taps.dart';
 import '../features/review/review_sheet.dart';
 import '../data/models/category.dart';
@@ -212,6 +215,31 @@ class _AppShellState extends State<AppShell>
         // Deleted since: the list is the best place to land.
         if (nav == null || !nav.mounted || store.byId(id) == null) return;
         openTransactionDetail(nav.context, id);
+      case OpenRecap(:final period, :final day):
+        Recap? find() => Recap.of(
+          store.transactions,
+          period: period,
+          anchor: day,
+          now: store.now,
+          cycle: SettingsScope.read(context).cycle,
+        );
+        if (find() == null) await store.load(); // saved while closed
+        if (!mounted) return;
+        _select(ShellTabs.insights);
+        await WidgetsBinding.instance.endOfFrame; // the tab may be new
+        final nav = _navigatorKeys[ShellTabs.insights].currentState;
+        if (!mounted || nav == null || !nav.mounted) return;
+        final recap = find();
+        // Payments deleted since: the ones there are.
+        unawaited(
+          recap != null
+              ? openRecap(nav.context, recap)
+              : nav.push(
+                  CupertinoPageRoute<void>(
+                    builder: (_) => const RecapsScreen(),
+                  ),
+                ),
+        );
       case AddSmallPayments():
         unawaited(
           store.needsReviewCount > 0

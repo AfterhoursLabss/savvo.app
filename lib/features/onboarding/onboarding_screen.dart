@@ -312,8 +312,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       hero: _IconHero(CupertinoIcons.moon_fill),
       title: 'A quiet note, now and then',
       body:
-          'Savvo can confirm what it saved, and ask once in the evening about '
-          'small payments.',
+          'Savvo can confirm what it saved, ask once in the evening about small '
+          'payments, and say when a new recap is ready.',
       points: [
         (
           CupertinoIcons.checkmark_circle_fill,
@@ -325,7 +325,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         (
           CupertinoIcons.slider_horizontal_3,
-          'Change the time or turn either off in Settings',
+          'Change the time or turn any of them off in Settings',
         ),
       ],
     ),

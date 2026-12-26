@@ -6,8 +6,10 @@ import 'package:savvo/data/models/transaction.dart';
 import 'package:savvo/features/activity/activity_screen.dart';
 import 'package:savvo/features/activity/transaction_detail_screen.dart';
 import 'package:savvo/features/quick_add/quick_add_sheet.dart';
+import 'package:savvo/features/recap/recaps_screen.dart';
 import 'package:savvo/features/reminders/reminder_taps.dart';
 import 'package:savvo/features/review/review_sheet.dart';
+import 'package:savvo/features/share/share_screen.dart';
 
 import '../helpers.dart';
 
@@ -69,6 +71,32 @@ void main() {
       expect(find.byType(ActivityScreen), findsOneWidget, reason: payload);
       expect(find.byType(TransactionDetailScreen), findsNothing);
     }
+  });
+
+  testWidgets('a recap opens it, with Insights behind', (tester) async {
+    final s = await pump(
+      tester,
+      transactions: [
+        for (var i = 0; i < 5; i++)
+          Transaction(
+            id: '$i',
+            amountPaise: 42000,
+            payee: 'Swiggy',
+            category: Category.food,
+            date: DateTime(2026, 11, 9 + i, 9),
+          ),
+      ],
+    );
+    ReminderTaps.deliver('recap:week:2026-11-09');
+    await tester.pumpAndSettle();
+    expect(find.byType(ShareScreen), findsOneWidget);
+    expect(find.text('Week 46'), findsWidgets);
+    expect(s.settings.seenRecaps, {'week-2026-11-9'});
+
+    // Its payments were deleted since: the recaps there are.
+    ReminderTaps.deliver('recap:week:2026-10-05');
+    await tester.pumpAndSettle();
+    expect(find.byType(RecapsScreen), findsOneWidget);
   });
 
   testWidgets('the evening reminder opens Quick add', (tester) async {

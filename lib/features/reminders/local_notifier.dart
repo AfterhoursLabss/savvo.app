@@ -1,3 +1,4 @@
+import 'recap_reminder.dart';
 import 'saved_confirmation.dart';
 
 /// Shows and schedules Savvo's own notifications. The app uses the Android
@@ -29,6 +30,10 @@ abstract interface class LocalNotifier {
   /// Replaces the scheduled evening reminders with ones at [times] (none
   /// when empty), opening [payload] when tapped.
   Future<void> scheduleEvenings(List<DateTime> times, String payload);
+
+  /// Replaces the scheduled recap notifications with [notices], at most one
+  /// for each period.
+  Future<void> scheduleRecaps(List<RecapNotice> notices);
 }
 
 /// For phones where Savvo shows no notifications: does nothing.
@@ -59,6 +64,9 @@ class NoNotifier implements LocalNotifier {
 
   @override
   Future<void> scheduleEvenings(List<DateTime> times, String payload) async {}
+
+  @override
+  Future<void> scheduleRecaps(List<RecapNotice> notices) async {}
 }
 
 /// Runs the "payments saved" notification later, even if Savvo is closed.

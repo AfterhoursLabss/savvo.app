@@ -40,6 +40,13 @@ class RecapCard extends ShareCard {
     ReportPeriod.year => 0,
   };
 
+  /// What it is, for a sentence: "a train ticket".
+  String get look => switch (recap.period) {
+    ReportPeriod.week => WeeklyDesigns.looks[design],
+    ReportPeriod.month => 'a postcard from ${recap.title}',
+    ReportPeriod.year => 'a film poster',
+  };
+
   /// Its colours.
   CardPalette get palette =>
       CardPalette.all[switch (recap.period) {

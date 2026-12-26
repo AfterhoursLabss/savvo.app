@@ -59,8 +59,19 @@ class SettingsStore extends ChangeNotifier {
   SettingsStore(this._prefs);
 
   /// Loads preferences from the device.
-  static Future<SettingsStore> load() async =>
-      SettingsStore(await SharedPreferences.getInstance());
+  static Future<SettingsStore> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    // Recap notifications came after the other two: someone who had turned
+    // both of those off doesn't want a third. Settled once, so that turning
+    // the others on or off later doesn't move this one.
+    if (!prefs.containsKey(_recapNotesKey)) {
+      final wantsAny =
+          (prefs.getBool(_confirmSavedKey) ?? true) ||
+          (prefs.getBool(_eveningKey) ?? true);
+      await prefs.setBool(_recapNotesKey, wantsAny);
+    }
+    return SettingsStore(prefs);
+  }
 
   final SharedPreferences _prefs;
 
@@ -91,6 +102,7 @@ class SettingsStore extends ChangeNotifier {
   static const _deletedSmsKey = 'deleted_sms';
   static const _confirmSavedKey = 'confirm_saved_payments';
   static const _eveningKey = 'evening_reminder';
+  static const _recapNotesKey = 'recap_notes';
   static const _eveningTimeKey = 'evening_reminder_minutes';
   static const _reviewedAllKey = 'reviewed_all_ms';
   static const _toConfirmKey = 'payments_to_confirm';
@@ -386,6 +398,17 @@ class SettingsStore extends ChangeNotifier {
   /// Saves the "Evening reminder" choice.
   Future<void> setEveningReminder({required bool on}) async {
     await _prefs.setBool(_eveningKey, on);
+    notifyListeners();
+  }
+
+  /// Whether a notification says when a new recap is ready. On by default,
+  /// except for someone who had already turned the other two off (see
+  /// [load]).
+  bool get recapNotes => _prefs.getBool(_recapNotesKey) ?? true;
+
+  /// Saves the "New recaps" choice.
+  Future<void> setRecapNotes({required bool on}) async {
+    await _prefs.setBool(_recapNotesKey, on);
     notifyListeners();
   }
 

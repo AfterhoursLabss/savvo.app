@@ -2,8 +2,10 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/theme/theme.dart';
+import '../insights/report_period.dart';
 import 'evening_reminder.dart';
 import 'local_notifier.dart';
+import 'recap_reminder.dart';
 import 'saved_confirmation.dart';
 
 /// Android notifications through `flutter_local_notifications`.
@@ -27,6 +29,9 @@ class AndroidNotifier implements LocalNotifier {
 
   /// First of [eveningsAhead] ids, one per scheduled evening.
   static const _firstEveningId = 100;
+
+  /// First of three ids, one for each [ReportPeriod].
+  static const _firstRecapId = 200;
 
   // Channel ids are stored by Android with the user's choices: never change
   // one. Names and descriptions can change.
@@ -54,6 +59,17 @@ class AndroidNotifier implements LocalNotifier {
       'Daily reminder',
       channelDescription: 'One evening question about small payments.',
       groupKey: 'daily_reminder',
+      icon: _icon,
+      color: SavvoColors.deepMint,
+    ),
+  );
+
+  static const _recaps = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'recaps',
+      'Recaps',
+      channelDescription: 'When a new week, month or year is there to see.',
+      groupKey: 'recaps',
       icon: _icon,
       color: SavvoColors.deepMint,
     ),
@@ -116,6 +132,27 @@ class AndroidNotifier implements LocalNotifier {
         notificationDetails: _evening,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: payload,
+      );
+    }
+  }
+
+  @override
+  Future<void> scheduleRecaps(List<RecapNotice> notices) async {
+    for (final period in ReportPeriod.values) {
+      final id = _firstRecapId + period.index;
+      final notice = notices.where((n) => n.period == period).firstOrNull;
+      if (notice == null) {
+        await _plugin.cancel(id: id);
+        continue;
+      }
+      await _plugin.zonedSchedule(
+        id: id,
+        title: notice.title,
+        body: notice.body,
+        scheduledDate: tz.TZDateTime.from(notice.at, tz.UTC),
+        notificationDetails: _recaps,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: notice.payload,
       );
     }
   }

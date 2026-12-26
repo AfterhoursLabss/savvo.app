@@ -10,27 +10,24 @@ import 'reminders.dart';
 import '../../widgets/ruled_section.dart';
 
 /// Settings section for Savvo's own notifications: the "saved" confirmation,
-/// and the evening reminder with its time.
+/// the evening reminder with its time, and new recaps.
 ///
-/// A switch shows as on only when notifications really arrive, so both are
+/// A switch shows as on only when notifications really arrive, so all are
 /// off while Android blocks them. Turning one on is what asks for permission.
 class ReminderSettingsSection extends StatelessWidget {
   /// Creates the section.
   const ReminderSettingsSection({super.key});
 
   Future<void> _set(
-    BuildContext context, {
+    BuildContext context,
+    ReminderKind kind, {
     required bool on,
-    required bool evenings,
   }) async {
     HapticFeedback.selectionClick();
     final reminders = ReminderScope.read(context);
-    final done = evenings
-        ? await reminders.setEveningReminder(on: on)
-        : await reminders.setConfirmSaved(on: on);
-    if (done || !context.mounted) return;
+    if (await reminders.turn(kind, on: on) || !context.mounted) return;
     if (await explainBlockedNotifications(context)) {
-      await reminders.openSettingsFor(evenings: evenings);
+      await reminders.openSettingsFor(kind);
     }
   }
 
@@ -79,7 +76,7 @@ class ReminderSettingsSection extends StatelessWidget {
           trailing: CupertinoSwitch(
             value: reminders.confirmsSaved,
             activeTrackColor: track,
-            onChanged: (on) => _set(context, on: on, evenings: false),
+            onChanged: (on) => _set(context, ReminderKind.saved, on: on),
           ),
         ),
         CupertinoListTile(
@@ -88,7 +85,7 @@ class ReminderSettingsSection extends StatelessWidget {
           trailing: CupertinoSwitch(
             value: reminders.remindsEvenings,
             activeTrackColor: track,
-            onChanged: (on) => _set(context, on: on, evenings: true),
+            onChanged: (on) => _set(context, ReminderKind.evening, on: on),
           ),
         ),
         if (reminders.remindsEvenings)
@@ -101,6 +98,15 @@ class ReminderSettingsSection extends StatelessWidget {
             trailing: const CupertinoListTileChevron(),
             onTap: () => _pickTime(context),
           ),
+        CupertinoListTile(
+          leading: const Icon(CupertinoIcons.rectangle_stack),
+          title: const Text('New recaps'),
+          trailing: CupertinoSwitch(
+            value: reminders.mentionsRecaps,
+            activeTrackColor: track,
+            onChanged: (on) => _set(context, ReminderKind.recaps, on: on),
+          ),
+        ),
       ],
     );
   }
@@ -128,7 +134,7 @@ class ReminderAccessSection extends StatelessWidget {
     if (!reminders.isSupported) return const SizedBox.shrink();
     return RuledSection(
       footer: const SectionNote(
-        'A quiet note when payments are saved, and an evening reminder.',
+        'When payments are saved, an evening reminder, and new recaps.',
       ),
       children: [
         CupertinoListTile(
