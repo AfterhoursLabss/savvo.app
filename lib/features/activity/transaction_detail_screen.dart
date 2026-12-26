@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../core/format/currency.dart';
 import '../../core/format/date.dart';
 import '../../core/theme/theme.dart';
 import '../../data/app_scope.dart';
 import '../../data/models/transaction.dart';
+import '../../widgets/animated_rupees.dart';
 import '../../widgets/category_picker.dart';
 import '../categories/apply_category.dart';
 import '../../widgets/category_tile.dart';
@@ -13,6 +13,7 @@ import '../../widgets/transaction_row.dart' show categoryHeroTag;
 import 'activity_screen.dart' show deleteWithUndo;
 import '../../widgets/savvo_button.dart';
 import '../../widgets/section_note.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Opens the detail screen for the transaction with [id] on the current
 /// tab's navigation stack.
@@ -55,6 +56,7 @@ class TransactionDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.only(top: SavvoSpacing.sm),
           child: CupertinoTextField(
             controller: controller,
+            decoration: savvoFieldDecoration,
             autofocus: true,
             placeholder: 'Add a note',
           ),
@@ -95,10 +97,8 @@ class TransactionDetailScreen extends StatelessWidget {
       );
     }
 
-    final amount = formatRupees(t.amountPaise, showPaise: true);
-
     return CupertinoPageScaffold(
-      backgroundColor: SavvoColors.groupedBackground,
+      backgroundColor: SavvoColors.background,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Payment'),
         previousPageTitle: 'Back',
@@ -115,20 +115,18 @@ class TransactionDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: SavvoSpacing.sm),
             Center(
-              child: Text(
-                t.isDebit ? amount : '+$amount',
-                style: SavvoText.amountHero
-                    .copyWith(
-                      color: t.excluded
-                          ? SavvoColors.inkSecondary
-                          : t.isDebit
-                          ? null
-                          : SavvoColors.deepMint,
-                      decoration: t.excluded
-                          ? TextDecoration.lineThrough
-                          : null,
-                    )
-                    .resolve(context),
+              child: RupeeFigure(
+                paise: t.amountPaise,
+                exact: true,
+                sign: t.isDebit ? '' : '+',
+                style: SavvoText.amountHero.copyWith(
+                  color: t.excluded
+                      ? SavvoColors.inkSecondary
+                      : t.isDebit
+                      ? null
+                      : SavvoColors.deepMint,
+                  decoration: t.excluded ? TextDecoration.lineThrough : null,
+                ),
               ),
             ),
             Row(
@@ -166,7 +164,7 @@ class TransactionDetailScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            CupertinoListSection.insetGrouped(
+            RuledSection(
               children: [
                 CupertinoListTile(
                   title: const Text('Category'),
@@ -193,7 +191,7 @@ class TransactionDetailScreen extends StatelessWidget {
               ],
             ),
             if (t.rawSms != null)
-              CupertinoListSection.insetGrouped(
+              RuledSection(
                 header: const Text('Original SMS'),
                 footer: const SectionNote('Stays on this phone.'),
                 children: [
@@ -207,7 +205,7 @@ class TransactionDetailScreen extends StatelessWidget {
                 ],
               ),
             if (t.rawNotification != null)
-              CupertinoListSection.insetGrouped(
+              RuledSection(
                 header: Text('${t.app ?? 'Payment app'} notification'),
                 footer: const SectionNote('Stays on this phone.'),
                 children: [
@@ -220,7 +218,7 @@ class TransactionDetailScreen extends StatelessWidget {
                   ),
                 ],
               ),
-            CupertinoListSection.insetGrouped(
+            RuledSection(
               children: [
                 CupertinoListTile(
                   title: Text(

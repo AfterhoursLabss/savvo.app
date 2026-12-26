@@ -111,14 +111,17 @@ class _ModeCardState extends State<_ModeCard> {
                   const SizedBox(width: SavvoSpacing.xxs),
                   AnimatedDefaultTextStyle(
                     duration: const Duration(milliseconds: 200),
-                    style: SavvoText.caption
-                        .copyWith(
-                          fontWeight: widget.selected
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                          color: widget.selected ? accent : null,
-                        )
-                        .resolve(context),
+                    // Replaces the inherited style, so the app font is merged back in.
+                    style: DefaultTextStyle.of(context).style.merge(
+                      SavvoText.caption
+                          .copyWith(
+                            fontWeight: widget.selected
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            color: widget.selected ? accent : null,
+                          )
+                          .resolve(context),
+                    ),
                     child: Text(widget.mode.label),
                   ),
                 ],
@@ -169,76 +172,73 @@ class _MiniScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = dark ? const Color(0xFF000000) : const Color(0xFFF2F2F7);
-    final card = dark ? const Color(0xFF1C1C1E) : const Color(0xFFFFFFFF);
-    final line = dark ? const Color(0xFF48484A) : const Color(0xFFD1D1D6);
-    Widget bar(double w) => Container(
-      width: w,
-      height: 4,
-      decoration: BoxDecoration(
-        color: line,
-        borderRadius: BorderRadius.circular(2),
-      ),
-    );
+    Color of(CupertinoDynamicColor c) => dark ? c.darkColor : c.color;
+    final line = of(SavvoColors.rule);
+    Widget bar(double w, Color color) =>
+        Container(width: w, height: 4, color: color);
 
     return ColoredBox(
-      color: bg,
+      color: of(SavvoColors.background),
       child: OverflowBox(
         alignment: clipLeft ? Alignment.centerRight : Alignment.centerLeft,
         maxWidth: clipLeft || clipRight ? double.infinity : null,
         child: SizedBox(
           width: clipLeft || clipRight ? 96 : null,
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                bar(28),
-                const SizedBox(height: 6),
-                Container(
-                  height: 26,
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  decoration: BoxDecoration(
-                    color: card,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 3,
+                child: ColoredBox(
+                  color: of(SavvoColors.sky),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 9, 8, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        bar(30, of(SavvoColors.onSky)),
+                        const Spacer(),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            bar(20),
-                            const SizedBox(height: 3),
-                            bar(32),
+                            for (final (i, h) in _days.indexed)
+                              Expanded(
+                                child: Container(
+                                  height: h,
+                                  margin: const EdgeInsets.only(right: 1),
+                                  color: of(
+                                    i == _today
+                                        ? SavvoColors.buildingLit
+                                        : SavvoColors.building,
+                                  ),
+                                ),
+                              ),
                           ],
                         ),
-                      ),
-                      Container(
-                        width: 14,
-                        height: 14,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: SavvoColors.mint, width: 3),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-                const Spacer(),
-                Container(
-                  height: 12,
-                  decoration: BoxDecoration(
-                    color: card,
-                    borderRadius: BorderRadius.circular(6),
+              ),
+              Expanded(
+                flex: 2,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [bar(44, line), bar(double.infinity, line)],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+
+  /// Building heights, and which one is lit.
+  static const _days = <double>[10, 18, 8, 24, 14, 28, 16, 21, 12];
+  static const _today = 5;
 }

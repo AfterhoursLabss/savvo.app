@@ -8,7 +8,8 @@ import '../../data/settings_store.dart';
 import '../../data/models/category.dart';
 import '../../data/transaction_store.dart';
 import '../../widgets/animated_rupees.dart';
-import '../../widgets/category_tile.dart';
+import '../../widgets/category_glyph.dart';
+import '../../widgets/ruled_section.dart';
 import '../../widgets/pressable.dart';
 import '../../widgets/sliver_bottom_inset.dart';
 import '../../widgets/transaction_row.dart';
@@ -82,6 +83,8 @@ class _InsightsScreenState extends State<InsightsScreen> {
             sliver: SliverList.list(
               children: [
                 CupertinoSlidingSegmentedControl<ReportPeriod>(
+                  backgroundColor: SavvoColors.card,
+                  thumbColor: SavvoColors.thumb,
                   groupValue: _period,
                   onValueChanged: (p) {
                     if (p == null) return;
@@ -176,10 +179,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
                               : 'Spent in $title',
                           style: SavvoText.secondary.resolve(context),
                         ),
-                        AnimatedRupees(
-                          paise: total,
-                          style: SavvoText.amountHero.resolve(context),
-                        ),
+                        RupeeFigure(paise: total, style: SavvoText.amountHero),
                         _Comparison(
                           current: total,
                           previous: previous,
@@ -372,131 +372,122 @@ class _CategoryBars extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final max = totals.first.amountPaise;
-    final card = CupertinoDynamicColor.resolve(SavvoColors.card, context);
     final track = CupertinoDynamicColor.resolve(SavvoColors.track, context);
     final brightness = CupertinoTheme.brightnessOf(context);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.xs),
-      decoration: BoxDecoration(
-        color: card,
-        borderRadius: BorderRadius.circular(SavvoRadius.card),
-      ),
-      child: Column(
-        children: [
-          for (final (i, t) in totals.indexed) ...[
-            Pressable(
-              pressedScale: 0.98,
-              onTap: () => onToggle(t.category),
-              child: Semantics(
-                button: true,
-                label:
-                    '${t.category.label}: ${formatRupees(t.amountPaise)}, '
-                    '${(t.amountPaise * 100 / total).round()} percent',
-                excludeSemantics: true,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: SavvoSpacing.md,
-                    vertical: SavvoSpacing.sm,
-                  ),
-                  child: Row(
-                    children: [
-                      CategoryTile(category: t.category, size: 32),
-                      const SizedBox(width: SavvoSpacing.sm),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
+    return Column(
+      children: [
+        for (final (i, t) in totals.indexed) ...[
+          const Rule(),
+          Pressable(
+            pressedScale: 0.98,
+            onTap: () => onToggle(t.category),
+            child: Semantics(
+              button: true,
+              label:
+                  '${t.category.label}: ${formatRupees(t.amountPaise)}, '
+                  '${(t.amountPaise * 100 / total).round()} percent',
+              excludeSemantics: true,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: SavvoSpacing.sm),
+                child: Row(
+                  children: [
+                    CategoryGlyph(category: t.category),
+                    const SizedBox(width: SavvoSpacing.sm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  t.category.label,
+                                  style: SavvoText.body.resolve(context),
+                                ),
+                              ),
+                              Text(
+                                formatRupees(t.amountPaise),
+                                style: SavvoText.bodyStrong.resolve(context),
+                              ),
+                              AnimatedRotation(
+                                turns: expanded == t.category ? 0.25 : 0,
+                                duration: const Duration(milliseconds: 220),
+                                child: Icon(
+                                  CupertinoIcons.chevron_right,
+                                  size: 14,
+                                  color: CupertinoDynamicColor.resolve(
+                                    SavvoColors.inkSecondary,
+                                    context,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: SavvoSpacing.xxs),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              SavvoRadius.pill,
+                            ),
+                            child: Stack(
                               children: [
-                                Expanded(
-                                  child: Text(
-                                    t.category.label,
-                                    style: SavvoText.body.resolve(context),
+                                Container(height: 6, color: track),
+                                TweenAnimationBuilder<double>(
+                                  tween: Tween(
+                                    begin: 0,
+                                    end: t.amountPaise / max,
                                   ),
-                                ),
-                                Text(
-                                  formatRupees(t.amountPaise),
-                                  style: SavvoText.bodyStrong.resolve(context),
-                                ),
-                                AnimatedRotation(
-                                  turns: expanded == t.category ? 0.25 : 0,
-                                  duration: const Duration(milliseconds: 220),
-                                  child: Icon(
-                                    CupertinoIcons.chevron_right,
-                                    size: 14,
-                                    color: CupertinoDynamicColor.resolve(
-                                      SavvoColors.inkSecondary,
-                                      context,
-                                    ),
+                                  duration: Duration(
+                                    milliseconds: 600 + i * 80,
                                   ),
+                                  curve: Curves.easeOutCubic,
+                                  builder: (context, f, _) =>
+                                      FractionallySizedBox(
+                                        widthFactor: f,
+                                        child: Container(
+                                          height: 6,
+                                          color: SavvoColors.strong(
+                                            t.category.tileColor,
+                                            brightness,
+                                          ),
+                                        ),
+                                      ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: SavvoSpacing.xxs),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(
-                                SavvoRadius.pill,
-                              ),
-                              child: Stack(
-                                children: [
-                                  Container(height: 6, color: track),
-                                  TweenAnimationBuilder<double>(
-                                    tween: Tween(
-                                      begin: 0,
-                                      end: t.amountPaise / max,
-                                    ),
-                                    duration: Duration(
-                                      milliseconds: 600 + i * 80,
-                                    ),
-                                    curve: Curves.easeOutCubic,
-                                    builder: (context, f, _) =>
-                                        FractionallySizedBox(
-                                          widthFactor: f,
-                                          child: Container(
-                                            height: 6,
-                                            color: SavvoColors.strong(
-                                              t.category.tileColor,
-                                              brightness,
-                                            ),
-                                          ),
-                                        ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 280),
-              curve: Curves.easeOutCubic,
-              child: expanded != t.category
-                  ? const SizedBox(width: double.infinity)
-                  : Column(
-                      children: [
-                        for (final tx in store.transactions.where(
-                          (x) =>
-                              x.isDebit &&
-                              x.category == t.category &&
-                              !x.date.isBefore(from) &&
-                              x.date.isBefore(to),
-                        ))
-                          TransactionRow(
-                            transaction: tx,
-                            onTap: () => openTransactionDetail(context, tx.id),
-                          ),
-                      ],
-                    ),
-            ),
-          ],
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 280),
+            curve: Curves.easeOutCubic,
+            child: expanded != t.category
+                ? const SizedBox(width: double.infinity)
+                : Column(
+                    children: [
+                      for (final tx in store.transactions.where(
+                        (x) =>
+                            x.isDebit &&
+                            x.category == t.category &&
+                            !x.date.isBefore(from) &&
+                            x.date.isBefore(to),
+                      ))
+                        TransactionRow(
+                          transaction: tx,
+                          onTap: () => openTransactionDetail(context, tx.id),
+                        ),
+                    ],
+                  ),
+          ),
         ],
-      ),
+        const Rule(),
+      ],
     );
   }
 }

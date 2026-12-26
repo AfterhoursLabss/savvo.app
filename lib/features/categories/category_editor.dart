@@ -171,6 +171,7 @@ class _CategoryEditorState extends State<CategoryEditor> {
               const SizedBox(height: SavvoSpacing.md),
               CupertinoTextField(
                 controller: _name,
+                decoration: savvoFieldDecoration,
                 autofocus: widget.existing == null,
                 placeholder: 'Name, e.g. Pets',
                 maxLength: 24,
@@ -180,6 +181,7 @@ class _CategoryEditorState extends State<CategoryEditor> {
               const SizedBox(height: SavvoSpacing.sm),
               CupertinoTextField(
                 controller: _description,
+                decoration: savvoFieldDecoration,
                 placeholder:
                     'What goes here? Shops, apps, words: e.g. Supertails, vet, '
                     'dog food, grooming',

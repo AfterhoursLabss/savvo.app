@@ -12,6 +12,7 @@ import '../../widgets/toast.dart';
 import 'export_report.dart';
 import 'export_service.dart';
 import '../../widgets/savvo_button.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Opens the export screen on the current tab's stack.
 void openExportScreen(BuildContext context) {
@@ -101,7 +102,7 @@ class _ExportScreenState extends State<ExportScreen> {
     final report = reportFor(_range);
 
     return CupertinoPageScaffold(
-      backgroundColor: SavvoColors.groupedBackground,
+      backgroundColor: SavvoColors.background,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Export'),
         previousPageTitle: 'Settings',
@@ -113,7 +114,7 @@ class _ExportScreenState extends State<ExportScreen> {
               child: ListView(
                 padding: const EdgeInsets.only(bottom: SavvoSpacing.md),
                 children: [
-                  CupertinoListSection.insetGrouped(
+                  RuledSection(
                     header: const Text('Period'),
                     children: [
                       for (final r in ExportRange.values)
@@ -140,9 +141,8 @@ class _ExportScreenState extends State<ExportScreen> {
                       ),
                     ],
                   ),
-                  CupertinoListSection.insetGrouped(
+                  RuledSection(
                     header: const Text('Format'),
-                    hasLeading: false,
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(SavvoSpacing.md),
@@ -371,10 +371,9 @@ class _Preview extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Total spent', style: SavvoText.caption.resolve(context)),
-          AnimatedRupees(
+          RupeeFigure(
             paise: report.spentPaise,
-            duration: const Duration(milliseconds: 450),
-            style: SavvoText.amountHero.copyWith(fontSize: 34).resolve(context),
+            style: SavvoText.amountHero.copyWith(fontSize: 34),
           ),
           const SizedBox(height: SavvoSpacing.xs),
           AnimatedSwitcher(

@@ -6,6 +6,7 @@ import '../../widgets/section_note.dart';
 import '../permissions/tracking_access.dart';
 import 'notification_sync.dart';
 import 'payment_apps.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Reading payment app notifications (Android only), on the Permissions
 /// page: shows whether Notification access is on and opens the system screen
@@ -54,7 +55,7 @@ class NotificationSettingsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final sync = NotificationScope.of(context);
     if (!sync.isSupported) return const SizedBox.shrink();
-    return CupertinoListSection.insetGrouped(
+    return RuledSection(
       footer: SectionNote(TrackingAccess.alerts.benefit),
       children: [
         CupertinoListTile(

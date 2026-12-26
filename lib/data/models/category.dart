@@ -103,7 +103,7 @@ class Category {
     id: 'travel',
     label: 'Travel',
     iconKey: 'car',
-    tileColor: SavvoColors.sky,
+    tileColor: SavvoColors.skyTile,
     description: 'Cabs, autos, metro, trains, flights, tolls, parking',
   );
 
@@ -112,7 +112,7 @@ class Category {
     id: 'fuel',
     label: 'Fuel',
     iconKey: 'drop',
-    tileColor: SavvoColors.sky,
+    tileColor: SavvoColors.skyTile,
     description: 'Petrol, diesel, CNG',
   );
 

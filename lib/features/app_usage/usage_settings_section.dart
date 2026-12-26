@@ -5,6 +5,7 @@ import '../../core/theme/theme.dart';
 import '../../widgets/section_note.dart';
 import '../permissions/tracking_access.dart';
 import 'usage_watch.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Asking about money sent with payment apps (Android only), on the
 /// Permissions page: shows whether Usage access is on and opens the system
@@ -54,7 +55,7 @@ class UsageSettingsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final watch = UsageScope.of(context);
     if (!watch.isSupported) return const SizedBox.shrink();
-    return CupertinoListSection.insetGrouped(
+    return RuledSection(
       footer: SectionNote(TrackingAccess.usage.benefit),
       children: [
         CupertinoListTile(

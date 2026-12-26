@@ -18,7 +18,7 @@ class ConfettiPainter extends CustomPainter {
     SavvoColors.peach,
     SavvoColors.lavender,
     SavvoColors.butter,
-    SavvoColors.sky,
+    SavvoColors.skyTile,
     SavvoColors.rose,
   ];
 

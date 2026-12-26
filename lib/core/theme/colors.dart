@@ -10,7 +10,7 @@ import 'package:flutter/cupertino.dart';
 abstract final class SavvoColors {
   // ---- Brand ---------------------------------------------------------------
 
-  /// Mint: brand fill for the icon, highlights and the budget ring. Too faint
+  /// Mint: brand fill for the icon, highlights and Home's sky. Too faint
   /// for text on white; use [deepMint] for text.
   static const mint = Color(0xFFA8E6CF);
 
@@ -50,7 +50,7 @@ abstract final class SavvoColors {
   /// Secondary text: labels, dates, captions.
   static const inkSecondary = CupertinoDynamicColor.withBrightness(
     color: Color(0xFF6C6C70),
-    darkColor: Color(0xFFAEAEB2),
+    darkColor: Color(0xFF9DAFA6),
   );
 
   // ---- Category tiles (pastel backgrounds behind category icons) -----------
@@ -62,7 +62,7 @@ abstract final class SavvoColors {
   static const lavender = Color(0xFFCDB4F6);
 
   /// Travel tile.
-  static const sky = Color(0xFFBFE3FF);
+  static const skyTile = Color(0xFFBFE3FF);
 
   /// Bills tile.
   static const butter = Color(0xFFFFF1B8);
@@ -93,7 +93,7 @@ abstract final class SavvoColors {
     mint,
     peach,
     lavender,
-    sky,
+    skyTile,
     butter,
     sand,
     sage,
@@ -126,24 +126,80 @@ abstract final class SavvoColors {
 
   // ---- Surfaces ------------------------------------------------------------
 
-  /// Background for list screens.
-  static const groupedBackground = CupertinoColors.systemGroupedBackground;
+  /// Background of every screen and sheet: white, or a green near black.
+  static const background = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFFFFFFF),
+    darkColor: Color(0xFF0B1A14),
+  );
 
-  /// Background for detail screens.
-  static const background = CupertinoColors.systemBackground;
+  /// Quiet fill on [background], for chips and the few things that need a
+  /// shape of their own. Lists use `RuledSection`, not cards.
+  static const card = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFF0F4F2),
+    darkColor: Color(0xFF16291F),
+  );
 
-  /// Card surface on a grouped background.
-  static const card = CupertinoColors.secondarySystemGroupedBackground;
+  /// Thin line between rows.
+  static const rule = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFE3E6E4),
+    darkColor: Color(0xFF1D3128),
+  );
 
-  /// Home's top cards: the card colour, slightly see-through so the
-  /// illustrated backdrop tints them.
-  static const glassCard = CupertinoDynamicColor.withBrightness(
-    color: Color(0xD9FFFFFF),
-    darkColor: Color(0xE01C1C1E),
+  // ---- Home's skyline ------------------------------------------------------
+
+  /// The sky behind the month's total: flat mint, or forest at night.
+  static const sky = CupertinoDynamicColor.withBrightness(
+    color: mint,
+    darkColor: Color(0xFF0F3D2E),
+  );
+
+  /// Text on the [sky], and the building being looked at in light mode.
+  static const onSky = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFF0B3527),
+    darkColor: Color(0xFFE6F8F0),
+  );
+
+  /// Quieter text on the [sky].
+  static const onSkySecondary = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFF2B6551),
+    darkColor: Color(0xFF94CDB7),
+  );
+
+  /// Buildings: every day but the one being looked at.
+  static const building = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFF7FCBAE),
+    darkColor: Color(0xFF1F614A),
+  );
+
+  /// The building being looked at.
+  static const buildingLit = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFF0B3527),
+    darkColor: mint,
+  );
+
+  /// Windows with the light on, in the building being looked at.
+  static const windowLit = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFFFE9A0),
+    darkColor: Color(0xFF0F3D2E),
+  );
+
+  /// The sun by day, the moon at night.
+  static const sunMoon = CupertinoDynamicColor.withBrightness(
+    color: butter,
+    darkColor: Color(0xFFFFE9A0),
   );
 
   /// Track behind progress rings and bars.
-  static const track = CupertinoColors.systemFill;
+  static const track = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFDFE7E3),
+    darkColor: Color(0xFF26392F),
+  );
+
+  /// The raised, selected part of a segmented control (on [card]).
+  static const thumb = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFFFFFFF),
+    darkColor: Color(0xFF2F473B),
+  );
 
   /// No fill (text-only pills and buttons).
   static const clear = Color(0x00000000);
@@ -153,4 +209,11 @@ abstract final class SavvoColors {
 
   /// Text and icons on [celebration].
   static const onCelebration = Color(0xFFFFFFFF);
+
+  /// Home's top cards: the card colour, slightly see-through so the
+  /// illustrated backdrop tints them.
+  static const glassCard = CupertinoDynamicColor.withBrightness(
+    color: Color(0xD9FFFFFF),
+    darkColor: Color(0xE01C1C1E),
+  );
 }

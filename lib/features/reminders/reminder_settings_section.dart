@@ -7,6 +7,7 @@ import '../../data/settings_store.dart';
 import '../../widgets/section_note.dart';
 import '../sms/sms_sync.dart';
 import 'reminders.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Settings section for Savvo's own notifications: the "saved" confirmation,
 /// and the evening reminder with its time.
@@ -66,7 +67,7 @@ class ReminderSettingsSection extends StatelessWidget {
     if (!reminders.isSupported) return const SizedBox.shrink();
     final settings = SettingsScope.of(context);
     final track = CupertinoDynamicColor.resolve(SavvoColors.deepMint, context);
-    return CupertinoListSection.insetGrouped(
+    return RuledSection(
       header: const Text('Notifications'),
       children: [
         CupertinoListTile(
@@ -125,7 +126,7 @@ class ReminderAccessSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final reminders = ReminderScope.of(context);
     if (!reminders.isSupported) return const SizedBox.shrink();
-    return CupertinoListSection.insetGrouped(
+    return RuledSection(
       footer: const SectionNote(
         'A quiet note when payments are saved, and an evening reminder.',
       ),

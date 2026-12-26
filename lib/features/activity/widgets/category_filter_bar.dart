@@ -103,12 +103,15 @@ class _Pill extends StatelessWidget {
                   ],
                   AnimatedDefaultTextStyle(
                     duration: const Duration(milliseconds: 220),
-                    style: SavvoText.secondary
-                        .copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: selected ? onAccent : SavvoColors.ink,
-                        )
-                        .resolve(context),
+                    // Replaces the inherited style, so the app font is merged back in.
+                    style: DefaultTextStyle.of(context).style.merge(
+                      SavvoText.secondary
+                          .copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: selected ? onAccent : SavvoColors.ink,
+                          )
+                          .resolve(context),
+                    ),
                     child: Text(label),
                   ),
                 ],

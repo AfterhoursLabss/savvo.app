@@ -83,7 +83,7 @@ const unlockCatalog = [
         'follow your money.',
     xp: 200,
     icon: CupertinoIcons.calendar,
-    tint: SavvoColors.sky,
+    tint: SavvoColors.skyTile,
   ),
   UnlockInfo(
     unlock: Unlock.insightsHistory,

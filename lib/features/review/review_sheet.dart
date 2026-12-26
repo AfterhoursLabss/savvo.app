@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/format/currency.dart';
 import '../../core/format/date.dart';
 import '../../core/theme/theme.dart';
 import '../../data/app_scope.dart';
 import '../../data/models/category.dart';
 import '../../data/models/transaction.dart';
+import '../../widgets/animated_rupees.dart';
 import '../../widgets/category_tile.dart';
 import '../categories/apply_category.dart';
 import '../../widgets/savvo_mark.dart';
@@ -35,7 +35,7 @@ class ReviewSheet extends StatelessWidget {
     final store = AppScope.of(context);
     final queue = store.needsReview;
     final background = CupertinoDynamicColor.resolve(
-      SavvoColors.groupedBackground,
+      SavvoColors.background,
       context,
     );
 
@@ -152,11 +152,10 @@ class _ReviewCard extends StatelessWidget {
             children: [
               CategoryTile(category: t.category, size: 48),
               const SizedBox(height: SavvoSpacing.xs),
-              Text(
-                formatRupees(t.amountPaise),
-                style: SavvoText.amountHero
-                    .copyWith(fontSize: 36)
-                    .resolve(context),
+              RupeeFigure(
+                paise: t.amountPaise,
+                exact: true,
+                style: SavvoText.amountHero.copyWith(fontSize: 36),
               ),
               Text(t.payee, style: SavvoText.body.resolve(context)),
               Text(

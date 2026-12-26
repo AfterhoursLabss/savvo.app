@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 
 import 'colors.dart';
+import 'spacing.dart';
 import 'text_styles.dart';
 
 export 'colors.dart';
@@ -41,8 +42,8 @@ CupertinoThemeData buildSavvoTheme({
     brightness: brightness,
     primaryColor: SavvoColors.deepMint,
     primaryContrastingColor: SavvoColors.onAccent,
-    scaffoldBackgroundColor: SavvoColors.groupedBackground,
-    barBackgroundColor: CupertinoColors.systemGroupedBackground,
+    scaffoldBackgroundColor: SavvoColors.background,
+    barBackgroundColor: SavvoColors.background,
     textTheme: fontFamily == null
         ? base.copyWith(navLargeTitleTextStyle: largeTitle)
         : CupertinoTextThemeData(
@@ -59,3 +60,10 @@ CupertinoThemeData buildSavvoTheme({
           ),
   );
 }
+
+/// Look of every text field: a quiet fill and no border. Fields resolve the
+/// colour for dark mode themselves.
+const savvoFieldDecoration = BoxDecoration(
+  color: SavvoColors.card,
+  borderRadius: BorderRadius.all(Radius.circular(SavvoRadius.sm)),
+);

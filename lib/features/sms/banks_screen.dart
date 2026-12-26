@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import '../../core/theme/theme.dart';
 import '../../data/app_scope.dart';
 import '../../widgets/section_note.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Opens the list of banks payments were logged from.
 void openBanksScreen(BuildContext context) {
@@ -20,7 +21,7 @@ class BanksScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final banks = AppScope.of(context).smsBanks;
     return CupertinoPageScaffold(
-      backgroundColor: SavvoColors.groupedBackground,
+      backgroundColor: SavvoColors.background,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Banks detected'),
         previousPageTitle: 'Settings',
@@ -40,7 +41,7 @@ class BanksScreen extends StatelessWidget {
               )
             : ListView(
                 children: [
-                  CupertinoListSection.insetGrouped(
+                  RuledSection(
                     footer: const SectionNote(
                       'Banks are recognised from their SMS sender ID.',
                     ),

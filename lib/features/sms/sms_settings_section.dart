@@ -10,6 +10,7 @@ import 'banks_screen.dart';
 import 'sms_importer.dart';
 import 'sms_sync.dart';
 import '../../widgets/dots_loader.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Turns bank SMS reading on or off, on the Permissions page. Hidden on
 /// iPhone (no SMS access there).
@@ -53,7 +54,7 @@ class SmsSettingsSection extends StatelessWidget {
     if (!sync.isSupported) return const SizedBox.shrink();
     showPendingSmsReport(context);
 
-    return CupertinoListSection.insetGrouped(
+    return RuledSection(
       footer: SectionNote(TrackingAccess.sms.benefit),
       children: [
         CupertinoListTile(

@@ -278,6 +278,8 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
                   ),
                 ),
                 CupertinoSlidingSegmentedControl<Direction>(
+                  backgroundColor: SavvoColors.card,
+                  thumbColor: SavvoColors.thumb,
                   groupValue: _direction,
                   onValueChanged: (d) {
                     if (d == null) return;
@@ -317,6 +319,7 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
                   : 'e.g. 30000 salary',
               style: SavvoText.title.resolve(context),
               padding: const EdgeInsets.all(SavvoSpacing.md),
+              decoration: savvoFieldDecoration,
               textInputAction: TextInputAction.done,
               onChanged: _onChanged,
               onSubmitted: (_) => _save(),

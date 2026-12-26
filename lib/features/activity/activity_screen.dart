@@ -20,6 +20,7 @@ import '../../widgets/transaction_row.dart';
 import 'transaction_detail_screen.dart';
 import 'widgets/category_filter_bar.dart';
 import 'widgets/month_bar.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Activity tab: every payment grouped by day, with search, month chips
 /// (any previous month, with its total) and category filter pills.
@@ -72,6 +73,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                 SavvoSpacing.xs,
               ),
               child: CupertinoSearchTextField(
+                backgroundColor: SavvoColors.card,
                 placeholder: 'Search payee or note',
                 onChanged: (value) => setState(() => _query = value),
               ),
@@ -94,6 +96,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
                 SavvoSpacing.xxs,
               ),
               child: CupertinoSlidingSegmentedControl<_Flow>(
+                backgroundColor: SavvoColors.card,
+                thumbColor: SavvoColors.thumb,
                 groupValue: switch (_direction) {
                   null => _Flow.all,
                   Direction.debit => _Flow.out,
@@ -178,7 +182,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
               ),
               child: FadeSlideIn(
                 index: i,
-                child: CupertinoListSection.insetGrouped(
+                child: RuledSection(
                   header: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -296,7 +300,7 @@ class _SwipeableRow extends StatelessWidget {
           ),
         ],
         builder: (context, animation) => ColoredBox(
-          color: CupertinoDynamicColor.resolve(SavvoColors.card, context),
+          color: CupertinoDynamicColor.resolve(SavvoColors.background, context),
           child: animation.value > CupertinoContextMenu.animationOpensAt
               ? SizedBox(width: 320, child: row)
               : row,

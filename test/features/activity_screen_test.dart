@@ -75,7 +75,7 @@ void main() {
     await tester.tap(find.text('Uber'));
     await tester.pumpAndSettle();
     expect(find.text('Payment'), findsOneWidget);
-    expect(find.text('₹189.00'), findsOneWidget);
+    expect(find.bySemanticsLabel('₹189'), findsOneWidget);
     expect(find.text('Travel'), findsOneWidget);
     expect(store.byId('b'), isNotNull);
   });
@@ -118,8 +118,9 @@ void main() {
       date: now,
     );
     await tester.pumpAndSettle();
-    // Two payments out, one in, plus one arrow each in the filter control.
-    expect(find.byIcon(CupertinoIcons.arrow_up_right), findsNWidgets(3));
+    // One arrow each in the filter control, and one on the payment in: money
+    // out is the plain amount.
+    expect(find.byIcon(CupertinoIcons.arrow_up_right), findsOneWidget);
     expect(find.byIcon(CupertinoIcons.arrow_down_left), findsNWidgets(2));
 
     await tester.tap(find.text('Swiggy'));

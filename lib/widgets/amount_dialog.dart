@@ -31,6 +31,7 @@ Future<int?> showAmountDialog(
             ],
             CupertinoTextField(
               controller: controller,
+              decoration: savvoFieldDecoration,
               autofocus: true,
               placeholder: '0',
               prefix: const Padding(

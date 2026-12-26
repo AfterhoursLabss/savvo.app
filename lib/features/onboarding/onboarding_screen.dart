@@ -457,6 +457,7 @@ class _AmountField extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CupertinoTextField(
     controller: controller,
+    decoration: savvoFieldDecoration,
     onChanged: onChanged,
     keyboardType: TextInputType.number,
     inputFormatters: [FilteringTextInputFormatter.digitsOnly],

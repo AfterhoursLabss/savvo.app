@@ -27,6 +27,7 @@ import '../unlocks/unlocks.dart';
 import 'money_editors.dart';
 import 'widgets/appearance_picker.dart';
 import 'widgets/font_picker.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Settings tab: appearance (System / Light / Dark), text style (Savvo or
 /// System), monthly income and budget, permissions (on their own page),
@@ -50,15 +51,15 @@ class SettingsScreen extends StatelessWidget {
           const CupertinoSliverNavigationBar(largeTitle: Text('Settings')),
           SliverList.list(
             children: [
-              CupertinoListSection.insetGrouped(
-                header: const Text('Appearance'),
-                children: const [AppearancePicker()],
+              const RuledSection(
+                header: Text('Appearance'),
+                children: [AppearancePicker()],
               ),
-              CupertinoListSection.insetGrouped(
-                header: const Text('Text style'),
-                children: const [FontPicker()],
+              const RuledSection(
+                header: Text('Text style'),
+                children: [FontPicker()],
               ),
-              CupertinoListSection.insetGrouped(
+              RuledSection(
                 header: const Text('Money'),
                 children: [
                   CupertinoListTile(
@@ -105,7 +106,7 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              CupertinoListSection.insetGrouped(
+              RuledSection(
                 header: const Text('Payments'),
                 children: [
                   if (defaultTargetPlatform == TargetPlatform.iOS)
@@ -136,7 +137,7 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
               const ReminderSettingsSection(),
-              CupertinoListSection.insetGrouped(
+              RuledSection(
                 header: const Text('Help'),
                 children: [
                   CupertinoListTile(
@@ -154,7 +155,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                 ],
               ),
-              CupertinoListSection.insetGrouped(
+              RuledSection(
                 header: const Text('Data'),
                 footer: const SectionNote(
                   'Usage stats never include your messages, payees or amounts.',
@@ -188,9 +189,9 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
               const _BrandHeader(),
-              CupertinoListSection.insetGrouped(
-                header: const Text('About'),
-                children: const [_VersionTile()],
+              const RuledSection(
+                header: Text('About'),
+                children: [_VersionTile()],
               ),
             ],
           ),

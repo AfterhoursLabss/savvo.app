@@ -39,7 +39,7 @@ class PermissionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
-      backgroundColor: SavvoColors.groupedBackground,
+      backgroundColor: SavvoColors.background,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Permissions'),
         previousPageTitle: 'Settings',

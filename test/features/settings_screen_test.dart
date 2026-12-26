@@ -11,6 +11,8 @@ void main() {
     await tester.pumpWidget(wrapApp(stores, const SettingsScreen()));
 
     expect(find.text('₹30,000'), findsOneWidget);
+    await tester.ensureVisible(find.text('Monthly budget'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Monthly budget'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(CupertinoTextField), '25000');

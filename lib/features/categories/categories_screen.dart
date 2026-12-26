@@ -3,11 +3,12 @@ import 'package:flutter/cupertino.dart';
 import '../../core/theme/theme.dart';
 import '../../data/category_store.dart';
 import '../../data/models/category.dart';
-import '../../widgets/category_tile.dart';
+import '../../widgets/category_glyph.dart';
 import '../../widgets/section_note.dart';
 import 'category_editor.dart';
 import '../unlocks/unlock_flow.dart';
 import '../unlocks/unlocks.dart';
+import '../../widgets/ruled_section.dart';
 
 /// Opens the categories list on the current tab.
 void openCategoriesScreen(BuildContext context) {
@@ -34,7 +35,7 @@ class CategoriesScreen extends StatelessWidget {
     );
 
     return CupertinoPageScaffold(
-      backgroundColor: SavvoColors.groupedBackground,
+      backgroundColor: SavvoColors.background,
       navigationBar: CupertinoNavigationBar(
         middle: const Text('Categories'),
         previousPageTitle: 'Settings',
@@ -50,7 +51,7 @@ class CategoriesScreen extends StatelessWidget {
       child: SafeArea(
         child: ListView(
           children: [
-            CupertinoListSection.insetGrouped(
+            RuledSection(
               header: const Text('Your categories'),
               footer: const SectionNote(
                 'Payments are filed here automatically when the payee matches '
@@ -78,7 +79,7 @@ class CategoriesScreen extends StatelessWidget {
                 ),
               ],
             ),
-            CupertinoListSection.insetGrouped(
+            RuledSection(
               header: const Text('Built-in'),
               children: [
                 for (final c in Category.builtIns) _CategoryRow(category: c),
@@ -100,8 +101,8 @@ class _CategoryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CupertinoListTile(
-      leading: CategoryTile(category: category, size: 30),
-      leadingSize: 30,
+      leading: CategoryGlyph(category: category),
+      leadingSize: 24,
       title: Text(category.label),
       subtitle: Text(category.description, maxLines: 2),
       trailing: onTap == null ? null : const CupertinoListTileChevron(),
