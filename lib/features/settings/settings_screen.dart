@@ -10,6 +10,7 @@ import '../../data/category_store.dart';
 import '../../data/models/category.dart';
 import '../../data/month_cycle.dart';
 import '../../data/settings_store.dart';
+import '../home_widget/home_widget_tile.dart';
 import '../../widgets/amount_dialog.dart';
 import '../categories/categories_screen.dart';
 import '../export/export_screen.dart';
@@ -128,6 +129,8 @@ class SettingsScreen extends StatelessWidget {
                     trailing: const CupertinoListTileChevron(),
                     onTap: () => openCategoriesScreen(context),
                   ),
+                  if (defaultTargetPlatform == TargetPlatform.android)
+                    const HomeWidgetTile(),
                   if (SmsScope.of(context).hasAccess) ...const [
                     BanksTile(),
                     ScanSmsTile(),
