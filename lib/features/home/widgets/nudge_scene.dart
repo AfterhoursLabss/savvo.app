@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/cupertino.dart';
 
 import '../../../core/theme/theme.dart';
+import '../../../widgets/flat_pen.dart';
 import '../nudge_picture.dart';
 
 /// Draws a [NudgePicture] as a small street in the same city as Home's
@@ -47,7 +48,7 @@ class NudgeScenePainter extends CustomPainter {
       ..save()
       ..clipRect(Offset.zero & size)
       ..scale(size.width / _w);
-    final p = _Pen(canvas, colors);
+    final p = FlatPen(canvas);
     switch (picture) {
       case final ShopsPicture x:
         _shops(p, x);
@@ -93,14 +94,19 @@ class NudgeScenePainter extends CustomPainter {
   /// How many of [n] things are there yet.
   int _shown(int n) => (Curves.easeOut.transform(t) * n).round();
 
-  void _street(_Pen p) => p.rect(0, _g, _w, _h - _g, colors.deep);
+  void _street(FlatPen p) => p.rect(0, _g, _w, _h - _g, colors.deep);
 
   /// [text] on the street, centred on [x].
-  void _caption(_Pen p, String text, double x, {double max = 290, Color? c}) =>
-      _text(p, text, x, _g + (_h - _g) / 2, c ?? colors.light, max: max);
+  void _caption(
+    FlatPen p,
+    String text,
+    double x, {
+    double max = 290,
+    Color? c,
+  }) => _text(p, text, x, _g + (_h - _g) / 2, c ?? colors.light, max: max);
 
   void _text(
-    _Pen p,
+    FlatPen p,
     String text,
     double x,
     double y,
@@ -130,27 +136,8 @@ class NudgeScenePainter extends CustomPainter {
       ..dispose();
   }
 
-  void _icon(_Pen p, IconData icon, double x, double y, double s, Color c) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: String.fromCharCode(icon.codePoint),
-        style: TextStyle(
-          fontFamily: icon.fontFamily,
-          package: icon.fontPackage,
-          fontSize: s,
-          height: 1,
-          color: c,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp
-      ..paint(p.canvas, Offset(x - tp.width / 2, y - tp.height / 2))
-      ..dispose();
-  }
-
   /// Runs [draw] rising out of the street.
-  void _rising(_Pen p, double height, double t, VoidCallback draw) {
+  void _rising(FlatPen p, double height, double t, VoidCallback draw) {
     p.canvas
       ..save()
       ..clipRect(const Rect.fromLTWH(0, 0, _w, _g))
@@ -161,7 +148,7 @@ class NudgeScenePainter extends CustomPainter {
 
   // ---- Then and now ---------------------------------------------------------
 
-  void _shops(_Pen p, ShopsPicture x) {
+  void _shops(FlatPen p, ShopsPicture x) {
     final most = math.max(1, math.max(x.before, x.after));
     // Areas, not heights, match the amounts.
     double scale(int v) => v == 0 ? 0 : math.max(0.28, math.sqrt(v / most));
@@ -182,7 +169,7 @@ class NudgeScenePainter extends CustomPainter {
   }
 
   /// A plot where nothing has opened yet: two posts and a rope.
-  void _emptyPlot(_Pen p, double cx) {
+  void _emptyPlot(FlatPen p, double cx) {
     p
       ..rect(cx - 36, _g - 26, 4, 26, colors.near)
       ..rect(cx + 32, _g - 26, 4, 26, colors.near)
@@ -195,7 +182,7 @@ class NudgeScenePainter extends CustomPainter {
       );
   }
 
-  void _shop(_Pen p, double cx, double s, ShopsPicture x) {
+  void _shop(FlatPen p, double cx, double s, ShopsPicture x) {
     final w = 146.0 * s, h = 130.0 * s, left = cx - w / 2, top = _g - h;
     final signH = h * 0.2, awnY = top + signH, awnH = h * 0.15;
     p
@@ -211,13 +198,12 @@ class NudgeScenePainter extends CustomPainter {
       // The door.
       ..rect(left + w * 0.64, awnY + awnH, w * 0.25, _g - awnY, colors.deep)
       ..rect(left + w * 0.765 - 0.8, awnY + awnH, 1.6, _g - awnY, colors.near);
-    _icon(p, x.category.icon, cx, top + signH / 2, signH * 0.74, colors.lit);
+    p.icon(x.category.icon, cx, top + signH / 2, signH * 0.74, colors.lit);
     // The window, with what the shop sells.
     final winX = left + w * 0.1, winW = w * 0.46;
     final winY = awnY + awnH * 1.95, winH = h * 0.27;
     p.rect(winX, winY, winW, winH, colors.light);
-    _icon(
-      p,
+    p.icon(
       x.category.icon,
       winX + winW / 2,
       winY + winH / 2,
@@ -254,7 +240,7 @@ class NudgeScenePainter extends CustomPainter {
 
   // ---- A row of buildings ---------------------------------------------------
 
-  void _towers(_Pen p, TowersPicture x) {
+  void _towers(FlatPen p, TowersPicture x) {
     final n = x.values.length;
     final most = x.values.fold(1, math.max);
     final pitch = (_w - 34) / n, w = pitch * 0.86;
@@ -295,7 +281,7 @@ class NudgeScenePainter extends CustomPainter {
 
   // ---- The tank -------------------------------------------------------------
 
-  void _tank(_Pen p, TankPicture x) {
+  void _tank(FlatPen p, TankPicture x) {
     p
       ..circle(272, 36, 15, colors.lit)
       ..building(0, _h, 58, 52, colors.far, colors.near)
@@ -374,7 +360,7 @@ class NudgeScenePainter extends CustomPainter {
 
   // ---- Under the line, or past it -------------------------------------------
 
-  void _limit(_Pen p, LimitPicture x) {
+  void _limit(FlatPen p, LimitPicture x) {
     final top = math.max(x.projected ?? 0, math.max(x.value, x.limit));
     double y(num v) => _g - 118 * v / math.max(1, top);
     const left = 150.0, w = 104.0;
@@ -426,7 +412,7 @@ class NudgeScenePainter extends CustomPainter {
 
   // ---- Lit windows ----------------------------------------------------------
 
-  void _windows(_Pen p, WindowsPicture x) {
+  void _windows(FlatPen p, WindowsPicture x) {
     const cols = 10, rows = 5, left = 54.0, w = 210.0, h = 104.0;
     p
       ..building(0, _g, 44, 66, colors.far, colors.near)
@@ -438,7 +424,7 @@ class NudgeScenePainter extends CustomPainter {
       p
         ..rect(156, 30, 6, 12, colors.deep)
         ..circle(159, 19, 17, colors.deep);
-      _icon(p, category.icon, 159, 19, 18, colors.lit);
+      p.icon(category.icon, 159, 19, 18, colors.lit);
     }
     final lit = _shown((x.share.clamp(0, 100) * cols * rows / 100).round());
     for (var i = 0; i < cols * rows; i++) {
@@ -458,7 +444,7 @@ class NudgeScenePainter extends CustomPainter {
 
   // ---- One per payment ------------------------------------------------------
 
-  void _bricks(_Pen p, CountPicture x) {
+  void _bricks(FlatPen p, CountPicture x) {
     final n = math.min(x.count, x.scene.most);
     var base = 1;
     while (base * (base + 1) ~/ 2 < n) {
@@ -493,7 +479,7 @@ class NudgeScenePainter extends CustomPainter {
     _caption(p, x.label, _w / 2);
   }
 
-  void _parcels(_Pen p, CountPicture x) {
+  void _parcels(FlatPen p, CountPicture x) {
     p
       ..circle(282, 32, 15, colors.lit)
       ..building(0, _g, 62, 104, colors.far, colors.near)
@@ -525,7 +511,7 @@ class NudgeScenePainter extends CustomPainter {
     _caption(p, x.label, _w / 2);
   }
 
-  void _late(_Pen p, CountPicture x) {
+  void _late(FlatPen p, CountPicture x) {
     p.moon(262, 34, 17, colors.lit, colors.background);
     for (final (sx, sy) in const [
       (36.0, 26.0),
@@ -564,7 +550,7 @@ class NudgeScenePainter extends CustomPainter {
     _caption(p, x.label, _w / 2, c: colors.lit);
   }
 
-  void _notes(_Pen p, CountPicture x) {
+  void _notes(FlatPen p, CountPicture x) {
     p
       ..cloud(26, 18, 0.9, colors.far)
       ..building(0, _g, 60, 64, colors.far, colors.near)
@@ -596,7 +582,7 @@ class NudgeScenePainter extends CustomPainter {
     _caption(p, x.label, _w / 2);
   }
 
-  void _coins(_Pen p, CountPicture x) {
+  void _coins(FlatPen p, CountPicture x) {
     p
       ..building(0, _g, 50, 72, colors.far, colors.near)
       ..building(272, _g, 46, 90, colors.far, colors.near);
@@ -631,7 +617,7 @@ class NudgeScenePainter extends CustomPainter {
     _caption(p, x.label, _w / 2);
   }
 
-  void _trees(_Pen p, CountPicture x) {
+  void _trees(FlatPen p, CountPicture x) {
     p
       ..circle(272, 34, 15, colors.lit)
       ..building(0, _g, 54, 62, colors.far, colors.near)
@@ -655,7 +641,7 @@ class NudgeScenePainter extends CustomPainter {
 
   // ---- Repeat payments ------------------------------------------------------
 
-  void _hoardings(_Pen p, HoardingsPicture x) {
+  void _hoardings(FlatPen p, HoardingsPicture x) {
     p
       ..building(0, _h, 46, 74, colors.far, colors.near)
       ..building(276, _h, 42, 92, colors.far, colors.near)
@@ -709,160 +695,4 @@ class NudgeScenePainter extends CustomPainter {
       old.colors != colors ||
       old.label != label ||
       !identical(old.picture, picture);
-}
-
-/// Flat shapes the scenes are built from.
-class _Pen {
-  _Pen(this.canvas, this.colors);
-
-  final Canvas canvas;
-  final SavvoScene colors;
-
-  Paint fill(Color c) => Paint()..color = c;
-
-  void rect(double x, double y, double w, double h, Color c) =>
-      canvas.drawRect(Rect.fromLTWH(x, y, w, h), fill(c));
-
-  void rrect(double x, double y, double w, double h, double r, Color c) =>
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(r)),
-        fill(c),
-      );
-
-  void circle(double x, double y, double r, Color c) =>
-      canvas.drawCircle(Offset(x, y), r, fill(c));
-
-  void line(Path path, Color c, double w) => canvas.drawPath(
-    path,
-    Paint()
-      ..color = c
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round,
-  );
-
-  /// A flat-roofed building standing on [ground], windows from the top.
-  void building(
-    double x,
-    double ground,
-    double w,
-    double h,
-    Color wall,
-    Color window,
-  ) {
-    rect(x, ground - h, w, h, wall);
-    const ww = 5.5, wh = 8.0, gx = 6.0, gy = 9.0;
-    final cols = math.max(1, (w - gx) ~/ (ww + gx));
-    final pad = (w - cols * ww - (cols - 1) * gx) / 2;
-    for (var y = 10.0; y + wh + 5 <= h; y += wh + gy) {
-      for (var c = 0; c < cols; c++) {
-        rect(x + pad + c * (ww + gx), ground - h + y, ww, wh, window);
-      }
-    }
-  }
-
-  void cloud(double x, double y, double s, Color c) {
-    circle(x + 10 * s, y + 10 * s, 10 * s, c);
-    circle(x + 24 * s, y + 6 * s, 14 * s, c);
-    circle(x + 40 * s, y + 11 * s, 9 * s, c);
-    rect(x + 10 * s, y + 10 * s, 30 * s, 10 * s, c);
-  }
-
-  void moon(double x, double y, double r, Color c, Color sky) =>
-      canvas.drawPath(
-        Path.combine(
-          PathOperation.difference,
-          Path()..addOval(Rect.fromCircle(center: Offset(x, y), radius: r)),
-          Path()..addOval(
-            Rect.fromCircle(
-              center: Offset(x + r * 0.45, y - r * 0.22),
-              radius: r * 0.86,
-            ),
-          ),
-        ),
-        fill(c),
-      );
-
-  void tree(double x, double ground, double s, SavvoScene c) {
-    if (s <= 0) return;
-    rect(x - 2.5 * s, ground - 34 * s, 5 * s, 34 * s, c.deep);
-    circle(x - 13 * s, ground - 42 * s, 15 * s, c.accent);
-    circle(x + 13 * s, ground - 44 * s, 15 * s, c.accent);
-    circle(x, ground - 58 * s, 19 * s, c.accent);
-    circle(x + 6 * s, ground - 62 * s, 6 * s, c.near);
-  }
-
-  /// A glass of cutting chai with steam, standing on [y].
-  void chai(double x, double y, SavvoScene c) {
-    canvas.drawPath(
-      Path()
-        ..moveTo(x - 9, y - 15)
-        ..lineTo(x + 9, y - 15)
-        ..lineTo(x + 6.5, y)
-        ..lineTo(x - 6.5, y)
-        ..close(),
-      fill(c.deep),
-    );
-    line(
-      Path()
-        ..moveTo(x - 4, y - 19)
-        ..quadraticBezierTo(x - 7, y - 23, x - 4, y - 27)
-        ..moveTo(x + 4, y - 19)
-        ..quadraticBezierTo(x + 1, y - 23, x + 4, y - 27),
-      c.near,
-      2,
-    );
-  }
-
-  /// A delivery scooter with a box, back wheel near [x].
-  void scooter(double x, double ground, double s, SavvoScene c) {
-    canvas
-      ..save()
-      ..translate(x, ground)
-      ..scale(s);
-    line(
-      Path()
-        ..moveTo(74, -14)
-        ..lineTo(62, -66)
-        ..moveTo(54, -68)
-        ..lineTo(66, -65),
-      c.deep,
-      5,
-    );
-    canvas
-      ..drawPath(
-        Path()
-          ..moveTo(-2, -20)
-          ..cubicTo(-2, -44, 14, -46, 34, -44)
-          ..lineTo(38, -24)
-          ..lineTo(50, -24)
-          ..lineTo(59, -54)
-          ..lineTo(67, -52)
-          ..lineTo(62, -14)
-          ..lineTo(24, -14)
-          ..cubicTo(20, -26, 4, -26, -2, -20)
-          ..close(),
-        fill(c.accent),
-      )
-      ..drawPath(
-        Path()
-          ..moveTo(60, -24)
-          ..cubicTo(68, -34, 86, -32, 90, -18)
-          ..lineTo(82, -20)
-          ..cubicTo(78, -26, 70, -26, 62, -18)
-          ..close(),
-        fill(c.accent),
-      );
-    rrect(8, -51, 32, 7, 3.5, c.deep);
-    for (final wheel in const [10.0, 76.0]) {
-      circle(wheel, -14, 14, c.deep);
-      circle(wheel, -14, 6, c.light);
-    }
-    circle(66, -57, 4.5, c.lit);
-    rrect(-14, -86, 38, 35, 4, c.light);
-    rrect(-14, -86, 38, 9, 3, c.deep);
-    rrect(-1, -70, 12, 8, 2, c.accent);
-    canvas.restore();
-  }
 }
