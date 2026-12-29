@@ -11,6 +11,7 @@ CATCHES THE SMALL ONES TOO
 • The same payment from your bank and your app is logged once, never twice.
 
 SEE WHERE YOUR MONEY GOES
+• Your month as a city: one building a day, as tall as what you spent.
 • This month's spending, money in and money out, at a glance.
 • Insights by category, with your own categories.
 • Months that start on your salary day.
@@ -18,14 +19,22 @@ SEE WHERE YOUR MONEY GOES
 • "Savvo noticed" tips about habits that quietly add up.
 • Paid in cash? Type "200 petrol" and it's logged.
 • Export to Excel or PDF.
-• Light and dark mode, and a home screen widget.
+• Light and dark mode.
+
+RECAPS WORTH SHARING
+• A recap of your week, month and year, each with its own design.
+• Share one on WhatsApp or Instagram if you like. Amounts stay hidden unless you show them.
+
+ALWAYS WITHIN REACH
+• A home screen widget with your month and one-tap buttons for food, autos and groceries. Tap the eye to hide the amount.
+• A quiet note when a payment is saved, and an evening reminder for small ones like chai and autos (optional).
 
 LEARN IT IN A MINUTE
 A short tour and quests earn XP that unlocks budgets, your own categories, payday months and Insights history.
 
 YOUR MONEY STAYS ON YOUR PHONE
 • No account, no sign-up, no servers.
-• Your SMS, payees and amounts never leave your phone. Savvo only sends anonymous usage stats (which screens are used), and you can turn that off in Settings.
+• Your SMS, payees and amounts stay on your phone, unless you export or share them yourself. Savvo only sends anonymous usage stats (which screens and features are used), and you can turn that off in Settings.
 • Only messages from banks and billers are read, never your personal chats.
 • No ads, and no advertising ID.
 • Free and open source.
