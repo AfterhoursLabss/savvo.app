@@ -33,7 +33,7 @@ void main() {
     }
   });
 
-  test('notices both ways banks write an amount, not other messages', () {
+  test('notices the ways banks write an amount, not other messages', () {
     final pattern = RegExp(
       RegExp(r'"""(.+)"""').firstMatch(kotlin)!.group(1)!,
       caseSensitive: false,
@@ -42,6 +42,9 @@ void main() {
       'Rs.250.00 debited from a/c XX1234 to VPA shop@fakebank',
       'INR 90 spent on card XX1234',
       '₹40 sent to Fake Auto',
+      'Acct XXX123 Dr. INR 180.00 on 30/12/26 to KUMAR STORE',
+      'A/c *1234 Debited for Rs:120.00 on 30-12-2026',
+      'Rs..50 debited from A/c XX1234',
       'Dear UPI user A/C X1234 debited by 250.0 on date 25Dec26 trf to SHOP',
     ]) {
       expect(pattern.hasMatch(body), isTrue, reason: body);

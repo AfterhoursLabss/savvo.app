@@ -121,13 +121,19 @@ abstract final class SmsParser {
 
   /// Like [parse] for a message already known to come from a bank (used to
   /// re-read stored SMS after the rules improve). [sender] only helps name
-  /// the bank.
+  /// the bank; [fromBank] says a bank sent it when the sender isn't known
+  /// any more.
   static ParsedSms? parseText({
     required String body,
     required DateTime received,
     String sender = '',
+    bool fromBank = false,
   }) {
-    final text = body.replaceAll(RegExp(r'\s+'), ' ').trim();
+    final text = body
+        .replaceAll(RegExp(r'\s+'), ' ')
+        // "Rs.1100credited" (Federal Bank).
+        .replaceAllMapped(_gluedVerb, (m) => '${m[1]} ${m[2]}')
+        .trim();
     final lower = text.toLowerCase();
     final biller = _billerReceipt(text, lower, received, sender);
     if (biller != null) return biller;
@@ -138,7 +144,9 @@ abstract final class SmsParser {
     // ("payment … successfully credited to Vi Payments"). The bank's SMS
     // already logs that payment, so a message only counts when it comes
     // from a known bank or talks about the user's account or card.
-    if (bankName(sender, '') == null && !_mentionsAccount.hasMatch(lower)) {
+    if (!fromBank &&
+        bankName(sender, '') == null &&
+        !_mentionsAccount.hasMatch(lower)) {
       return null;
     }
     final direction = _direction(lower);
@@ -179,6 +187,11 @@ abstract final class SmsParser {
       balancePaise: balanceIn(text),
     );
   }
+
+  static final _gluedVerb = RegExp(
+    r'(\d)(credited|debited)\b',
+    caseSensitive: false,
+  );
 
   // ---- Sender -------------------------------------------------------------
 
@@ -249,6 +262,14 @@ abstract final class SmsParser {
     'DBS': 'DBS Bank',
     'INDBNK': 'Indian Bank',
     'IDBI': 'IDBI Bank',
+    'SIBSMS': 'South Indian Bank',
+    'CUBANK': 'City Union Bank',
+    'KBLBNK': 'Karnataka Bank',
+    'TMBANK': 'Tamilnad Mercantile Bank',
+    'UCOBNK': 'UCO Bank',
+    'DHANBK': 'Dhanlaxmi Bank',
+    'PSBANK': 'Punjab & Sind Bank',
+    'MAHABK': 'Bank of Maharashtra',
   };
 
   static const _textBanks = {
@@ -274,6 +295,9 @@ abstract final class SmsParser {
     ),
     RegExp(r'pre-?approved|\bloan offer\b|apply now|\bget up ?to\b|\bwin\b'),
     RegExp(r'mandate .{0,40}(registered|created|set up|successfully)'),
+    // "auto pay facility has been activated on your card for Rs. 75000.00":
+    // the most it may take later, not a payment.
+    RegExp(r'\bauto ?pay\b.{0,40}\b(activated|registered|enabled|set up)\b'),
     RegExp(r'thank you for (the |your )?payment'),
     // "will be credited to your Vi account": a biller's balance, not ours.
     RegExp(r'will be (credited|updated|reflected) (to|in) your \w+ account'),
@@ -288,6 +312,12 @@ abstract final class SmsParser {
       _cardBillPayment.any((r) => r.hasMatch(lower));
 
   static final _cardBillPayment = [
+    // "Payment of INR 1500.0 received for CanaraBank CreditCard 4321",
+    // "Payment of Rs 1,317.80 received for your BOBCARD ending 2844".
+    RegExp(
+      r'payment of .{0,30}\breceived (for|on|towards)\b.{0,30}'
+      r'(credit ?card|card ending)\b',
+    ),
     RegExp(
       r'(payment|amount) of .{0,40}(received|credited) towards your .{0,40}card',
     ),
@@ -413,15 +443,46 @@ abstract final class SmsParser {
     r'|\bhas been (reversed|refunded)\b',
   );
 
+  /// The other way round: "Anita R has received Rs 6000 from your A/c".
+  static final _fromYou = RegExp(
+    r'\bhas received\b.{0,60}\bfrom (your|ur) (a/?c|acc|account)\b',
+  );
+
+  /// Matches the short way many banks write it, "Dr." or "Cr.", but only
+  /// beside the account and an amount, since "Dr." is also a doctor and
+  /// "27,000.00 CR" is a balance:
+  /// - "Acct XXX123 Dr. INR 180.00", "A/c*1234 Dr Rs166.00" (Canara, Union);
+  /// - "Rs.80.00 Dr. from A/c XX1234" (Bank of Baroda);
+  /// - "UPI debit:Rs.599.00" (South Indian Bank).
+  static RegExp _short(String mark, String word, String side) => RegExp(
+    r'\b(?:a/?c|acct|account|card)\b.{0,30}?\b'
+    '$mark'
+    r'\b\.?\s*(?:(?:by|for|with|of)\s+)?(?:rs|inr|₹)[\s.:]*\d'
+    r'|(?:\brs\.?|\binr|₹)\s*:?\s*[\d,]+(?:\.\d+)?\s*'
+    '$mark'
+    r'\b\.?\s*'
+    '$side'
+    r'\s+(?:your |ur )?(?:a/?c|acct|account)\b'
+    '|\\b$word'
+    r'\s*:\s*(?:rs|inr|₹)',
+  );
+  static final _shortDebit = _short('dr', 'debit', 'from');
+  static final _shortCredit = _short('cr', 'credit', '(?:to|in)');
+
   /// Decides debit or credit:
-  /// 1. Money sent *to the user* or reversed back → credit.
+  /// 1. Money sent *to the user* or reversed back → credit; received by
+  ///    someone else *from the user* → debit.
   /// 2. Otherwise the first strong word wins ("debited … ; NETFLIX
   ///    credited" and "debited … and a/c … credited" are debits).
-  /// 3. Otherwise the first weak word wins ("Sent Rs.500 From …").
+  /// 3. Otherwise the first short one: "Dr." or "Cr." (see [_short]).
+  /// 4. Otherwise the first weak word wins ("Sent Rs.500 From …").
   static Direction? _direction(String lower) {
+    if (_fromYou.hasMatch(lower)) return Direction.debit;
     if (_toYou.hasMatch(lower)) return Direction.credit;
     final strong = _first(_strongDebit, _strongCredit, lower);
-    return strong ?? _first(_weakDebit, _weakCredit, lower);
+    return strong ??
+        _first(_shortDebit, _shortCredit, lower) ??
+        _first(_weakDebit, _weakCredit, lower);
   }
 
   static Direction? _first(RegExp debit, RegExp credit, String lower) {
@@ -434,12 +495,16 @@ abstract final class SmsParser {
 
   // ---- Amount ---------------------------------------------------------------
 
-  static final _money = RegExp(
-    r'(?:\brs\.?|\binr|₹)\s*([\d,]+(?:\.\d{1,2})?)',
-    caseSensitive: false,
-  );
+  /// "Rs. 250.00", "INR 1,250", "₹40", "Rs:100.00" (Union Bank) and
+  /// "Rs..50", fifty paise (UCO Bank).
+  static const _rupees =
+      r'(?:\brs\.?|\binr|₹)\s*:?\s*'
+      r'(\d[\d,]*(?:\.\d{1,2})?|\.\d{1,2}(?!\d))';
+  static final _money = RegExp(_rupees, caseSensitive: false);
   static final _balanceBefore = RegExp(
-    r'(bal|balance|limit|lmt|outstanding|avl|avbl|available|due)\W*$',
+    r'((bal|balance|limit|lmt|outstanding|avl|avbl|available|due)'
+    // "Avl Bal in your A/c is Rs.2,992.54".
+    r'|\bbal(ance)? in (your|ur) (a/?c|account)( [x*]+\d+)? is)\W*$',
     caseSensitive: false,
   );
   static final _bareAmount = RegExp(
@@ -463,7 +528,10 @@ abstract final class SmsParser {
 
   static final _balances = [
     RegExp(
-      r'\b(?:bal|balance)\b[^₹\d]{0,30}?(?:\brs\.?|\binr|₹)\s*([\d,]+(?:\.\d{1,2})?)',
+      // Also "AvlBal:Rs5000.00" (Bank of Baroda), but not "Avl Bal
+      // unavailable. Service charge Rs.10.00".
+      r'(?:\b|\bavl)(?:bal|balance)\b(?!\s*(?:un|not )available)[^₹\d]{0,30}?'
+      '$_rupees',
       caseSensitive: false,
     ),
     RegExp(
@@ -475,7 +543,7 @@ abstract final class SmsParser {
   /// First currency amount that isn't a balance or limit, in paise.
   static int? _amount(String text) {
     for (final m in _money.allMatches(text)) {
-      final before = text.substring(m.start < 25 ? 0 : m.start - 25, m.start);
+      final before = text.substring(m.start < 45 ? 0 : m.start - 45, m.start);
       if (_balanceBefore.hasMatch(before)) continue;
       final v = _toPaise(m.group(1)!);
       if (v != null && v > 0) return v;
@@ -491,25 +559,45 @@ abstract final class SmsParser {
 
   // ---- Payee ----------------------------------------------------------------
 
-  /// Where a payee name ends.
+  /// Where a payee name ends. The dot of an initial or a title ("M. K.
+  /// STORES", "DR. ANITA") isn't an end; "KUMAR STORE.RRN 6291…" is.
   static const _stop =
       r'(?=\s+(?:on|at|via|ref|refno|ref no|upi|imps|neft|not you|avl|avbl'
-      r'|bal|info|if|using|by|in your|has been|is|was|thru|through|for)\b'
-      r'|\s*[;(]|\.\s|\.$|,|$)';
+      r'|bal|info|if|using|by|in your|has been|is|was|thru|through|for'
+      r'|call|sms)\b'
+      r'|\s*[;(]|(?<!\b(?:[a-z]|dr|mr|mrs|ms|sri|smt|st))\.\s|\.$|,'
+      r'|\s*\.(?:rrn|ref|avl|bal|upi|not)\b[\s:]|/(?:upi|imps|neft)\b|$)';
 
   static final _debitPayees = [
     RegExp(
       r'upi/p2[ma]/\d+/([^/]+?)(?=\s+not you|\s+avl|/|$)',
       caseSensitive: false,
     ),
-    RegExp(r';\s*(.+?) credited', caseSensitive: false),
+    // "; KUMAR STORE credited", also after a balance (IDBI).
+    RegExp(
+      r';\s*(?:bal\s+(?:rs\.?|inr|₹)\s*[\d,.]+\s+)?(.+?) credited',
+      caseSensitive: false,
+    ),
+    // "by MB 6291000043 KUMAR STORE, Bal …" (Union Bank).
+    RegExp(r'\bby\s+mb\s+\d{6,}\s+(.+?)' + _stop, caseSensitive: false),
+    // "payment of INR 199.00 for Netflix", "txn of ₹882.00 at Kumar Cafe".
+    RegExp(
+      r'\b(?:payment|txn|transaction|purchase)\s+of\s+(?:rs\.?|inr|₹)\s*'
+      r'[\d,.]+\s+(?:for|at|to)\s+(?!vpa\b)(.+?)'
+      '$_stop',
+      caseSensitive: false,
+    ),
     RegExp(r'\s-\s?(?!sbi\b)([a-z][a-z ]+?)\.\s*avl', caseSensitive: false),
     RegExp(
       r'\b(?:trf|transfer|sent|paid|payment)\s+to\s+(?:vpa\s+)?(.+?)' + _stop,
       caseSensitive: false,
     ),
-    RegExp(r'\bto\s+(?:vpa\s+)?(.+?)' + _stop, caseSensitive: false),
+    RegExp(r'\bto[\s:]\s*(?:vpa\s+)?(.+?)' + _stop, caseSensitive: false),
     RegExp(r'\bat\s+(.+?)' + _stop, caseSensitive: false),
+    RegExp(
+      r'\btowards\s+(?!rs\b|inr\b|neft\b|imps\b|upi\b|\d)(.+?)' + _stop,
+      caseSensitive: false,
+    ),
     RegExp(r'\bon\s+\d[\w/-]+\s+on\s+(.+?)' + _stop, caseSensitive: false),
     RegExp(
       r'\bfor\s+(?!rs\b|inr\b|neft\b|imps\b|upi\b|txn\b|\d)(.+?)' + _stop,
@@ -523,6 +611,9 @@ abstract final class SmsParser {
       caseSensitive: false,
     ),
     RegExp(r'linked to mobile [\dx]+-(.+?)\s*\(', caseSensitive: false),
+    // "by a/c linked to VPA kumar.store@fakebank" (Indian Bank).
+    RegExp(r'linked to vpa\s+(\S+@\S+)', caseSensitive: false),
+    RegExp(r'\bby\s+mb\s+\d{6,}\s+(.+?)' + _stop, caseSensitive: false),
     RegExp(r'info-\s*(?:[a-z]+/)?(.+?)' + _stop, caseSensitive: false),
     RegExp(
       r'\bfrom\s+(?:vpa\s+)?(?!your\b|a/c\b|ac\b)(.+?)' + _stop,
@@ -565,8 +656,21 @@ abstract final class SmsParser {
   /// raju.tea@okaxis" → "Raju Tea"); null if it isn't a name.
   static String? cleanPayee(String raw) => _cleanPayee(raw);
 
+  /// True for a payee older rules saved that isn't a name: an amount
+  /// ("Rs.125.00") or one with the rest of the message stuck to it
+  /// ("KUMAR STORE.RRN 6291… .Avl", "Kumar Store/UPI:6291…").
+  /// Only what those rules could produce, so a name the user chose is safe.
+  static bool isGarbled(String payee) => RegExp(
+    r'^(rs\.?|inr|₹)\s*([\d.,]|$)|^bal (rs|inr)\b|^an? a/c linked\b'
+    r'|\.\s?(rrn|ref|avl)\b|/upi:',
+    caseSensitive: false,
+  ).hasMatch(payee);
+
   static final _notAPayee = RegExp(
     r'^(?:(?:your|you|a/?c|ac|acct|account|block|bank|the|us|this|date|customer)\b|\d)'
+    // "credited by Rs 125.00", "by an A/C linked to…", "by Mob Bk ref no",
+    // "by UCO-UPI".
+    r'|^(?:rs\.?|inr|₹)\s*(?:[\d.,]|$)|^an? a/?c\b|^mob bk\b|^\w{2,5}-upi$'
     r'|call|sms|dispute|report|^[\dx*\s-]+$',
     caseSensitive: false,
   );
@@ -574,7 +678,11 @@ abstract final class SmsParser {
   /// Tidies a captured payee; returns null if it isn't one.
   static String? _cleanPayee(String raw) {
     var s = raw.trim().replaceAll(RegExp(r'[\s.,:;-]+$'), '');
-    s = s.replaceFirst(RegExp(r'^vpa\s+', caseSensitive: false), '');
+    s = s.replaceFirst(RegExp(r'^[\s*•.,:;-]+'), '');
+    s = s.replaceFirst(
+      RegExp(r'^(?:(?:vpa|payee)\s+|upi-\d{6,}-)', caseSensitive: false),
+      '',
+    );
     if (s.contains('@')) s = _fromVpa(s);
     s = s.replaceAll('_', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
     if (s.length < 2 || s.length > 48 || _notAPayee.hasMatch(s)) return null;
@@ -615,7 +723,8 @@ abstract final class SmsParser {
     }
     if (direction == Direction.credit &&
         RegExp(
-          r'cash\s*dep|\bcdm\b|deposited by cash|by cash\b|cash deposit',
+          r'cash\s*dep|\bcdm\b|deposited (by|in) cash|by cash\b'
+          r'|\bcash\b.{0,25}\bdeposited\b',
         ).hasMatch(lower)) {
       return PaymentChannel.cashDeposit;
     }
@@ -635,11 +744,11 @@ abstract final class SmsParser {
 
   static final _accounts = [
     RegExp(
-      r'(?:a/?c|acct|account|card|ac)\b[^0-9x*•]{0,14}[x*•]+\s*(\d{3,6})',
+      r'(?:a/?c|acct|account|card|ac)\b[^0-9x*•]{0,14}[x*•]+\s*(\d{3,})',
       caseSensitive: false,
     ),
     RegExp(r'card (?:no\.? |ending )?(\d{4})\b', caseSensitive: false),
-    RegExp(r'[x*•]{2,}\s?(\d{3,6})\b', caseSensitive: false),
+    RegExp(r'[x*•]{2,}\s?(\d{3,})\b', caseSensitive: false),
   ];
 
   /// Last digits of the account or card in [text] ("A/c XX1234",

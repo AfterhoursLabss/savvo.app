@@ -29,12 +29,12 @@ class BankSmsReceiver : BroadcastReceiver() {
         private const val DELAY_MINUTES = 2L
 
         /**
-         * Payments have an amount; most other messages don't. The same two
-         * ways of writing it as sms_parser.dart: "Rs 250", and SBI's
-         * "debited by 250.0".
+         * Payments have an amount; most other messages don't. The same
+         * ways of writing it as sms_parser.dart: "Rs 250", Union Bank's
+         * "Rs:250", UCO Bank's "Rs..50", and SBI's "debited by 250.0".
          */
         private val AMOUNT = Regex(
-            """(?:\brs\.?|\binr|₹)\s*\d|\b(?:debited|credited)\s+(?:by|for|with)\s+\d""",
+            """(?:\brs\.?|\binr|₹)\s*:?\s*\.?\d|\b(?:debited|credited)\s+(?:by|for|with)\s+\d""",
             RegexOption.IGNORE_CASE,
         )
     }
