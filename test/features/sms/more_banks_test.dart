@@ -233,4 +233,298 @@ void main() {
       expect(p.direction, Direction.debit);
     });
   });
+
+  group('payments that never say "debited" or "spent"', () {
+    for (final (sender, body, direction, paise, payee, account) in [
+      (
+        'AX-AXISBK-S',
+        'Debit INR 640.00 Axis Bank A/c 4321 29-12-2026 10:30:45 '
+            'UPI/P2M/111122223340/KUMAR STORE WhatsApp BAL to 919000000000 '
+            'Not You? SMS BLOCKALL CustID to 919000000000',
+        Direction.debit,
+        64000,
+        'Kumar Store',
+        '4321',
+      ),
+      (
+        'AX-AXISBK-S',
+        'Credit INR 900.00 Axis Bank A/c 4321 29-12-2026 09:15:00 '
+            'INB/111122223/ANITA R. Avl Bal INR 12500.00. Not you? SMS '
+            'BLOCKCARD XX0099 to +919000000000 - Axis Bank',
+        Direction.credit,
+        90000,
+        'Anita R',
+        '4321',
+      ),
+      (
+        'VM-AUBANK-S',
+        'Dr INR 1,900.00 from A/c X4321 on 29-DEC-2026 -AU Bank',
+        Direction.debit,
+        190000,
+        'Payment',
+        '4321',
+      ),
+      (
+        'VM-AUBANK-S',
+        'Cr INR 45.00 - AU A/c X4321 29-DEC-2026',
+        Direction.credit,
+        4500,
+        'Money received',
+        '4321',
+      ),
+      (
+        'AD-DOPBNK-S',
+        'Account No. XXXXXXXX4321 DEBIT with amount Rs. 700.00 on '
+            '29-12-2026. Balance: Rs.8000.00. [S11112222]',
+        Direction.debit,
+        70000,
+        'Payment',
+        '4321',
+      ),
+      (
+        'AD-SBIINB-S',
+        'Dear Customer, transaction number 1111 for Rs.415.00 by SBI Debit '
+            'Card 4321 done at KUMAR STORE on 29Dec26 at 21:38:26. Your '
+            'updated available balance is Rs.9000. If not done by you, '
+            'forward this SMS to 9000000000 to block card.',
+        Direction.debit,
+        41500,
+        'Kumar Store',
+        '4321',
+      ),
+      (
+        'VM-HSBCIN-S',
+        'HSBC: Thank you for using HSBC Debit Card XXXXX43xx for INR 260.00 '
+            'on 29-Dec-26 at KUMAR STORE .',
+        Direction.debit,
+        26000,
+        'Kumar Store',
+        null,
+      ),
+      (
+        'VM-HSBCIN-S',
+        'Your HSBC creditcard xxxxx4321 used at KUMAR STORE for INR 260.00 '
+            'on 29-12-26.',
+        Direction.debit,
+        26000,
+        'Kumar Store',
+        '4321',
+      ),
+      (
+        'VM-HDFCBK-S',
+        'Payment Successful! Rs. 1500.50 from A/c ****4321 to KUMARPOWER via '
+            'HDFC Bank NetBanking. Not you?Call 18000000000',
+        Direction.debit,
+        150050,
+        'Kumarpower',
+        '4321',
+      ),
+      (
+        'VM-ONECRD-S',
+        "You've fueled up for Rs. 350.00 at Kumar Fuels, Salem on card "
+            'ending XX4321. Check here: example.com -OneCard',
+        Direction.debit,
+        35000,
+        'Kumar Fuels',
+        '4321',
+      ),
+      (
+        'VM-AMEXIN-S',
+        "Alert: You've spent INR 1,040.70 on your AMEX card ** 94321 at "
+            'KUMAR STORE on 29 December 2026',
+        Direction.debit,
+        104070,
+        'Kumar Store',
+        '4321',
+      ),
+      (
+        'VM-SCBANK-S',
+        'Dear Customer, there is an NEFT credit of INR 4,800.00 in your '
+            'account 123xxxx4321 on 29/12/2026.Available Balance:INR 9,885.05 '
+            '-StanChart',
+        Direction.credit,
+        480000,
+        'Bank transfer received',
+        '4321',
+      ),
+      (
+        'VM-SLICEIT-S',
+        "You've got ₹565 from ANITA R in your slice bank a/c xx4321.",
+        Direction.credit,
+        56500,
+        'Anita R',
+        '4321',
+      ),
+    ]) {
+      test(body.split(' ').take(7).join(' '), () {
+        final p = parse(sender, body)!;
+        expect(p.direction, direction);
+        expect(p.amountPaise, paise);
+        expect(p.payee, payee);
+        expect(p.account, account);
+      });
+    }
+  });
+
+  group('the shop is found wherever the bank puts it', () {
+    for (final (sender, body, payee) in [
+      (
+        'AX-AXISBK-S',
+        'Spent INR 174 Axis Bank Card no. XX4321 29-12-26 21:35:56 IST Kumar '
+            'Store Avl Limit: INR 6652.78 Not you? SMS BLOCK 4321 to '
+            '919000000000',
+        'Kumar Store',
+      ),
+      (
+        'AX-AXISBK-S',
+        'INR 209.00 debited from A/c no. XX994321 on KUMAR STORE 04-12-2026 '
+            '13:13:27 IST. Avl bal: INR 9000. Not you? SMS BLOCKCARD XX0099 '
+            'to +919000000000 - Axis Bank',
+        'Kumar Store',
+      ),
+      (
+        'VM-YESBNK-S',
+        'INR 24.00 spent on YES BANK Card X4321 @UPI_KUMAR STORE 23-12-2026 '
+            '11:51:19 am. Avl Lmt INR 9,012.60.',
+        'Kumar Store',
+      ),
+      (
+        'AD-ICICIT-S',
+        'ICICI Bank Acc XX321 debited Rs. 916.00 on 10-Dec-26 InfoACH*KUMAR '
+            'FINANCE.Avl Bal Rs. 5,311.86.To dispute call 1800000000',
+        'Kumar Finance',
+      ),
+      (
+        'VM-BDNSMS-S',
+        'INR 180.00 debited from A/c XXXXXXXXXX4321 towards UPI/DR/'
+            'D111122223341/Kumar Sto Value 16-DEC-2026 . Clear Bal is INR '
+            '999.99. Bandhan Bank',
+        'Kumar Sto',
+      ),
+      (
+        'VM-NSDLPB-S',
+        'A/c XX4321 debited Rs 50.00 on 20-Dec-26 for linked '
+            'kumar.store@oksbi. UPI Ref 111122223342 - NSDLPB',
+        'Kumar Store',
+      ),
+    ]) {
+      test("$payee: ${body.split(" ").take(6).join(" ")}", () {
+        final p = parse(sender, body)!;
+        expect(p.direction, Direction.debit);
+        expect(p.payee, payee);
+      });
+    }
+  });
+
+  test('SBI Card: words in look-alike letters are read', () {
+    final p = parse(
+      'VM-SBICRD-S',
+      'Rs.90.00 𝗌𝗉𝖾𝗇𝗍 𝗈𝗇 𝗒𝗈𝗎𝗋 𝖲𝖡𝖨 𝖢𝗋𝖾𝖽𝗂𝗍 𝖢𝖺𝗋𝖽 𝖾𝗇𝖽𝗂𝗇𝗀 4321 at KUMARSTORE on '
+          '29/12/26. 𝖳𝗋𝗑𝗇. 𝗇𝗈𝗍 𝖽𝗈𝗇𝖾 𝖻𝗒 𝗒𝗈𝗎? 𝖱𝖾𝗉𝗈𝗋𝗍 𝖺𝗍 example.com',
+    )!;
+    expect(p.amountPaise, 9000);
+    expect(p.payee, 'Kumarstore');
+    expect(SmsParser.plainLetters('𝗔𝘇 𝟬𝟵 ₹ é'), 'Az 09 ₹ é');
+  });
+
+  test('SBI Card: a subscription charged by e-mandate is a payment', () {
+    final p = parse(
+      'VM-SBICRD-S',
+      'Transaction Successful! Rs.499.00 has been debited to your SBI Credit '
+          'Card XX4321 against recurring e-mandate registered by you at '
+          'merchant site. Details: Merchant: KUMARSTREAM SiHub ID: AbC1 '
+          'Trxn. Ref. No.: 111122223343',
+    )!;
+    expect(p.amountPaise, 49900);
+    expect(p.payee, 'Kumarstream');
+  });
+
+  test('interest paid on a deposit is money in', () {
+    final p = parse(
+      'VM-INDUSB-S',
+      'Net interest INR 96.00 paid on your IndusInd Deposit No 371***004321 '
+          'on 29/12/26. Call 18000000000 for assistance - IndusInd Bank',
+    )!;
+    expect(p.direction, Direction.credit);
+    expect(p.payee, 'Money received');
+  });
+
+  test("a payee's UPI id or a similar sender doesn't name the bank", () {
+    expect(SmsParser.bankName('', 'paid to kumar@oksbi from A/c XX1'), isNull);
+    expect(
+      SmsParser.bankName('VM-WBSCBL-S', ''),
+      'West Bengal State Co-operative Bank',
+    );
+  });
+
+  group('not payments', () {
+    for (final (sender, body) in [
+      (
+        'VM-HDFCBK-S',
+        'More spends, smaller payments. Convert Rs.3000 spent on your HDFC '
+            'Bank Credit Card ending xx4321 to SmartEMI: example.com T&C',
+      ),
+      (
+        'VM-HDFCBK-S',
+        'Auto Pay HDFC Bank NACH Mandate : Rs. 90000.00 UMRN:HDFC1111 '
+            'To:KumarFinance Freq ADHO received today for processing.',
+      ),
+      (
+        'VM-HDFCBK-S',
+        'Refund initiated: Amt: Rs.340.00 on HDFC Bank Credit Card 4321. To '
+            'receive your Refund,please update your Bank details: TnC.',
+      ),
+      (
+        'AD-ICICIT-S',
+        'Auto debit of KUMARFIBER bill of Rs 1200.00 for 111122223344 not '
+            'processed as bill already paid via ICICI Bank on 01-Dec-26',
+      ),
+      (
+        'AD-ICICIT-S',
+        'Get a Personal Loan up to Rs 10 lakh credited to your Savings '
+            'Account through your ICICI Bank Credit Card. T&Cs apply.',
+      ),
+      (
+        'AD-ICICIT-S',
+        'ICICI BANK NEFT Transaction with reference number IN111122223345 '
+            'for Rs. 2200.00 has been credited to the beneficiary account on '
+            '01-12-2026 at 10:32:51',
+      ),
+      (
+        'VM-ONECRD-S',
+        'Hola! We have received payment against your OneCard for Rs. '
+            '9,000.00 on 02 Dec 2026',
+      ),
+      (
+        'VM-ONECRD-S',
+        "You've attempted a transaction of Rs. 95.00 on Kumar Store on card "
+            'ending XX4321. Transaction declined.',
+      ),
+    ]) {
+      test(
+        body.split(' ').take(7).join(' '),
+        () => expect(parse(sender, body), isNull),
+      );
+    }
+  });
+
+  test('a note after a real payment does not hide it', () {
+    final p = parse(
+      'AD-ICICIT-S',
+      'Your account has been debited with Rs 649.00 towards Kumarstream for '
+          'AutoPay. RRN 111122223347. Duplicate request not processed as '
+          'bill already paid.',
+    )!;
+    expect(p.amountPaise, 64900);
+  });
+
+  test('an offer after a real payment does not hide it', () {
+    final p = parse(
+      'AD-ICICIT-S',
+      'Your account has been debited with Rs 649.00 towards Kumarstream for '
+          'AutoPay. RRN 111122223346. Get a Personal Loan up to Rs 10 lakh.',
+    )!;
+    expect(p.amountPaise, 64900);
+    expect(p.payee, 'Kumarstream');
+  });
 }
