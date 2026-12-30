@@ -74,7 +74,9 @@ List<Quest> buildQuests(BuildContext context) {
       id: 'add',
       title: 'Log a payment with +',
       hint: 'Try "50 chai"',
-      done: store.transactions.any((t) => t.source == TransactionSource.manual),
+      done:
+          settings.addedByHand ||
+          store.transactions.any((t) => t.source == TransactionSource.manual),
       onTap: () => showQuickAddSheet(context),
     ),
     Quest(

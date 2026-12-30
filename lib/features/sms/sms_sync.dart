@@ -142,11 +142,13 @@ class SmsSync extends ChangeNotifier with WidgetsBindingObserver {
     try {
       final now = _clock();
       final last = settings.lastSmsScan;
-      final since = full || last == null
+      final older = full || last == null;
+      final since = older
           ? now.subtract(firstImport)
           : last.subtract(const Duration(days: 1));
       final messages = await source.readInbox(since: since);
-      final result = await _importer.import(messages);
+      final result = await _importer.import(messages, older: older);
+      if (result.matchedTyped > 0) await settings.markAddedByHand();
       await settings.setLastSmsScan(now);
       return result;
     } on Object catch (e) {

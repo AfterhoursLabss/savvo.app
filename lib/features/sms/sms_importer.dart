@@ -37,6 +37,7 @@ class SmsImportResult {
     required this.banks,
     this.saved = const [],
     this.merged = 0,
+    this.matchedTyped = 0,
   });
 
   /// Payments newly saved.
@@ -49,6 +50,10 @@ class SmsImportResult {
   /// SMS that turned out to be payments already logged from an app
   /// notification; the two were merged into one.
   final int merged;
+
+  /// SMS that turned out to be payments the user had typed in; the two were
+  /// merged into one.
+  final int matchedTyped;
 
   /// Payments skipped because they were already known.
   final int duplicates;
@@ -102,7 +107,15 @@ class SmsImporter {
 
   /// Parses and saves [messages] (any order). Safe to call repeatedly with
   /// overlapping batches.
-  Future<SmsImportResult> import(List<SmsMessage> messages) async {
+  ///
+  /// [older] is for reading months of messages at once (turning SMS on, or
+  /// again after the rules improve): a payment typed in by hand on the same
+  /// day is then the same one ([typedTwin]). Not for new messages, where two
+  /// ₹20 teas, one in cash, are two payments.
+  Future<SmsImportResult> import(
+    List<SmsMessage> messages, {
+    bool older = false,
+  }) async {
     final sorted = [...messages]
       ..sort((a, b) => a.received.compareTo(b.received));
     final known = [...store.transactions];
@@ -117,7 +130,8 @@ class SmsImporter {
     final categorizer = store.categories?.categorizer;
     final added = <Transaction>[];
     final merged = <Transaction>[];
-    final replacedNotifications = <String>{};
+    final mergedAway = <String>{};
+    var matchedTyped = 0;
     final banks = <String, int>{};
     final deletedKeys = deleted?.call() ?? const <String>{};
     var duplicates = 0;
@@ -194,7 +208,7 @@ class SmsImporter {
         known
           ..remove(twin)
           ..add(one);
-        replacedNotifications.add(twin.id);
+        mergedAway.add(twin.id);
         merged.add(one);
         knownIds.add(one.id);
         if (one.reference != null) knownRefs.add(refKey(one));
@@ -207,6 +221,19 @@ class SmsImporter {
           nearDuplicate(t);
       if (dupe) {
         duplicates++;
+        continue;
+      }
+      final typed = older ? typedTwin(t, known) : null;
+      if (typed != null) {
+        final one = mergeSmsWithTyped(sms: t, typed: typed);
+        known
+          ..remove(typed)
+          ..add(one);
+        mergedAway.add(typed.id);
+        merged.add(one);
+        matchedTyped++;
+        knownIds.add(one.id);
+        if (one.reference != null) knownRefs.add(refKey(one));
         continue;
       }
       added.add(t);
@@ -229,7 +256,7 @@ class SmsImporter {
     };
     final saved = [for (final t in added) paired.remove(t.id) ?? t];
     final mergedSaved = [for (final t in merged) paired.remove(t.id) ?? t];
-    await store.removeAll(replacedNotifications);
+    await store.removeAll(mergedAway);
     await store.addAll([...saved, ...mergedSaved]);
     if (paired.isNotEmpty) await store.updateAll(paired.values.toList());
     return SmsImportResult(
@@ -238,7 +265,8 @@ class SmsImporter {
       ignored: ignored,
       banks: banks,
       saved: [...saved, ...mergedSaved],
-      merged: merged.length,
+      merged: merged.length - matchedTyped,
+      matchedTyped: matchedTyped,
     );
   }
 }

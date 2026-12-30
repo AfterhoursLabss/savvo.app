@@ -27,8 +27,10 @@ Future<int> backfillSmsAccounts(TransactionStore store) async {
 /// Re-reads every stored bank SMS with the current parser rules and fixes
 /// what older versions got wrong:
 /// - direction (paid ↔ received) and amount;
-/// - payee for cash withdrawals/deposits (was the ATM's address) and for
-///   payments that only had a fallback name;
+/// - payee for cash withdrawals/deposits (was the ATM's address), for
+///   payments that only had a fallback name, and for names that were never
+///   one ("Rs.125.00", "KUMAR STORE.RRN 6291…");
+/// - account digits and the balance after the payment;
 /// - messages that aren't payments after all (card bill receipts, billers'
 ///   own receipts like Vi's "credited to Vi Payments") are removed;
 /// - the same SMS saved twice (delivered twice) is kept once;
@@ -62,7 +64,11 @@ Future<int> repairSmsPayments(TransactionStore store) async {
     final raw = t.rawSms;
     if (t.source != TransactionSource.sms || raw == null) continue;
     if (remove.contains(t.id)) continue;
-    final p = SmsParser.parseText(body: raw, received: t.date);
+    final p = SmsParser.parseText(
+      body: raw,
+      received: t.date,
+      fromBank: t.bank != null,
+    );
     if (p == null) {
       remove.add(t.id);
       continue;
@@ -73,11 +79,20 @@ Future<int> repairSmsPayments(TransactionStore store) async {
     final betterName =
         p.payee != t.payee &&
         (cash ||
+            SmsParser.isGarbled(t.payee) ||
             (SmsParser.fallbackPayees.contains(t.payee) &&
                 !SmsParser.fallbackPayees.contains(p.payee)));
     final payee = betterName ? p.payee : t.payee;
     final flipped = p.direction != t.direction;
-    if (!flipped && !betterName && p.amountPaise == t.amountPaise) continue;
+    final sameBalance =
+        (p.account ?? t.account) == t.account &&
+        (p.balancePaise ?? t.balancePaise) == t.balancePaise;
+    if (!flipped &&
+        !betterName &&
+        sameBalance &&
+        p.amountPaise == t.amountPaise) {
+      continue;
+    }
 
     final userChose = categorizer.rules.containsKey(payeeKey(t.payee));
     Category? category;
@@ -92,6 +107,8 @@ Future<int> repairSmsPayments(TransactionStore store) async {
       payee: payee,
       category: category,
       needsReview: category == null ? null : category == Category.other,
+      account: p.account,
+      balancePaise: p.balancePaise,
     );
   }
 

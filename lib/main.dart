@@ -143,7 +143,10 @@ Future<void> _seedSampleDataOnce(DriftTransactionRepository repository) async {
 ///   or two apps' alerts) merged into one.
 /// - 12: a biller's receipt (Vi, Airtel…) and the app alert for the same
 ///   payment, saved twice, merged into one.
-const _categorizerVersion = 12;
+/// - 13: "Dr."/"Cr." and other ways banks write a payment (Canara, Union,
+///   Bank of Baroda, South Indian Bank…); saved SMS re-read for amounts and
+///   names that were wrong, and the inbox once more for what was dropped.
+const _categorizerVersion = 13;
 
 Future<void> _repairOnUpgrade(
   TransactionStore store,
@@ -153,8 +156,8 @@ Future<void> _repairOnUpgrade(
   final prefs = await SharedPreferences.getInstance();
   final from = prefs.getInt(key) ?? 1;
   if (from >= _categorizerVersion) return;
-  if (from < 6) await repairSmsPayments(store);
-  if (from < 6) await settings.clearLastSmsScan();
+  if (from < 13) await repairSmsPayments(store);
+  if (from < 13) await settings.clearLastSmsScan();
   if (from < 7) await backfillSmsAccounts(store);
   if (from < 8) await mergeSavedSmsAlertTwins(store);
   if (from < 10) await repairNotificationPayments(store);

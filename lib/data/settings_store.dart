@@ -82,6 +82,7 @@ class SettingsStore extends ChangeNotifier {
   static const _onboardedKey = 'onboarding_done';
   static const _tourKey = 'tour_done';
   static const _insightsSeenKey = 'insights_visited';
+  static const _addedByHandKey = 'added_by_hand';
   static const _questsHiddenKey = 'quests_hidden';
   static const _tourXpKey = 'tour_xp';
   static const _badgesKey = 'badges';
@@ -233,6 +234,17 @@ class SettingsStore extends ChangeNotifier {
   Future<void> setInsightsVisited() async {
     if (insightsVisited) return;
     await _prefs.setBool(_insightsSeenKey, true);
+    notifyListeners();
+  }
+
+  /// True once a payment the user had typed in was merged with its bank SMS.
+  /// It no longer reads as typed, but the getting-started quest stays done.
+  bool get addedByHand => _prefs.getBool(_addedByHandKey) ?? false;
+
+  /// Records that the user had typed in a payment.
+  Future<void> markAddedByHand() async {
+    if (addedByHand) return;
+    await _prefs.setBool(_addedByHandKey, true);
     notifyListeners();
   }
 

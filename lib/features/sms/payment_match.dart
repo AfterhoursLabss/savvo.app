@@ -218,6 +218,55 @@ Transaction mergeSmsWithNotification({
   );
 }
 
+/// The payment the user typed in by hand that is the bank's [sms]: the same
+/// amount and direction on the same day, the closest in time. Only for
+/// reading older messages (see [SmsImporter.import]): they may have typed it
+/// because Savvo hadn't.
+Transaction? typedTwin(Transaction sms, Iterable<Transaction> candidates) {
+  bool sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+  Transaction? best;
+  for (final o in candidates) {
+    if (o.source != TransactionSource.manual ||
+        o.amountPaise != sms.amountPaise ||
+        o.direction != sms.direction ||
+        !sameDay(o.date, sms.date)) {
+      continue;
+    }
+    if (best == null ||
+        o.date.difference(sms.date).abs() <
+            best.date.difference(sms.date).abs()) {
+      best = o;
+    }
+  }
+  return best;
+}
+
+/// One payment from the bank's [sms] and the one the user [typed]: their
+/// name, category and note stay, the bank fills in the rest. The result keeps
+/// the SMS payment's id.
+Transaction mergeSmsWithTyped({
+  required Transaction sms,
+  required Transaction typed,
+}) => Transaction(
+  id: sms.id,
+  amountPaise: sms.amountPaise,
+  payee: hasNoPayee(typed) ? sms.payee : typed.payee,
+  category: typed.category,
+  date: sms.date,
+  direction: sms.direction,
+  source: TransactionSource.sms,
+  note: typed.note,
+  rawSms: sms.rawSms,
+  reference: sms.reference,
+  bank: sms.bank,
+  needsReview: typed.needsReview,
+  excluded: typed.excluded,
+  account: sms.account,
+  balancePaise: sms.balancePaise,
+  app: typed.app,
+);
+
 /// The payment in [candidates] that [samePayment] (with [anyPayee]) says
 /// is the same as [t], or null: one whose payee looks alike first, then the
 /// closest in time.
