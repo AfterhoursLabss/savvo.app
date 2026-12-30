@@ -170,6 +170,7 @@ can see what was parsed.
 
 `promo/video/` holds the launch video: `src/promo.html` (every frame is a function of `?t=`) rendered by
 `render.sh` with headless Chrome and ffmpeg into `savvo-promo-1080p.mp4`. `promo/images/` will hold stills.
+`promo/launch/` holds the upright launch film for social apps, drawn on a canvas in time with its music; see its README.
 
 ## Packages
 
