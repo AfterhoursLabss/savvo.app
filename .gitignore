@@ -45,3 +45,7 @@ app.*.map.json
 /android/app/release
 # walkthrough video build output (rebuilt by promo/walkthrough/build.py)
 promo/walkthrough/build/
+
+# launch film: the music (link in its README) and the rendered videos
+promo/launch/music/
+promo/launch/out/
