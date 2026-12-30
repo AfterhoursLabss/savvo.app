@@ -43,7 +43,7 @@ platform where the app can read SMS.
 | SMS (iPhone) | Shortcuts automation + an App Intent in the app | The only way to get SMS text into an iPhone app |
 | AI | A hosted LLM API (Claude or Gemini) + on-device speech-to-text | Parsing fallback, categories, quick add, questions |
 | Backup (optional) | Firebase Auth + Firestore, or iCloud / Google Drive | Only if the user turns it on |
-| Notifications | Local notifications | "₹250 saved" two minutes after a payment (one note for several), an evening question about small payments, and a word at 10 am when a recap comes out. On the phone only: no push service, no server |
+| Notifications | Local notifications | "₹250 spent" two minutes after a payment (one note for several), an evening question about small payments, and a word at 10 am when a recap comes out. On the phone only: no push service, no server |
 
 **Cupertino components you will use most**
 
@@ -88,8 +88,8 @@ the user only taps if something is wrong.
 3. Quick rules pull out amount, payee, date and debit/credit. If the rules fail, the AI parser handles it
    (account numbers masked first).
 4. The app assigns a category from the payee name, using the user's past corrections.
-5. Two minutes later, a quiet notification: "₹250 saved", "Swiggy · Food. Tap to change." More payments in that time
-   restart the wait and share one note: "3 payments saved".
+5. Two minutes later, a quiet notification: "₹250 spent", "Swiggy · Food. Tap to change." More payments in that time
+   restart the wait and share one note: "3 payments added".
 6. Duplicates (same amount, payee and time) are merged automatically.
 7. Money in vs out: one rule (`countsAsSpend` / `countsAsIncome`) feeds every total on Home, Activity,
    Insights and Export. A debit and credit of the same money (own-account transfer, reversal) are both kept

@@ -312,8 +312,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       hero: _IconHero(CupertinoIcons.moon_fill),
       title: 'A quiet note, now and then',
       body:
-          'Savvo can confirm what it saved, ask once in the evening about small '
-          'payments, and say when a new recap is ready.',
+          'Savvo can show what you just spent, ask once in the evening about '
+          'small payments, and say when a new recap is ready.',
       points: [
         (
           CupertinoIcons.checkmark_circle_fill,

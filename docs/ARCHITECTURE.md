@@ -227,7 +227,7 @@ Build order from the plan:
   - [x] Import with de-duplication (stable id, reference, 3-minute window)
   - [x] Android bridge (permission, inbox read, live receiver; business senders only)
   - [x] Settings: on/off, first import (6 months), scan now, banks detected; live toast
-  - [x] Log while the app is closed + a quiet "₹250 saved" note two minutes later
+  - [x] Log while the app is closed + a quiet "₹250 spent" note two minutes later
   - [ ] Validate against more real SMS from testers
 - [ ] 3. AI layer
 - [ ] 4. Insights

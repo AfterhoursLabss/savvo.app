@@ -13,7 +13,7 @@ import 'reminder_taps.dart';
 
 /// The kinds of notification, each with its own switch in Settings.
 enum ReminderKind {
-  /// "₹420 saved", a while after a payment.
+  /// "₹420 spent", a while after a payment.
   saved,
 
   /// "Any small payments today?"

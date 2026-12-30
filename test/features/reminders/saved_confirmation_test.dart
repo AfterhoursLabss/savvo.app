@@ -24,7 +24,7 @@ Transaction _pay(
 void main() {
   test('one payment names the payee and category, and opens it', () {
     final c = SavedConfirmation.of([_pay('a', 42000)])!;
-    expect(c.title, '₹420 saved');
+    expect(c.title, '₹420 spent');
     expect(c.body, 'Swiggy · Food. Tap to change.');
     expect(c.paymentId, 'a');
   });
@@ -35,19 +35,19 @@ void main() {
       _pay('b', 80000),
       _pay('c', 2000),
     ])!;
-    expect(c.title, '3 payments saved');
-    expect(c.body, '₹1,240 total. Tap to review.');
+    expect(c.title, '3 payments added');
+    expect(c.body, '₹1,240 spent. Tap to review.');
     expect(c.paymentId, isNull);
   });
 
   test('amounts use Indian grouping', () {
     expect(
       SavedConfirmation.of([_pay('a', 12500000)])!.title,
-      '₹1,25,000 saved',
+      '₹1,25,000 spent',
     );
     expect(
       SavedConfirmation.of([_pay('a', 10000000), _pay('b', 2345600)])!.body,
-      '₹1,23,456 total. Tap to review.',
+      '₹1,23,456 spent. Tap to review.',
     );
   });
 
@@ -57,7 +57,7 @@ void main() {
       _pay('b', 500000, direction: Direction.credit),
       _pay('c', 900000, excluded: true),
     ])!;
-    expect(c.title, '₹420 saved');
+    expect(c.title, '₹420 spent');
     expect(c.paymentId, 'a');
     expect(
       SavedConfirmation.of([_pay('b', 500000, direction: Direction.credit)]),

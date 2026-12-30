@@ -33,7 +33,7 @@ void main() {
     tester,
   ) async {
     final s = await pump(tester);
-    expect(isOn(tester, 'Confirm saved payments'), isFalse);
+    expect(isOn(tester, 'After you pay'), isFalse);
     expect(isOn(tester, 'Evening reminder'), isFalse);
     expect(isOn(tester, 'New recaps'), isFalse);
     expect(find.text('Reminder time'), findsNothing);
@@ -42,7 +42,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(s.notifier.asked, 1);
     expect(isOn(tester, 'Evening reminder'), isTrue);
-    expect(isOn(tester, 'Confirm saved payments'), isFalse);
+    expect(isOn(tester, 'After you pay'), isFalse);
     expect(isOn(tester, 'New recaps'), isFalse);
     expect(find.text('9:00 PM'), findsOneWidget);
 
@@ -58,7 +58,7 @@ void main() {
   ) async {
     final s = await pump(tester);
     s.notifier.grant = false;
-    await tester.tap(switchOf('Confirm saved payments'));
+    await tester.tap(switchOf('After you pay'));
     await tester.pumpAndSettle();
     expect(find.text('Allow notifications in Settings'), findsOneWidget);
     await tester.tap(find.text('Open settings'));
@@ -68,7 +68,7 @@ void main() {
     s.notifier.allowed = true;
     s.reminders.didChangeAppLifecycleState(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
-    expect(isOn(tester, 'Confirm saved payments'), isTrue);
+    expect(isOn(tester, 'After you pay'), isTrue);
     expect(isOn(tester, 'Evening reminder'), isFalse);
   });
 

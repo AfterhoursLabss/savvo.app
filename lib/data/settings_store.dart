@@ -422,7 +422,7 @@ class SettingsStore extends ChangeNotifier {
   /// by default; nothing shows until Android allows notifications.
   bool get confirmSaved => _prefs.getBool(_confirmSavedKey) ?? true;
 
-  /// Saves the "Confirm saved payments" choice.
+  /// Saves the "After you pay" choice.
   Future<void> setConfirmSaved({required bool on}) async {
     await _prefs.setBool(_confirmSavedKey, on);
     notifyListeners();

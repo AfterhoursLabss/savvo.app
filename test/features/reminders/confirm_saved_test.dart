@@ -53,7 +53,7 @@ void main() {
     await run(s);
     final t = s.store.transactions.single;
     final (confirmation, payload) = s.notifier.shown.single;
-    expect(confirmation.title, '₹420 saved');
+    expect(confirmation.title, '₹420 spent');
     expect(confirmation.body, 'Swiggy · Food. Tap to change.');
     expect(payload, 'payment:${t.id}');
     expect(await s.settings.takeSavedInBackground(), isTrue);
@@ -68,8 +68,8 @@ void main() {
     ]);
     await run(s);
     final (confirmation, payload) = s.notifier.shown.single;
-    expect(confirmation.title, '3 payments saved');
-    expect(confirmation.body, '₹1,240 total. Tap to review.');
+    expect(confirmation.title, '3 payments added');
+    expect(confirmation.body, '₹1,240 spent. Tap to review.');
     expect(payload, 'list');
   });
 
@@ -95,7 +95,7 @@ void main() {
     s.smsSource.inbox.add(open);
     await s.settings.addPaymentsToConfirm([for (final t in result.saved) t.id]);
     await run(s);
-    expect(s.notifier.shown.single.$1.title, '₹420 saved');
+    expect(s.notifier.shown.single.$1.title, '₹420 spent');
 
     // Nothing new: the next run is silent.
     await run(s);

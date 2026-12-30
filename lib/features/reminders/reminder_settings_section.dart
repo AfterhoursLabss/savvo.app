@@ -68,7 +68,7 @@ class ReminderSettingsSection extends StatelessWidget {
       children: [
         CupertinoListTile(
           leading: const Icon(CupertinoIcons.checkmark_circle),
-          title: const Text('Confirm saved payments'),
+          title: const Text('After you pay'),
           subtitle: SmsScope.of(context).hasAccess
               ? null
               : const Text('Starts once bank SMS is on'),
@@ -133,7 +133,7 @@ class ReminderAccessSection extends StatelessWidget {
     if (!reminders.isSupported) return const SizedBox.shrink();
     return RuledSection(
       footer: const SectionNote(
-        'When payments are saved, an evening reminder, and new recaps.',
+        'After you pay, an evening reminder, and new recaps.',
       ),
       children: [
         CupertinoListTile(

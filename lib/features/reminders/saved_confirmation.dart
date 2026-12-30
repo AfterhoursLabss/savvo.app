@@ -8,8 +8,8 @@ const savedConfirmationDelay = Duration(minutes: 2);
 
 /// The words of the one notification that confirms saved payments.
 ///
-/// Copy rule: say what was saved and what a tap does. Never "detected",
-/// "tracked" or "we saw".
+/// Copy rule: say what was spent and what a tap does. Never "saved", which
+/// sounds like money kept, nor "detected", "tracked" or "we saw".
 class SavedConfirmation {
   const SavedConfirmation._({
     required this.title,
@@ -29,19 +29,19 @@ class SavedConfirmation {
     if (spent.length == 1) {
       final t = spent.single;
       return SavedConfirmation._(
-        title: '${formatRupees(t.amountPaise)} saved',
+        title: '${formatRupees(t.amountPaise)} spent',
         body: '${t.payee} · ${t.category.label}. Tap to change.',
         paymentId: t.id,
       );
     }
     final total = spent.fold(0, (sum, t) => sum + t.amountPaise);
     return SavedConfirmation._(
-      title: '${spent.length} payments saved',
-      body: '${formatRupees(total)} total. Tap to review.',
+      title: '${spent.length} payments added',
+      body: '${formatRupees(total)} spent. Tap to review.',
     );
   }
 
-  /// First line, e.g. "₹420 saved" or "3 payments saved".
+  /// First line, e.g. "₹420 spent" or "3 payments added".
   final String title;
 
   /// Second line, e.g. "Swiggy · Food. Tap to change."

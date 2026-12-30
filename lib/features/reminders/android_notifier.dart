@@ -41,9 +41,8 @@ class AndroidNotifier implements LocalNotifier {
   static const _saved = NotificationDetails(
     android: AndroidNotificationDetails(
       'saved_payments',
-      'Saved payments',
-      channelDescription:
-          'A quiet note a couple of minutes after a payment is saved.',
+      'After you pay',
+      channelDescription: 'A quiet note a couple of minutes after you pay.',
       groupKey: 'saved_payments',
       icon: _icon,
       color: SavvoColors.deepMint,
