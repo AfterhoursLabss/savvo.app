@@ -17,5 +17,5 @@ uploaded automatically later):
 
 Rules kept: only what the app does today (no planned AI features), no "best" or "#1", no ranking or price
 claims, no emoji, and the not-affiliated line under the bank and app names. The privacy policy is
-https://savvo.oxvishall.xyz/privacy (also the Privacy policy URL in Play Console). Have a native speaker read
+https://savvo.afterhourslabs.space/privacy (also the Privacy policy URL in Play Console). Have a native speaker read
 the Hindi and Tamil once.

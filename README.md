@@ -10,8 +10,8 @@ Savvo is a smart, ad-free UPI expense tracker for Android. It logs every payment
 payment-app alerts, categorizes it, and only asks you to tap to confirm or correct. Data stays on the phone unless you
 turn on backup.
 
-**Website:** [savvo.oxvishall.xyz](https://savvo.oxvishall.xyz) · [Guides](https://savvo.oxvishall.xyz/guides) ·
-[Privacy policy](https://savvo.oxvishall.xyz/privacy)
+**Website:** [savvo.afterhourslabs.space](https://savvo.afterhourslabs.space) · [Guides](https://savvo.afterhourslabs.space/guides) ·
+[Privacy policy](https://savvo.afterhourslabs.space/privacy)
 
 Built with Flutter + the Cupertino library (iOS look on both iPhone and Android).
 
