@@ -245,7 +245,7 @@ function finale(t) {
   lines([TAGLINE], W / 2, 1068, 74, p.ink, t - hit - 0.3, { align: "center" });
   const c = seg(t, hit + 0.9, hit + 1.3, outBack);
   if (c > 0) at(W / 2, 1172, c, () => { rr(-330, -52, 660, 104, 52, p.deep); text(LAUNCHED ? "Get it on Google Play" : "Coming soon on Google Play", 0, 15, 43, "#f0fbf6", { align: "center", weight: 600 }); });
-  alpha(seg(t, hit + 1.4, hit + 1.9), () => { text("savvo.oxvishall.xyz", W / 2, 1520, 42, "#a8e6cf", { align: "center", weight: 600 }); text(CREDIT, W / 2, 1570, 23, "#6fc3a3", { align: "center" }); });
+  alpha(seg(t, hit + 1.4, hit + 1.9), () => { text("savvo.afterhourslabs.space", W / 2, 1520, 42, "#a8e6cf", { align: "center", weight: 600 }); text(CREDIT, W / 2, 1570, 23, "#6fc3a3", { align: "center" }); });
 }
 
 // ---- the running order -----------------------------------------------------
